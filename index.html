@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年中小企业高质量发展典型案例 · 数智化转型方向 31案例库</title>
+<style>
+:root{
+  --bg:#f3f5fb; --card:#ffffff; --ink:#14213d; --sub:#64748b; --line:#e6e9f2;
+  --brand:#1d4ed8; --brand2:#0ea5e9; --violet:#7c3aed; --amber:#f59e0b; --green:#10b981;
+  --rose:#e11d48; --cyan:#0891b2; --shadow:0 8px 28px rgba(30,64,175,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#c7d0e4;border-radius:8px}
+
+/* ===== Top nav ===== */
+.topnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:10px 22px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:.2px}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;box-shadow:var(--shadow)}
+.topnav .navspacer{flex:1}
+.topnav .hint{font-size:12px;color:var(--sub)}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 600px at 85% -10%,rgba(14,165,233,.55),transparent 55%),radial-gradient(900px 500px at 8% 0%,rgba(124,58,237,.5),transparent 50%),linear-gradient(120deg,#0b2a6b,#1d4ed8 45%,#2563eb 75%,#0ea5e9);padding:34px 22px 88px}
+.hero .wrap{max-width:1240px;margin:0 auto}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:12.5px;margin-bottom:16px}
+.hero h1{font-size:clamp(22px,3.2vw,36px);line-height:1.3;font-weight:900;letter-spacing:.5px;margin-bottom:12px}
+.hero h1 .hl{color:#fde68a}
+.hero p.sub{font-size:14.5px;color:rgba(255,255,255,.88);max-width:860px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{font-size:12.5px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:4px 10px;border-radius:8px}
+
+/* ===== Stats ===== */
+.stats{max-width:1240px;margin:-56px auto 0;padding:0 22px;position:relative;z-index:5}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.stat .num{font-size:30px;font-weight:900;background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{font-size:12.5px;color:var(--sub);margin-top:2px}
+
+/* ===== Sections ===== */
+main{max-width:1240px;margin:0 auto;padding:26px 22px 80px}
+.section{margin-top:26px}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:14px}
+.sec-title .bar{width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--brand2))}
+
+/* ===== Charts ===== */
+.charts{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.panel h3{font-size:13.5px;font-weight:800;margin-bottom:10px;color:var(--ink)}
+.panel .subhint{font-size:11px;color:var(--sub);font-weight:500;margin-left:6px}
+.bar-row{display:flex;align-items:center;gap:8px;margin:7px 0;cursor:pointer;border-radius:8px;padding:3px 6px;transition:background .15s}
+.bar-row:hover{background:#eef3ff}
+.bar-row .bname{width:66px;font-size:12.5px;color:var(--ink);text-align:right;flex-shrink:0}
+.bar-row .btrack{flex:1;height:16px;background:#edf1f8;border-radius:8px;overflow:hidden}
+.bar-row .bfill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.bar-row .bval{width:34px;font-size:12px;color:var(--sub);flex-shrink:0}
+.donut-wrap{display:flex;align-items:center;gap:14px}
+.donut-wrap .legend{flex:1;display:flex;flex-direction:column;gap:6px}
+.legend .li{display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;border-radius:8px;padding:3px 6px}
+.legend .li:hover{background:#eef3ff}
+.dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.legend .cnt{margin-left:auto;color:var(--sub);font-size:12px}
+
+/* ===== Filters ===== */
+.filters{position:sticky;top:56px;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-top:26px}
+.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.frow:last-child{margin-bottom:0}
+.flabel{font-size:12.5px;font-weight:700;color:var(--sub);width:64px;flex-shrink:0}
+.searchbox{position:relative;flex:1;min-width:220px}
+.searchbox input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;outline:none;transition:border .15s}
+.searchbox input:focus{border-color:var(--brand)}
+.searchbox .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.15s;white-space:nowrap}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;font-weight:700}
+.chip.count{margin-left:1px;opacity:.75;font-size:11px}
+.resetbtn{font-size:12.5px;color:var(--rose);cursor:pointer;border:none;background:none;font-weight:700;white-space:nowrap}
+.resultline{font-size:12.5px;color:var(--sub);margin:14px 2px 0}
+
+/* ===== Cards grid ===== */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;transition:transform .18s,box-shadow .18s;cursor:pointer;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(30,64,175,.14);border-color:#c7d6fe}
+.card .topline{display:flex;align-items:center;gap:8px}
+.card .idx{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex-shrink:0}
+.card .region{margin-left:auto;font-size:11.5px;color:var(--brand);background:#eaf1ff;border:1px solid #d7e4ff;padding:2px 8px;border-radius:999px;font-weight:600}
+.card h4{font-size:14.5px;font-weight:800;line-height:1.45;color:var(--ink)}
+.card .company{font-size:12.5px;color:var(--sub)}
+.card .company b{color:#334155}
+.card .summary{font-size:12.5px;color:#475569;line-height:1.6}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-size:11px;padding:2.5px 8px;border-radius:6px;background:#f1f5ff;color:#3450b8;border:1px solid #dfe8ff;cursor:pointer}
+.tag:hover{background:var(--brand);color:#fff}
+.card .foot{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--brand);font-weight:700;margin-top:2px}
+.tagdim{font-size:11px;padding:2.5px 8px;border-radius:6px;background:#fdf3e7;color:#b45309;border:1px solid #fde7c8}
+.card .cat-badge{position:absolute;top:0;right:0;background:linear-gradient(120deg,var(--violet),var(--brand2));color:#fff;font-size:10.5px;padding:4px 10px;border-bottom-left-radius:10px;font-weight:700;letter-spacing:.3px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--sub);font-size:14px}
+.empty b{color:var(--ink)}
+
+/* ===== Modal ===== */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:36px 16px;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:var(--card);border-radius:18px;max-width:880px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden;animation:pop .22s ease}
+@keyframes pop{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.modal .mhead{position:relative;color:#fff;background:radial-gradient(700px 300px at 90% -30%,rgba(14,165,233,.6),transparent 60%),linear-gradient(120deg,#0b2a6b,#1d4ed8 55%,#2563eb);padding:22px 26px 20px}
+.mhead .mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mhead .midx{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:900;font-size:16px}
+.mhead h2{font-size:19px;font-weight:900;line-height:1.4;flex:1;min-width:240px}
+.mclose{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:18px;cursor:pointer;line-height:1}
+.mclose:hover{background:rgba(255,255,255,.3)}
+.mhead .mmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mhead .mmeta .pill{font-size:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px;cursor:pointer}
+.mhead .mmeta .pill:hover{background:rgba(255,255,255,.3)}
+.mbody{padding:20px 26px 26px}
+.msec{margin-top:16px}
+.msec:first-child{margin-top:0}
+.msec .st{font-size:13px;font-weight:800;color:var(--brand);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.msec .st .dot2{width:8px;height:8px;border-radius:2px;background:linear-gradient(120deg,var(--brand),var(--brand2))}
+.msec .stxt{font-size:14px;color:#334155;line-height:1.75}
+.msec .stxt b{color:var(--ink)}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kv .item{font-size:13px}
+.kv .item .k{color:var(--sub);font-size:12px}
+.kv .item .v{font-weight:700;color:var(--ink);font-size:13.5px;word-break:break-all}
+.metrics{display:flex;flex-wrap:wrap;gap:10px}
+.metric{background:linear-gradient(120deg,#eef4ff,#e8fbff);border:1px solid #dbeafe;border-radius:12px;padding:10px 16px;text-align:center;min-width:110px}
+.metric .mv{font-size:20px;font-weight:900;color:var(--brand)}
+.metric .mk{font-size:11.5px;color:var(--sub)}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack .tag{font-size:12px;padding:4px 10px}
+.relgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.relcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.15s}
+.relcard:hover{border-color:var(--brand);background:#f5f8ff}
+.relcard .rt{font-size:13px;font-weight:700;line-height:1.4}
+.relcard .rc{font-size:11.5px;color:var(--sub);margin-top:3px}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.mfoot .src{font-size:11.5px;color:var(--sub);max-width:640px}
+.mfoot .closebtn{font-size:13px;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand2));border:none;border-radius:10px;padding:9px 20px;cursor:pointer}
+
+
+.kv .v a{color:var(--brand);font-weight:800;text-decoration:none;border-bottom:1px dashed rgba(29,78,216,.45)}
+.kv .v a:hover{color:var(--brand2)}
+.site-tag{font-size:10px;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand2));border-radius:4px;padding:1px 5px;margin-left:5px;font-weight:700;vertical-align:1px}
+.site-note{font-size:11px;color:var(--sub);margin-left:5px}
+.sitelinks{display:flex;flex-wrap:wrap;gap:10px}
+.sitelink{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand2));border-radius:11px;padding:12px 20px;text-decoration:none;box-shadow:var(--shadow);transition:filter .15s}
+.sitelink:hover{filter:brightness(1.07)}
+.sitelink .sname{font-size:11px;font-weight:600;opacity:.9}
+
+/* ===== Footer ===== */
+footer{max-width:1240px;margin:0 auto;padding:0 22px 50px}
+footer .fbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:12px;color:var(--sub);line-height:1.8}
+footer .fbox b{color:var(--ink)}
+
+/* ===== Responsive ===== */
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.stats .grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.charts{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.relgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="brand"><span class="logo">数</span><span>中小企业数智化转型 · 案例库</span></div>
+  <div class="navspacer"></div>
+  <div class="hint">共 31 个典型案例 · 点击卡片查看完整拆解</div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">工业和信息化部 · 中小企业局 · 2026年典型案例</div>
+    <h1>2026年中小企业高质量发展典型案例<br><span class="hl">中小企业数智化转型方向 · 31案例全景拆解</span></h1>
+    <p class="sub">聚焦机器视觉、大模型、多智能体、数字孪生等新一代人工智能技术，覆盖电线电缆、化工、医药、新能源、装备制造等十余个行业，按“行业、区域、技术、服务商”多维度联动，支持搜索、筛选、钻取与案例详情跳转。</p>
+    <div class="meta">
+      <span>发文号：工信厅办函〔2026〕411号（征集）</span>
+      <span>公示：2026-11-18 ~ 11-24</span>
+      <span>公布：2026-11-30</span>
+      <span>方向：中小企业数智化转型方向</span>
+    </div>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="grid" id="statGrid"></div>
+</section>
+
+<main>
+  <div class="section">
+    <div class="sec-title"><span class="bar"></span>多维全景透视 <span style="font-size:12px;color:var(--sub);font-weight:500">（点击图表可联动筛选）</span></div>
+    <div class="charts">
+      <div class="panel"><h3>按区域分布</h3><div id="chartRegion"></div></div>
+      <div class="panel"><h3>按技术大类</h3><div id="chartTech"></div></div>
+      <div class="panel"><h3>按行业分布</h3><div id="chartIndustry"></div></div>
+    </div>
+  </div>
+
+  <div class="filters" id="filters">
+    <div class="frow">
+      <span class="flabel">🔍 搜索</span>
+      <div class="searchbox"><span class="ic">🔍</span><input id="searchInput" type="text" placeholder="搜索案例名称 / 企业 / 关键词 / 技术…"></div>
+      <span class="flabel" style="width:auto">结果 <b id="resultCount" style="color:var(--brand)">31</b> 个</span>
+      <button class="resetbtn" id="resetBtn">↺ 重置全部</button>
+    </div>
+    <div class="frow">
+      <span class="flabel">区域</span>
+      <div class="chips" id="regionChips"></div>
+    </div>
+    <div class="frow">
+      <span class="flabel">技术大类</span>
+      <div class="chips" id="categoryChips"></div>
+    </div>
+    <div class="frow">
+      <span class="flabel">行业</span>
+      <div class="chips" id="industryChips"></div>
+    </div>
+    <div class="frow">
+      <span class="flabel">服务商</span>
+      <div class="chips" id="providerChips"></div>
+    </div>
+  </div>
+
+  <div class="resultline" id="resultLine"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="fbox">
+    <b>说明</b>：本案例库基于《2026年中小企业高质量发展典型案例入选名单》（工业和信息化部中小企业局，2026-11-30公布）中的“中小企业数智化转型方向”31个案例整理。<br>
+    每个案例的<b>痛点、解决方案、技术路线与应用成效</b>，依据公开报道、企业/主管部门发布信息及案例名称所揭示的技术特征综合编撰，关键量化指标尽量保留原始口径，仅供学习研究与参考；具体数据以官方发布为准。
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+<script>window.CASES=
+[{"id":1,"name":"基于机器视觉与智能排产的电缆生产质量管控与追溯应用","company":"河北华伦线缆有限公司","region":"河北","city":"沧州·河间","industry":"电线电缆制造","group":"装备制造","category":"机器视觉与图像智能","tags":["机器视觉","智能排产","质量追溯","工业互联网"],"provider":"河钢数字（联合建设）+ 河间市智能制造创新服务平台","providerType":"联合建设","scenario":"电缆排线工序的搭线/缠绕缺陷识别、生产计划排产优化与全流程质量追溯","pain":"传统电缆排线工序依赖人工干预，易发生搭线、缠绕造成损失；人工抽检与纸质记录难以快速定位缺陷，缺陷回溯耗时长、追溯困难。","solution":"分步将现场视觉缺陷识别、高级计划排产（APS）与产品编码追溯接入工业互联网平台：在排线装置加装视觉检测实时识别搭线/缠绕并预警；以排产算法优化多规格小批量的订单切换；为每盘电缆赋予唯一编码并关联生产数据，实现全流程可追溯。","stack":["机器视觉缺陷识别","APS高级计划排产","一物一码编码追溯","工业互联网平台","算法云服务"],"benefit":"产品合格率提升至95%以上，产能提高10%；缺陷回溯从人工数小时缩短至1分钟以内，可回溯8万余条生产数据快速定位缺陷产品。","metrics":[{"k":"产品合格率","v":"95%+"},{"k":"产能提升","v":"+10%"},{"k":"缺陷回溯","v":"<1分钟"}],"keywords":["电缆排线","机器视觉","排产优化","全流程追溯"],"summary":"河北唯一入选：机器视觉识别排线缺陷+APS排产+一物一码追溯，合格率95%+、产能+10%。","companyUrl":"http://www.hualuncable.com","providerUrl":"http://www.hbisdt.com","providerNote":"河钢数字技术股份有限公司"},{"id":2,"name":"基于大模型与知识图谱的中小企业政策精准匹配应用","company":"扬州市中小企业发展服务中心","region":"江苏","city":"扬州","industry":"企业服务/政务数字化","group":"公共服务","category":"大模型与生成式AI","tags":["大模型","知识图谱","政策匹配","RAG"],"provider":"扬州市中小企业发展服务中心（DeepSeek本地化 + Qwen大模型）","providerType":"自主建设","scenario":"惠企政策精准匹配：从“企业找政策”到“政策找企业”","pain":"惠企政策数量多、条款表述模糊（如“行业领先”），企业难以快速读懂并匹配自身条件；政策拆解周期长、申报门槛不清，资金兑付链路长。","solution":"构建“规则引擎 + 大模型”双引擎：对全市461条惠企政策进行AI解析，自动提取行业导向、规模标准、适用资质等核心要素建立政策标签库；结合企业画像动态匹配，打通“政策发布—智能匹配—线上申报—资金直达”闭环。","stack":["DeepSeek本地化","规则引擎+大模型双引擎","政策标签库","企业画像","智能推荐"],"benefit":"显著缩短政策拆解周期，实现政策精准“滴灌”；企业仅需输入名称即可自动适配政策，形成申报、核验、资金兑付全流程数字化闭环。","metrics":[{"k":"解析政策","v":"461条"},{"k":"服务模式","v":"政策找企业"}],"keywords":["政策匹配","知识图谱","DeepSeek","资金直达"],"summary":"规则引擎+大模型双引擎实现“政策找企业”，政策拆解、申报、兑付全流程闭环。","companyUrl":"http://sme.yangzhou.gov.cn","companyNote":"扬州市中小微企业公共服务平台"},{"id":3,"name":"基于大模型的“AI企小服”中小企业一站式智能服务应用","company":"苏州工业园区企业发展服务中心","region":"江苏","city":"苏州","industry":"企业服务/政务数字化","group":"公共服务","category":"大模型与生成式AI","tags":["大模型","AI服务体","数字画像","智能问答"],"provider":"苏州工业园区企业发展服务中心（自建AI服务体）","providerType":"自主建设","scenario":"中小企业一站式智能服务“AI企小服”：政策咨询、申报解读、政企精准对接","pain":"企业不了解政策、看不懂申报要件，线下咨询时效低；政务服务依赖人工难以7×24小时响应，政策与企业错配问题突出。","solution":"推出“企小服”AI服务体：先精细拆解各级政策条目、标准化解读申报要件，再与根据企业工商、研发、经营等数据生成的“数字画像”深度匹配，实现政策与企业精准对接，并提供7×24小时全天候咨询。","stack":["大模型","政策条目拆解","企业数字画像","智能问答","7×24服务"],"benefit":"企业获得7×24小时全天候政策咨询响应，政策与适配企业精准对接，显著降低企业申报成本、提升政策触达率与获得感。","metrics":[{"k":"服务时效","v":"7×24小时"},{"k":"匹配方式","v":"数字画像精准对接"}],"keywords":["AI企小服","智能服务","数字画像","7×24"],"summary":"“人工智能+政务”AI服务体：政策拆解+数字画像匹配，7×24小时一站式企业服务。","companyUrl":"http://sme.sipac.gov.cn"},{"id":4,"name":"基于DTFuseNet多模态模型的PTFE悬浮树脂管道固液比智能检测应用","company":"浙江巨圣氟化学有限公司","region":"浙江","city":"衢州","industry":"氟化工新材料","group":"化工新材料","category":"大模型与生成式AI","tags":["多模态模型","DTFuseNet","在线质检","混合比例预测"],"provider":"合作服务商：浙江观微智能科技有限公司（参与建设）","providerType":"产学研合作","scenario":"PTFE悬浮树脂管道输送过程中固液比（混合比例）的智能检测与工艺监测","pain":"PTFE悬浮树脂浆料输送中固液比波动直接影响产品质量，传统人工取样化验滞后、误判率高，难以应对遮挡、噪声、信号漂移等复杂工况。","solution":"自研DTFuseNet多模态融合模型，融合多传感器数据对PTFE混合比例进行实时智能预测与在线质检，提升在遮挡、噪声、信号漂移等复杂工况下的鲁棒性，显著降低人工依赖与误判率。","stack":["DTFuseNet多模态融合","多传感器融合","在线质检","混合比例智能预测"],"benefit":"显著降低人工依赖与误判率，适用于浆料输送关键工艺监测与故障预防，具备良好的工业可部署性、实时性与稳定性。","metrics":[{"k":"检测方式","v":"在线实时监测"}],"keywords":["PTFE","多模态融合","固液比","在线质检"],"summary":"自研DTFuseNet多模态模型，实现PTFE悬浮树脂管道固液比在线智能检测，鲁棒抗干扰。","companyUrl":"https://www.juhua.com.cn","companyNote":"巨化集团官网"},{"id":5,"name":"基于AI三维视觉与多机器人协同的光缆盘自动封装应用","company":"浙江东通光网物联科技有限公司","region":"浙江","city":"湖州","industry":"光通信制造","group":"电子制造","category":"机器视觉与图像智能","tags":["AI三维视觉","多机器人协同","AGV","自动封装"],"provider":"自研（自筹约80万元、自研多模态大模型智能体）","providerType":"自主建设","scenario":"光缆成品盘自动封装：盘具品牌标识识别、表面缺陷在线检测与自动包装","pain":"光缆成品包装环节盘具品牌标识一致性检验长期依赖人工目视，光线、角度、Logo近似度、人员熟练度任一波动都可能造成错装、错印、漏检；车间物流“人找料”效率低。","solution":"自研基于多模态大模型的光缆盘具标识检测智能体，实现从盘具识别、表面缺陷在线检测到自动封装；多台搭载立体视觉与多传感器融合的AGV物流车自主调度，完成“人找料”到“料找人”的转变。","stack":["多模态大模型","AI三维视觉","AGV/多机器人协同","在线缺陷检测","智能物流调度"],"benefit":"盘具标识1秒识别，质检不再依赖人工目检；库存周转率提升24.3%；AI在识别、检测、自动包装、维修知识库多点开花。","metrics":[{"k":"标识识别","v":"1秒"},{"k":"库存周转率","v":"+24.3%"}],"keywords":["光缆封装","AI质检","AGV","多机器人"],"summary":"自研多模态大模型智能体，光缆盘具标识1秒识别、自动封装，库存周转率+24.3%。","companyUrl":"http://www.zjdt.cn"},{"id":6,"name":"基于机器视觉与多机器人协同的汽车零部件激光落料生产应用","company":"安徽宝锦激光科技有限公司","region":"安徽","city":"马鞍山·博望","industry":"汽车零部件/激光加工","group":"装备制造","category":"机器视觉与图像智能","tags":["机器视觉","多机器人协同","激光落料","开卷落料线"],"provider":"自建（激光+压铸+热成型多工艺集成）","providerType":"自主建设","scenario":"汽车零部件激光开卷落料生产线的视觉定位与多机器人协同上下料","pain":"汽车零部件多品种小批量，激光落料上料依赖人工、定位精度与节拍受限；多机器人协同与快速换产难度大。","solution":"基于机器视觉实现板料定位与缺陷识别，多机器人协同完成上料、落料、分拣；结合AI控制打通“激光+压铸+热成型”多工艺集成，深度服务新能源汽车与高端装备轻量化。","stack":["机器视觉定位","多机器人协同","激光开卷落料","AI控制"],"benefit":"提升激光落料精度与节拍，降低人工依赖，支撑新能源汽车轻量化零部件高效生产，实现从单一设备制造向多工艺集成制造跨越。","metrics":[{"k":"制造模式","v":"多工艺集成"}],"keywords":["激光落料","机器视觉","多机器人","汽车轻量化"],"summary":"机器视觉定位+多机器人协同激光落料，服务新能源汽车轻量化零部件多工艺集成制造。"},{"id":7,"name":"基于AI视觉识别的终端门店巡店验真与追溯应用","company":"福建省泉州喜多多食品有限公司","region":"福建","city":"泉州","industry":"食品饮料","group":"食品饮料","category":"机器视觉与图像智能","tags":["AI视觉识别","终端巡店","验真","追溯"],"provider":"惠合科技（e店佳平台 AI陈列自检）+ 一物一码追溯体系","providerType":"第三方平台赋能","scenario":"终端门店巡店验真与全链路追溯：陈列自检、门店验真、防伪与渠道管控","pain":"终端门店数量多、分布广，陈列标准执行靠业务人员人工巡检、效率低且难以验真；渠道窜货、促销核销难追溯。","solution":"基于AI视觉识别的终端巡店：业务/经销商人员拍摄货架照片，AI自动完成陈列自检与生动化核验；结合“一物一码”为每件商品赋唯一身份，扫码完成门店验真、防伪与渠道追溯闭环。","stack":["AI陈列自检","货架图像识别","一物一码","渠道管控","追溯体系"],"benefit":"降低人工巡店成本、提升陈列合规率与巡检真实性，实现商品从出厂到终端全链路可追溯，保障渠道价格与促销有效性。","metrics":[{"k":"追溯范围","v":"全链路可追溯"}],"keywords":["终端巡店","AI陈列自检","一物一码","渠道管控"],"summary":"AI视觉陈列自检+一物一码，实现终端门店巡店验真与全链路追溯闭环。","companyUrl":"http://www.xiduoduo.com.cn","providerUrl":"http://www.hzhuihe.cn","providerNote":"杭州惠合信息科技有限公司（e店佳）"},{"id":8,"name":"基于AI视觉检测与数字孪生的口服液体制剂质量管控与智能仓储应用","company":"华润三九（南昌）药业有限公司","region":"江西","city":"南昌","industry":"医药制造","group":"生物医药","category":"机器视觉与图像智能","tags":["AI视觉检测","数字孪生","智能仓储","质量管控"],"provider":"自建（华润三九智能制造体系）","providerType":"自主建设","scenario":"口服液体制剂质量管控与智能仓储：灯检自动化、车间数字孪生、立体仓储调度","pain":"口服液体制剂灯检依赖人工目检，漏检风险高、速度慢；车间管控与仓储调度以人工为主，产能瓶颈突出。","solution":"应用AI视觉识别结合高压放电技术，推动PVC包装口服液灯检全产线自动化联动；基于数字孪生建立全车间仿真模型为制造关键环节提供决策支持；打通智能仓储实现物料与成品自动化调度。","stack":["AI视觉灯检","高压放电检测","数字孪生车间","智能仓储","全产业链溯源"],"benefit":"灯检精度与速度双提升，车间可视化与实时预警，有效缓解产能瓶颈，保障口服液体制剂质量稳定。","metrics":[{"k":"灯检模式","v":"全产线自动化联动"}],"keywords":["口服液灯检","数字孪生","智能仓储","质量追溯"],"summary":"AI视觉+高压放电全自动化灯检，数字孪生车间+智能仓储，破解口服液体制剂产能瓶颈。","companyUrl":"https://www.999.com.cn","companyNote":"华润三九医药官网"},{"id":9,"name":"基于工业智能体的化工生产日报自动生成与物料平衡核算应用","company":"江西晨光新材料股份有限公司","region":"江西","city":"九江·湖口","industry":"有机硅/化工新材料","group":"化工新材料","category":"大模型与生成式AI","tags":["工业智能体","生产日报自动生成","物料平衡核算","工业互联网"],"provider":"江西移动（5G+新材料联合建设）","providerType":"联合建设","scenario":"化工生产日报自动生成与物料平衡核算","pain":"化工生产日报人工汇总耗时长、易出错；物料投入产出平衡核算依赖人工确认，生产管理精细化水平低。","solution":"建设企业级工业互联网平台与MES，以物料平衡为主线覆盖装置加工、进出厂、罐区管理；内置200余个工业APP，接入384个车间重要点位实时数据，引入AI算法实现生产日报自动生成与物料平衡自动核算。","stack":["工业互联网平台","MES物料平衡","AI算法","工业APP","5G专网"],"benefit":"生产率提高50%，产品生产周期缩短5%以上，产品合格率达99.9%以上行业领先水平。","metrics":[{"k":"生产率","v":"+50%"},{"k":"生产周期","v":"-5%"},{"k":"合格率","v":"99.9%+"}],"keywords":["生产日报","物料平衡","工业APP","5G"],"summary":"工业互联网+工业智能体：生产日报自动生成、物料平衡自动核算，生产率+50%。","companyUrl":"http://www.cgsilane.com","providerUrl":"https://www.chinamobile.com/aboutus/culture/intro/province_culture_intro/jx/","providerNote":"中国移动通信集团江西有限公司"},{"id":10,"name":"基于大小模型融合的特种铜材退火镀锡炉温自适应控制应用","company":"江西康成特导新材股份有限公司","region":"江西","city":"鹰潭","industry":"铜合金材料加工","group":"有色金属","category":"大模型与生成式AI","tags":["大小模型融合","炉温自适应控制","退火镀锡","时序优化"],"provider":"自研","providerType":"自主建设","scenario":"特种铜材退火镀锡工序的炉温自适应控制","pain":"退火镀锡工序炉温控制依赖人工经验，温度波动影响铜线性能与镀层质量；多规格切换频繁，参数难以及时实时优化。","solution":"采用大小模型融合策略：小模型负责高频实时炉温预测与快速调节，大模型负责工艺知识推理与参数寻优，实现退火镀锡炉温自适应控制，稳定镀层质量并降低能耗。","stack":["大小模型融合","炉温实时预测","工艺参数寻优","自适应控制"],"benefit":"稳定特种铜材退火镀锡质量、减少温度波动带来的性能偏差，支撑Φ0.016mm级铜合金线材等高精产品稳定量产。","metrics":[{"k":"控制方式","v":"炉温自适应"}],"keywords":["铜材退火镀锡","炉温控制","大小模型"],"summary":"大小模型融合驱动退火镀锡炉温自适应控制，稳定特种铜材镀层质量。","companyUrl":"http://www.kc-group.cn"},{"id":11,"name":"基于开源大模型生产执行智能体的产供销风险预警应用","company":"江西中易高精电子材料有限公司","region":"江西","city":"鹰潭·贵溪","industry":"特种电磁线/电子材料","group":"电子制造","category":"大模型与生成式AI","tags":["开源大模型","生产执行智能体","产供销风险预警","数字孪生"],"provider":"自研（数据驱动柔性智能工厂）","providerType":"自主建设","scenario":"特种电磁线产供销协同风险预警：订单、生产、供应全链路风险识别与动态调整","pain":"特种电磁线生产流程长、订单波动大，产供销数据分散，计划排产依赖人工经验，交期与库存风险难以提前预警。","solution":"基于开源大模型构建生产执行智能体，融合一体化智能管理平台与数字孪生系统，实现计划自动排产、全流程可视化管控，并对产供销环节进行风险预警与动态调整。","stack":["开源大模型","生产执行智能体","数字孪生","自动排产","风险预警"],"benefit":"将生产执行与产供销数据贯通于智能体之上，实现订单、生产、供应环节风险的提前识别与预警，提升计划排产与产销协同效率，保障特种微细电磁线、漆包铜扁线、键合引线等微电连接材料的稳定交付。","metrics":[{"k":"管控方式","v":"产供销风险预警"}],"keywords":["电磁线","开源大模型","生产执行智能体","风险预警"],"summary":"开源大模型生产执行智能体贯通产供销数据，实现风险事前预警与产销协同。"},{"id":12,"name":"基于大模型的废旧金属回收智能定价与全链路闭环管控应用","company":"江西保太有色金属集团有限公司","region":"江西","city":"鹰潭","industry":"再生有色金属","group":"有色金属","category":"大模型与生成式AI","tags":["大模型","智能定价","全链路闭环管控","工业互联网"],"provider":"自研（保太云智能制造工业互联网平台）","providerType":"自主建设","scenario":"废旧金属回收智能定价与回收—加工—销售全链路闭环管控","pain":"废旧金属回收定价依赖人工、价格混乱，供应商结算效率低；回收、加工、物流数据分散，全链路管控难。","solution":"基于“保太云”平台与大模型构建“保太价”动态定价体系，集成供应商协同、车辆叫号、智能分拣、生产管理、异常检验、结算付款全流程数字化，形成回收全链条闭环管控。","stack":["保太云平台","动态定价","智能分拣","供应商协同","结算自动化"],"benefit":"“保太价”成为行业参考风向标，报价日浏览量超10万人次；带动2万余家废品供应商同步智改数转，回收网络覆盖全国20余省区市。","metrics":[{"k":"报价日浏览","v":"10万+"},{"k":"带动供应商","v":"2万+"}],"keywords":["再生金属","智能定价","全链路闭环","保太价"],"summary":"保太云+大模型构建“保太价”动态定价体系，废旧金属回收全链路闭环，带动2万+供应商智改数转。","companyUrl":"http://www.baotaigroup.com.cn"},{"id":13,"name":"基于AI时序预测模型的PCB微钻针质量预警与根因定位应用","company":"江西胜源新辰精密工业有限公司","region":"江西","city":"吉安","industry":"电子元器件/精密刀具","group":"电子制造","category":"数据智能与预测分析","tags":["AI时序预测","质量预警","根因定位"],"provider":"自研","providerType":"自主建设","scenario":"PCB微钻针生产过程质量预警与缺陷根因定位","pain":"PCB微钻针属于高精密耗材，质量波动与工艺参数强相关；传统事后检测难以及时预警，缺陷根因定位靠经验、耗时长。","solution":"基于AI时序预测模型对微钻针生产关键工艺参数进行实时监控与趋势预测，异常发生前提前预警，并结合参数关联分析自动定位根因，指导工艺及时纠偏。","stack":["AI时序预测","过程质量监控","根因分析","工艺参数关联"],"benefit":"将质量管控从事后检测前移到事前预警，降低微钻针不良率、减少批量质量损失，支撑高端AI算力板高精度加工需求。","metrics":[{"k":"管控模式","v":"事前预警"}],"keywords":["PCB微钻针","时序预测","质量预警","根因定位"],"summary":"AI时序预测实现PCB微钻针质量事前预警与根因定位，减少批量质量损失。","companyUrl":"http://www.pcbdrill.com","companyNote":"母公司江西明和通达精工官网"},{"id":14,"name":"基于工业视觉模型的钢构件智能焊接系统应用","company":"智迈德股份有限公司","region":"山东","city":"潍坊","industry":"智能焊接装备","group":"装备制造","category":"机器视觉与图像智能","tags":["工业视觉模型","智能焊接","焊缝跟踪","复合视觉传感器"],"provider":"自研（BAYKAL复合视觉传感器工作站）","providerType":"自主建设","scenario":"装配式建筑钢梁智能焊接的视觉引导与焊缝跟踪","pain":"钢结构构件非标多品种、焊缝位置偏差大，机器人按预设轨迹“盲焊”易焊偏、撞枪；焊工依赖度高、技能人才紧缺。","solution":"配备BAYKAL复合视觉传感器（不依赖自然光）：大视距粗定位+小视距精准寻位纠偏，前馈与反馈结合的焊缝跟踪在行进中实时修正；配合碰撞检测与奇异点规避，实现钢梁柔性化智能焊接。","stack":["复合视觉传感器","焊缝跟踪","双定位寻位纠偏","碰撞检测","柔性焊接"],"benefit":"焊接精度高、速度快，解决“多品种”换型难，降低对熟练焊工依赖，支撑装配式建筑钢结构柔性化生产。","metrics":[{"k":"定位模式","v":"大/小视距双定位"}],"keywords":["钢构件焊接","视觉引导","焊缝跟踪","柔性制造"],"summary":"复合视觉传感器双定位+焊缝实时跟踪，实现钢构件“免示教”柔性智能焊接。","companyUrl":"http://www.zhimaide.com"},{"id":15,"name":"基于行业大模型的煤基化工全流程智能管控应用","company":"山东恒信高科能源有限公司","region":"山东","city":"泰安·宁阳","industry":"煤基化工","group":"化工新材料","category":"大模型与生成式AI","tags":["行业大模型","智能体","工艺优化","设备健康预测"],"provider":"联合山东省计算中心（国家超级计算济南中心）定制开发","providerType":"产学研合作","scenario":"煤基化工全流程智能管控：知识应用、报警分析、设备健康预测、工艺智能优化","pain":"煤化工装置非线性、大滞后、多变量强耦合，人工盯盘参数频繁超区间波动、报警频发，能耗高、产品质量不稳定。","solution":"联合山东省计算中心二次开发煤基精细化工产业大模型，打造知识应用、报警分析、设备健康预测、工艺智能优化四大智能体；大模型以多变量协同优化自动接管阀门与工艺条件调节。","stack":["行业垂域大模型","多变量协同优化","四大智能体","报警分析","设备健康预测"],"benefit":"装置报警总次数下降94.09%，关键被控变量波动平均降低30%—70%，人工操作频次下降80%—98%，装置自控率提升至98%。","metrics":[{"k":"报警次数","v":"-94.09%"},{"k":"变量波动","v":"-30%~70%"},{"k":"自控率","v":"98%"}],"keywords":["煤化工","行业大模型","智能体","工艺优化"],"summary":"煤基化工垂域大模型+四大智能体，报警-94.09%、自控率98%，全流程质效跃升。","companyUrl":"http://www.sdhxgk.cn","providerUrl":"http://www.nsccjn.cn","providerNote":"国家超级计算济南中心"},{"id":16,"name":"基于多智能体协同的工矿装备营销询盘应答与智能报价应用","company":"山东中煤工矿物资集团有限公司","region":"山东","city":"济宁","industry":"工矿装备贸易","group":"装备制造","category":"多智能体协同","tags":["多智能体协同","LLM","RAG","智能报价"],"provider":"自研（中煤智人AI系统/智能研究院）","providerType":"自主建设","scenario":"工矿装备营销询盘应答与智能报价（含跨境贸易）","pain":"跨境工矿装备询盘多语种、跨时区，人工应答慢、报价靠经验、商务资料生成耗时，无法实现24小时服务。","solution":"自研“中煤智人AI系统”，依托LLM大模型、RAG行业知识库、多模态智能体集群，自动解析工况需求、匹配矿机方案、生成商务资料与智能报价，实现内外贸一体化智能运营。","stack":["LLM大模型","RAG知识库","多智能体集群","智能报价","跨境贸易"],"benefit":"询盘自动解析与24小时不间断服务，缩短报价与商务响应周期，拓展矿山装备、工矿物资外贸新赛道。","metrics":[{"k":"服务时效","v":"24小时不间断"}],"keywords":["工矿装备","询盘应答","智能报价","多智能体"],"summary":"中煤智人AI系统多智能体集群，自动解析询盘、匹配方案、智能报价，赋能跨境贸易。","companyUrl":"http://www.zhongmeigk.com"},{"id":17,"name":"基于多智能体协同的电力检测装备研发选型及报告生成应用","company":"河南宏博测控技术有限公司","region":"河南","city":"郑州","industry":"电力检测装备","group":"装备制造","category":"多智能体协同","tags":["多智能体协同","研发选型","报告生成"],"provider":"自研","providerType":"自主建设","scenario":"电力检测装备的研发选型与检测报告自动生成","pain":"电力检测装备型号多、参数复杂，研发选型依赖专家经验；检测报告编制重复劳动多、耗时长、易出错。","solution":"基于多智能体协同构建电力检测装备研发选型与报告生成应用：选型智能体根据检测需求推荐装备配置，报告智能体自动归集检测数据并生成标准化报告。","stack":["多智能体协同","选型推荐","报告自动生成","知识库"],"benefit":"缩短研发选型周期、降低报告编制工作量，提升电力检测业务标准化与效率，支撑电力检测领域智能化升级。","metrics":[{"k":"报告模式","v":"自动生成"}],"keywords":["电力检测","多智能体","选型","报告生成"],"summary":"多智能体协同支撑电力检测装备研发选型与检测报告自动生成。","companyUrl":"http://www.hnhbck.com"},{"id":18,"name":"基于工业视觉模型的氧化锌压敏电阻片柔性生产应用","company":"南阳金冠实业有限公司","region":"河南","city":"南阳","industry":"电子元器件","group":"电子制造","category":"机器视觉与图像智能","tags":["工业视觉模型","柔性生产","缺陷检测"],"provider":"自研/联合（工业视觉落地柔性制造）","providerType":"自主建设","scenario":"氧化锌压敏电阻片柔性生产：外观缺陷检测与柔性制造","pain":"压敏电阻片产量大、外观缺陷细小，人工检测效率低、漏检率高；多规格混产对柔性制造要求高。","solution":"基于工业视觉模型落地电子元器件柔性制造环节，实现压敏电阻片外观缺陷的自动识别与分拣，并配合产线柔性调度适应多规格生产。","stack":["工业视觉模型","缺陷识别分拣","柔性产线调度"],"benefit":"提升压敏电阻片检测效率与产品品质，减少人工目检依赖，支撑电子元器件柔性化高效生产。","metrics":[{"k":"制造模式","v":"柔性生产"}],"keywords":["压敏电阻","工业视觉","柔性生产","缺陷检测"],"summary":"工业视觉模型落地压敏电阻片柔性制造，自动识别外观缺陷并分拣。","companyUrl":"http://www.nyjgsy.com"},{"id":19,"name":"基于AI视觉模型的新能源汽车电驱动定子焊接缺陷智能识别应用","company":"博格华纳汽车零部件（武汉）有限公司","region":"湖北","city":"武汉","industry":"汽车零部件","group":"装备制造","category":"机器视觉与图像智能","tags":["AI视觉模型","焊接缺陷识别","MES追溯"],"provider":"自建（AI视觉模型嵌入检测工位）","providerType":"自主建设","scenario":"新能源汽车电驱动定子焊接缺陷智能识别","pain":"电驱动定子焊接质量直接关系电机性能与安全，人工检测漏焊、虚焊、偏移等缺陷效率低、易漏检。","solution":"将AI视觉模型嵌入电驱动定子焊接检测工位，实时识别漏焊、虚焊、偏移等五类缺陷；检测数据同步接入MES与质量追溯系统，实现100%在线检测。","stack":["AI视觉模型","焊接缺陷识别","MES","质量追溯"],"benefit":"实现100%在线检测，缺陷识别准确率99.9%以上，人工检测工作量下降80%以上。","metrics":[{"k":"在线检测","v":"100%"},{"k":"识别准确率","v":"99.9%+"},{"k":"人工检测","v":"-80%+"}],"keywords":["电驱动定子","焊接缺陷","AI视觉","MES追溯"],"summary":"AI视觉模型嵌入定子焊接检测，识别五类缺陷、100%在线检测，人工工作量-80%。","companyUrl":"https://www.borgwarner.com/zh/home","companyNote":"博格华纳中国官网"},{"id":20,"name":"基于AI蛋白质模型的高性能诊断用酶设计与高通量筛选应用","company":"武汉瀚海新酶生物科技有限公司","region":"湖北","city":"武汉","industry":"生物医药","group":"生物医药","category":"AI for Science","tags":["AI蛋白质模型","酶设计","高通量筛选","AI4S"],"provider":"自研（Hevo AI+平台），合作赛陇生物等","providerType":"自主建设","scenario":"高性能诊断用酶的智能设计与高通量筛选","pain":"酶研发长期“经验试错”，单轮“设计—构建—测试—学习”(DBTL)周期长达1—2个月，有效突变检出率不足1%，关键酶原料被海外垄断。","solution":"构建AI辅助酶定向进化平台（Hevo AI+），以AI蛋白质模型对海量虚拟突变体进行活性与稳定性预测并优先排序，将需要实际验证的突变体从百万级锐减至万级/千级，再经超高通量筛选完成验证。","stack":["AI蛋白质模型","虚拟筛选","高通量筛选","定向进化","DBTL循环"],"benefit":"研发从“试错型”转向“预测与设计型”，有效突变检出率与筛选广度大幅提升、研发周期显著缩短，推动诊断用酶国产替代。","metrics":[{"k":"虚拟筛选","v":"百万→万/千级"}],"keywords":["诊断用酶","AI蛋白质模型","高通量筛选","国产替代"],"summary":"AI蛋白质模型+高通量筛选，酶研发从“试错”走向“预测设计”，助推诊断用酶国产替代。","companyUrl":"http://www.hzymes.com"},{"id":21,"name":"基于大语言模型的体系文件条款一致性智能比对应用","company":"日精仪器武汉有限公司","region":"湖北","city":"武汉","industry":"仪器仪表","group":"装备制造","category":"大模型与生成式AI","tags":["大语言模型","RAG","体系文件比对"],"provider":"自建（内网文件核准智能体）","providerType":"自主建设","scenario":"质量管理体系文件条款一致性智能比对","pain":"质量管理体系文件数量多、版本更新频繁，人工逐条比对版本差异、核验引用表单有效性耗时耗力，跨部门会签周期长。","solution":"在企业内网部署基于大语言模型与RAG技术的“文件核准智能体”，自动解析条款、比对版本差异、核验引用表单有效性，生成结构化报告交工程师复核。","stack":["大语言模型","RAG","条款解析","版本比对","结构化报告"],"benefit":"单份文件照合工时由约3小时降至30分钟以内，核查效率提升80%以上，跨部门会签周期由2—3天缩短至1天以内。","metrics":[{"k":"照合工时","v":"3h→30min"},{"k":"核查效率","v":"+80%"},{"k":"会签周期","v":"2-3天→1天内"}],"keywords":["体系文件","条款比对","RAG","会签"],"summary":"内网部署大语言模型+RAG“文件核准智能体”，照合3小时→30分钟、会签缩至1天。","companyUrl":"http://www.wh-ns.cn"},{"id":22,"name":"基于AI视觉的机加工图纸比对与检测作业指导书自动生成应用","company":"武汉泛洲中越合金材料股份有限公司","region":"湖北","city":"武汉","industry":"有色金属机加工","group":"有色金属","category":"机器视觉与图像智能","tags":["AI视觉","图纸比对","检测作业指导书自动生成"],"provider":"自研（AI视觉平台）","providerType":"自主建设","scenario":"机加工图纸识别比对与检测作业指导书（检测卡）自动生成","pain":"客户来图与内部图纸人工比对耗时，检测卡编制依赖人工、易错；气门导管等精密件外观检测漏判风险高。","solution":"将客户来图与内部图纸识别比对、检测卡生成接入AI视觉平台，以历史机加工图纸微调模型，通过“气泡号”标注关联尺寸、公差与图纸坐标，自动生成结构化检测卡；外观检测实现零漏判。","stack":["AI视觉平台","图纸识别比对","气泡号标注","检测卡自动生成"],"benefit":"单页图纸识别缩短至30秒以内，检测卡自动生成准确率98%以上，编制工作量下降80%。","metrics":[{"k":"图纸识别","v":"<30秒"},{"k":"检测卡准确率","v":"98%+"},{"k":"编制工作量","v":"-80%"}],"keywords":["图纸比对","检测卡生成","AI视觉","机加工"],"summary":"AI视觉平台自动比对图纸并生成检测卡，识别<30秒、准确率98%+、工作量-80%。","companyUrl":"https://www.fzchuetsu.com"},{"id":23,"name":"基于AI调度与立体仓储的全自动板材加工应用","company":"霍立克电气有限公司","region":"湖北","city":"武汉","industry":"电气装备","group":"装备制造","category":"智能调度与物流优化","tags":["AI调度","立体仓储","板材加工","MOM"],"provider":"自建（联通MOM制造运营平台）","providerType":"自主建设","scenario":"全自动板材加工：板材立体仓储与机器人折剪冲数控加工联动","pain":"电气车间板材靠人工查找、立体库与折剪冲数控设备节拍脱节，仓储人工成本高、查找耗时。","solution":"将自动化板料立体库、机器人折剪冲数控加工中心与制造运营管理平台（MOM）全面联通，由智能调度算法统筹供料与加工节拍，实现板材自动出库与多台数控设备排程高效衔接。","stack":["智能调度算法","自动化板料立体库","机器人折剪冲","MOM平台","排程衔接"],"benefit":"系统连续稳定运行1年以上，车间板材查找时间缩短90%，仓储人工成本降低60%。","metrics":[{"k":"查找时间","v":"-90%"},{"k":"仓储人工","v":"-60%"}],"keywords":["板材加工","立体仓储","智能调度","MOM"],"summary":"立体库+MOM+智能调度打通，板材自动出库与数控加工衔接，查找时间-90%。","companyUrl":"http://www.hlkdq.com"},{"id":24,"name":"基于MES-吊挂系统数据融合的服装生产动态排产与敏捷交付应用","company":"武汉祖旺制衣有限公司","region":"湖北","city":"武汉","industry":"服装制造","group":"纺织服装","category":"数据融合与智能排产","tags":["MES融合","吊挂系统","排产大模型","动态排产"],"provider":"自建（本地排产大模型）","providerType":"自主建设","scenario":"服装生产动态排产与敏捷交付","pain":"服装订单多品种小批量、插单频繁，人工排产难以及时响应，订单准时交付率低（75%）。","solution":"将缝制吊挂系统工位级实时记录接入MES，基于历史工单数据微调本地排产大模型；出现节拍偏差或紧急插单时，模型自动推演动态重排建议，经计划员确认后下发执行。","stack":["MES","吊挂系统数据融合","排产大模型","动态重排","敏捷交付"],"benefit":"上线三个月，订单准时交付率由75%提升至98%。","metrics":[{"k":"准时交付率","v":"75%→98%"}],"keywords":["服装排产","吊挂系统","MES","大模型","敏捷交付"],"summary":"MES融合吊挂系统工位级数据，本地排产大模型动态重排，准交率75%→98%。"},{"id":25,"name":"基于工业大模型协同的板材制造智能排产与供应链决策应用","company":"广西大王椰新材料科技有限公司","region":"广西","city":"来宾·象州","industry":"木材加工/家居板材","group":"建材家居","category":"大模型与生成式AI","tags":["工业大模型","智能排产","供应链决策","MES"],"provider":"自建（MES/MRP/数字孪生 + 工业大模型）","providerType":"自主建设","scenario":"板材制造智能排产与供应链决策","pain":"家具装饰板材订单波动大，排产靠经验、订单一多就手忙脚乱，库存与供应链协同能力弱。","solution":"建设MES数字化生产管理平台、数字孪生车间设备管理平台，引入工业大模型协同智能排产与供应链决策，实现自动采集、数据分析、闭环管理，重构板材数智化工厂。","stack":["工业大模型","MES","MRP","数字孪生","供应链决策"],"benefit":"MES上线后生产效率提升40%，库存周转率提升30%，2025年产值超2亿元；获广西“先进级智能工厂”与自治区企业技术中心认定。","metrics":[{"k":"生产效率","v":"+40%"},{"k":"库存周转","v":"+30%"},{"k":"2025产值","v":"2亿+"}],"keywords":["板材制造","智能排产","供应链决策","工业大模型"],"summary":"工业大模型协同智能排产与供应链决策，效率+40%、库存周转+30%。","companyUrl":"https://www.dwywood.com","companyNote":"大王椰品牌官网"},{"id":26,"name":"基于工业视觉模型的锂亚电池电芯组装与注液质量智能管控应用","company":"广西睿奕新能源股份有限公司","region":"广西","city":"梧州","industry":"锂亚电池","group":"新能源","category":"机器视觉与图像智能","tags":["工业视觉模型","电芯组装","注液质量管控"],"provider":"自治区“人工智能+制造”立项（工业以太网 + AI视觉）","providerType":"联合建设","scenario":"锂亚电池电芯组装与注液质量智能管控","pain":"锂亚电池电芯组装与注液工序对定位精度要求高，焊接缺陷漏检率高（25%），人工质检难以保障一致性与追溯。","solution":"实施“人工智能驱动锂亚电池电芯组装及自动化注液产线改造”，AI视觉检测部署于全自动上料、注液定位、焊接定位、焊接缺陷检测等关键工位，MES同步采集产量、良品率等全流程数据。","stack":["工业视觉模型","注液定位","焊接缺陷检测","MES追溯","工业以太网"],"benefit":"注液定位精度进一步提升，焊接缺陷漏检率由25%降至0.5%以下，识别准确率达99.5%以上。","metrics":[{"k":"漏检率","v":"25%→0.5%"},{"k":"识别准确率","v":"99.5%+"}],"keywords":["锂亚电池","注液质量","焊接检测","工业视觉"],"summary":"AI视觉+自动化注液产线改造，焊接缺陷漏检率25%→0.5%、准确率99.5%+。","companyUrl":"http://www.ramwaybat.com"},{"id":27,"name":"基于MES与AI视觉的锂电池生产追溯及多工序缺陷检测应用","company":"广西宁福新能源科技有限公司","region":"广西","city":"南宁","industry":"锂电池","group":"新能源","category":"机器视觉与图像智能","tags":["MES","AI视觉","生产追溯","多工序缺陷检测"],"provider":"自建（多氟多旗下）","providerType":"自主建设","scenario":"锂电池生产追溯及多工序缺陷检测","pain":"锂电池工序多、缺陷类型复杂，质量追溯难；传统抽检难以覆盖全工序，安全隐患与不良品管控压力大。","solution":"依托MES系统搭建生产数据采集、实时监控与可视化追溯体系，从原料批次到每颗电芯的生产参数全程留痕；结合AI视觉实现多工序缺陷自动检测，不良品信息在系统内冻结。","stack":["MES","AI视觉检测","全生命周期追溯","数据采集监控"],"benefit":"实现新能源电池从生产到回收全生命周期来源可查、去向可追，多工序缺陷检测自动化，显著降低不良品流出风险。","metrics":[{"k":"追溯范围","v":"全生命周期"}],"keywords":["锂电池","MES","AI视觉","追溯","缺陷检测"],"summary":"MES全生命周期追溯+AI视觉多工序缺陷检测，电芯从原料到回收全程可查可追。","companyUrl":"http://www.dfdchem.com","companyNote":"多氟多集团官网"},{"id":28,"name":"基于工业视觉模型的电磁线在线缺陷检测应用","company":"海南金盘智能科技股份有限公司","region":"海南","city":"海口","industry":"电气装备","group":"装备制造","category":"机器视觉与图像智能","tags":["工业视觉模型","电磁线缺陷检测","在线检测"],"provider":"自研（金盘科技数字化工厂体系）","providerType":"自主建设","scenario":"电磁线（漆包线）在线缺陷检测","pain":"电磁线是变压器核心材料，表面缺陷细微、生产速度高，人工抽检难以全覆盖，缺陷漏检影响产品性能与安全。","solution":"基于工业视觉模型构建电磁线在线缺陷检测系统，采用高分辨率相机与高亮度光源组成机器视觉体系，对漆包线表面缺陷进行微米级实时识别与分级报警，并与工艺参数自适应控制联动。","stack":["工业视觉模型","高分辨率成像","在线缺陷检测","工艺参数自适应"],"benefit":"实现电磁线缺陷在线全覆盖检测，支撑干式变压器数字化工厂单月产能突破200万kVA，电磁线车间挤压产能翻倍。","metrics":[{"k":"单月产能","v":"200万kVA+"}],"keywords":["电磁线","在线检测","工业视觉","干式变压器"],"summary":"工业视觉模型实现电磁线缺陷在线全覆盖检测，支撑数字化工厂单月产能200万kVA+。","companyUrl":"https://www.jst.com.cn"},{"id":29,"name":"基于数字孪生与质量在线检测的钛合金锻造智能管控应用","company":"兰州兰石超合金新材料有限公司","region":"甘肃","city":"兰州","industry":"钛合金锻造","group":"装备制造","category":"数字孪生与仿真","tags":["数字孪生","在线检测","快锻","碳足迹"],"provider":"兰石集团自建（125MN快锻液压机组）","providerType":"自主建设","scenario":"钛合金锻造智能管控：数字孪生与质量在线检测","pain":"高端钛合金锻件工艺复杂、对锻造过程一致性要求高，传统人工管控难以实现全过程精准诊断与质量追溯。","solution":"依托125MN快锻液压机组集成智能工艺系统、数字孪生系统、在线检测系统与碳足迹追踪系统，用数据连接车间各单元，对超合金锻造过程进行规划、管理、诊断与优化。","stack":["数字孪生","在线检测","智能工艺系统","碳足迹追踪","快锻机组"],"benefit":"提升高端锻件自主制造能力与过程一致性，打造快锻行业智能制造与数字化车间样板，助力高端装备制造业高质量发展。","metrics":[{"k":"锻压能力","v":"万吨级智能锻压"}],"keywords":["钛合金锻造","数字孪生","在线检测","快锻"],"summary":"125MN快锻机组集成数字孪生+在线检测+碳足迹追踪，打造快锻行业数字化样板。","companyUrl":"http://www.lsjt.com.cn","companyNote":"兰石集团官网"},{"id":30,"name":"基于多智能体协同的制造资源统筹与智能排程应用","company":"青岛中集冷藏箱制造有限公司","region":"青岛","city":"青岛","industry":"冷藏集装箱制造","group":"装备制造","category":"多智能体协同","tags":["多智能体协同","智能排程","APS","制造资源统筹"],"provider":"自建（APS智能排产 + AI智能体）","providerType":"自主建设","scenario":"制造资源统筹与智能排程","pain":"冷藏集装箱订单波动大、定制化多、人工依赖高，制造资源（产能/物料/人员/设备）统筹难，排产效率低。","solution":"依托AI智能设计与排产智能体，搭建APS智能排产系统，打通ERP、MOM、PLM全系统数据，整合全部生产要素，建立以换型成本、设备负荷、交期权重为核心的调度算法，自主生成最优排程方案。","stack":["多智能体协同","APS智能排产","ERP/MOM/PLM数据打通","调度算法"],"benefit":"扭转传统制造低效困局，应对海外订单峰谷波动，机械臂接管折弯、翻转等工位，实现全球首座集装箱行业“灯塔工厂”级智造。","metrics":[{"k":"工厂等级","v":"灯塔工厂"}],"keywords":["冷藏箱","APS","智能排程","多智能体","制造资源"],"summary":"APS智能排产打通ERP/MOM/PLM，多智能体统筹制造资源，支撑灯塔工厂智造。","companyUrl":"https://www.qdcimc.com"},{"id":31,"name":"基于AI视觉检测的PCBA灌胶缺陷管控与快速换产应用","company":"青岛领智电子科技有限公司","region":"青岛","city":"青岛","industry":"电子制造/PCBA","group":"电子制造","category":"机器视觉与图像智能","tags":["AI视觉检测","PCBA灌胶","缺陷管控","快速换产"],"provider":"卡奥斯COSMOPlat（创智物联胶州互联工厂）","providerType":"第三方平台赋能","scenario":"PCBA灌胶缺陷管控与快速换产","pain":"切换型号需对照纸质文件手动设置灌胶参数，A/B胶料配比靠定期人工抽检，溢胶、缺胶及元器件底部气泡只能人工目检，换产时间长、缺陷难以及时发现。","solution":"基于AI视觉检测平台，采用UV组合光源多波长成像获取灌胶高清图像，自动识别溢胶、缺胶、气泡等缺陷；结合工艺参数自动下发实现快速换产与双组分树脂灌胶精准管控。","stack":["AI视觉检测","UV组合光源多波长成像","缺陷识别","快速换产"],"benefit":"支持多种产品同时在线生产，实现0换产时间，打胶精度由±0.5mm提升至±0.1mm，打胶不良率由3.2%降至0.1%以下。","metrics":[{"k":"换产时间","v":"0"},{"k":"打胶精度","v":"±0.5→±0.1mm"},{"k":"不良率","v":"3.2%→0.1%"}],"keywords":["PCBA灌胶","AI视觉","快速换产","缺陷管控"],"summary":"卡奥斯AI视觉+UV多波长成像，PCBA灌胶缺陷管控，0换产、不良率3.2%→0.1%。","companyUrl":"https://www.cosmoplat.com","companyNote":"卡奥斯COSMOPlat官网","providerUrl":"https://www.cosmoplat.com","providerNote":"卡奥斯COSMOPlat"}];
+(function(){
+  var CASES = window.CASES;
+  var RECO = {
+    "河北":"河北省工业和信息化厅","江苏":"江苏省工业和信息化厅","浙江":"浙江省经济和信息化厅",
+    "安徽":"安徽省工业和信息化厅","福建":"福建省工业和信息化厅","江西":"江西省工业和信息化厅",
+    "山东":"山东省工业和信息化厅","河南":"河南省工业和信息化厅","湖北":"湖北省经济和信息化厅",
+    "广西":"广西壮族自治区工业和信息化厅","海南":"海南省工业和信息化厅","甘肃":"甘肃省工业和信息化厅",
+    "青岛":"青岛市民营经济发展局"
+  };
+  var PALETTE = ["#1d4ed8","#0ea5e9","#7c3aed","#f59e0b","#10b981","#e11d48","#0891b2","#f97316","#8b5cf6","#059669","#dc2626","#0d9488","#ca8a04"];
+  var state = { q:"", region:"", category:"", industry:"", provider:"", tag:"" };
+
+  function countBy(key){
+    var m={};
+    CASES.forEach(function(c){ var v=c[key]; if(v){ m[v]=(m[v]||0)+1; } });
+    return m;
+  }
+  function sortedKeys(obj){
+    return Object.keys(obj).sort(function(a,b){ return obj[b]-obj[a] || a.localeCompare(b,'zh'); });
+  }
+
+  function filtered(){
+    var q = state.q.trim().toLowerCase();
+    return CASES.filter(function(c){
+      if(state.region && c.region!==state.region) return false;
+      if(state.category && c.category!==state.category) return false;
+      if(state.industry && c.group!==state.industry) return false;
+      if(state.provider && c.providerType!==state.provider) return false;
+      if(state.tag && c.tags.indexOf(state.tag)<0 && c.stack.indexOf(state.tag)<0) return false;
+      if(q){
+        var hay = [c.name,c.company,c.industry,c.group,c.category,c.provider,c.providerType,c.city,c.scenario,c.summary,c.pain,c.solution,c.benefit].concat(c.tags,c.stack,c.keywords).join(" ").toLowerCase();
+        if(hay.indexOf(q)<0) return false;
+      }
+      return true;
+    });
+  }
+
+  function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  // ---------- Stats ----------
+  function renderStats(){
+    var regions = sortedKeys(countBy("region")).length;
+    var groups = sortedKeys(countBy("group")).length;
+    var cats = sortedKeys(countBy("category")).length;
+    var cards = [
+      {num:CASES.length, lbl:"数智化转型典型案例"},
+      {num:regions, lbl:"覆盖省区市"},
+      {num:groups, lbl:"涉及行业"},
+      {num:cats, lbl:"技术大类"}
+    ];
+    var g = document.getElementById("statGrid");
+    g.innerHTML = "";
+    cards.forEach(function(s){
+      var d=el("div","stat"); var n=el("div","num",s.num); var l=el("div","lbl",s.lbl);
+      d.appendChild(n); d.appendChild(l); g.appendChild(d);
+    });
+  }
+
+  // ---------- Charts ----------
+  function renderRegionChart(){
+    var m = countBy("region"); var keys = sortedKeys(m);
+    var box = document.getElementById("chartRegion"); box.innerHTML="";
+    keys.forEach(function(k,i){
+      var row=el("div","bar-row");
+      var nm=el("div","bname",k); var tr=el("div","btrack"); var fl=el("div","bfill"); var vl=el("div","bval",m[k]);
+      fl.style.width = Math.max(8, Math.round(m[k]/Math.max.apply(null,keys.map(function(x){return m[x]}))*100))+"%";
+      fl.style.background = "linear-gradient(90deg,"+PALETTE[i%PALETTE.length]+","+PALETTE[(i+1)%PALETTE.length]+")";
+      tr.appendChild(fl); row.appendChild(nm); row.appendChild(tr); row.appendChild(vl);
+      row.onclick=function(){ setFilter("region", k); };
+      box.appendChild(row);
+    });
+  }
+
+  function renderTechChart(){
+    var m = countBy("category"); var keys = sortedKeys(m);
+    var wrap = document.createElement("div"); wrap.className="donut-wrap";
+    var total = CASES.length;
+    var R=54, C=2*Math.PI*R;
+    var svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 140 140"); svg.setAttribute("width","140"); svg.setAttribute("height","140");
+    var bg = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    bg.setAttribute("cx","70"); bg.setAttribute("cy","70"); bg.setAttribute("r",R);
+    bg.setAttribute("fill","none"); bg.setAttribute("stroke","#edf1f8"); bg.setAttribute("stroke-width","22");
+    svg.appendChild(bg);
+    var acc=0;
+    var legend=el("div","legend");
+    keys.forEach(function(k,i){
+      var frac=m[k]/total; var len=frac*C;
+      var seg=document.createElementNS("http://www.w3.org/2000/svg","circle");
+      seg.setAttribute("cx","70"); seg.setAttribute("cy","70"); seg.setAttribute("r",R);
+      seg.setAttribute("fill","none"); seg.setAttribute("stroke",PALETTE[i%PALETTE.length]); seg.setAttribute("stroke-width","22");
+      seg.setAttribute("stroke-dasharray", len+" "+(C-len));
+      seg.setAttribute("stroke-dashoffset", (-acc).toString());
+      seg.setAttribute("transform","rotate(-90 70 70)");
+      seg.style.cursor="pointer";
+      seg.onclick=function(){ setFilter("category", k); };
+      svg.appendChild(seg);
+      acc += len;
+      var li=el("div","li"); var dot=el("span","dot"); dot.style.background=PALETTE[i%PALETTE.length];
+      var t=el("span","",k); var c=el("span","cnt",m[k]);
+      li.appendChild(dot); li.appendChild(t); li.appendChild(c);
+      li.onclick=function(){ setFilter("category", k); };
+      legend.appendChild(li);
+    });
+    wrap.appendChild(svg); wrap.appendChild(legend);
+    var box=document.getElementById("chartTech"); box.innerHTML=""; box.appendChild(wrap);
+  }
+
+  function renderIndustryChart(){
+    var m = countBy("group"); var keys = sortedKeys(m);
+    var box = document.getElementById("chartIndustry"); box.innerHTML="";
+    keys.forEach(function(k,i){
+      var row=el("div","bar-row");
+      var nm=el("div","bname",k); var tr=el("div","btrack"); var fl=el("div","bfill"); var vl=el("div","bval",m[k]);
+      fl.style.width = Math.max(8, Math.round(m[k]/Math.max.apply(null,keys.map(function(x){return m[x]}))*100))+"%";
+      fl.style.background = "linear-gradient(90deg,"+PALETTE[i%PALETTE.length]+","+PALETTE[(i+1)%PALETTE.length]+")";
+      tr.appendChild(fl); row.appendChild(nm); row.appendChild(tr); row.appendChild(vl);
+      row.onclick=function(){ setFilter("industry", k); };
+      box.appendChild(row);
+    });
+  }
+
+  // ---------- Filter chips ----------
+  function buildChips(containerId, key, keys, labelFn){
+    var box = document.getElementById(containerId); box.innerHTML="";
+    var all=el("span","chip"+(state[key]===""?" active":""),"全部");
+    all.onclick=function(){ setFilter(key,""); };
+    box.appendChild(all);
+    keys.forEach(function(k){
+      var cnt = key==="region" ? countBy("region")[k] : (key==="category"? countBy("category")[k] : (key==="industry"? countBy("group")[k] : countBy("providerType")[k]));
+      var c=el("span","chip"+(state[key]===k?" active":""));
+      c.appendChild(document.createTextNode(labelFn?labelFn(k):k));
+      var s=el("span","count"," "+cnt); c.appendChild(s);
+      c.onclick=function(){ setFilter(key, state[key]===k?"":k); };
+      box.appendChild(c);
+    });
+  }
+
+  function renderFilters(){
+    buildChips("regionChips","region", sortedKeys(countBy("region")));
+    buildChips("categoryChips","category", sortedKeys(countBy("category")));
+    buildChips("industryChips","industry", sortedKeys(countBy("group")));
+    buildChips("providerChips","provider", sortedKeys(countBy("providerType")));
+  }
+
+  // ---------- Grid ----------
+  function renderGrid(){
+    var list = filtered();
+    var grid = document.getElementById("grid"); grid.innerHTML="";
+    document.getElementById("resultCount").textContent = list.length;
+    var line = document.getElementById("resultLine");
+    var parts=[];
+    if(state.q) parts.push("关键词“"+esc(state.q)+"”");
+    if(state.region) parts.push("区域："+state.region);
+    if(state.category) parts.push("技术大类："+state.category);
+    if(state.industry) parts.push("行业："+state.industry);
+    if(state.provider) parts.push("服务商："+state.provider);
+    if(state.tag) parts.push("技术标签："+state.tag);
+    line.textContent = "当前筛选"+(parts.length?("："+parts.join(" · ")):"：全部案例")+"（"+list.length+" 个）";
+    if(list.length===0){
+      var emp=el("div","empty");
+      emp.innerHTML = "没有匹配的案例。<b>试试重置筛选条件</b>";
+      grid.appendChild(emp); return;
+    }
+    list.forEach(function(c){
+      var card=el("div","card");
+      var top=el("div","topline");
+      var idx=el("div","idx",c.id); var reg=el("div","region",c.region);
+      top.appendChild(idx); top.appendChild(reg);
+      var cat=el("div","cat-badge",c.category);
+      var h=el("h4","",c.name);
+      var comp=el("div","company"); comp.innerHTML="<b>"+esc(c.company)+"</b>";
+      var sum=el("div","summary",c.summary);
+      var tags=el("div","tags");
+      c.tags.slice(0,4).forEach(function(t){ var tg=el("span","tag",t); tg.onclick=function(e){ e.stopPropagation(); setFilter("tag", state.tag===t?"":t); }; tags.appendChild(tg); });
+      var foot=el("div","foot","查看完整拆解 →");
+      card.appendChild(top); card.appendChild(cat); card.appendChild(h); card.appendChild(comp); card.appendChild(sum); card.appendChild(tags); card.appendChild(foot);
+      card.onclick=function(){ openModal(c.id); };
+      grid.appendChild(card);
+    });
+  }
+
+  // ---------- Modal ----------
+  function relatedCases(c){
+    var seen={}; var out=[];
+    CASES.forEach(function(x){
+      if(x.id===c.id || seen[x.id]) return;
+      var score=0; if(x.group===c.group) score+=3; if(x.category===c.category) score+=2; if(x.region===c.region) score+=1;
+      if(score>=2){ seen[x.id]=true; out.push({c:x,s:score}); }
+    });
+    out.sort(function(a,b){ return b.s-a.s || a.c.id-b.c.id; });
+    return out.slice(0,6).map(function(o){return o.c;});
+  }
+
+  function openModal(id){
+    var c = null; for(var i=0;i<CASES.length;i++){ if(CASES[i].id===id){ c=CASES[i]; break; } }
+    if(!c) return;
+    var m = document.getElementById("modal"); m.innerHTML="";
+    var head=el("div","mhead");
+    var row=el("div","mrow");
+    var midx=el("div","midx",c.id);
+    var h2=el("h2","",c.name);
+    var close=el("div","mclose","✕"); close.onclick=closeModal;
+    row.appendChild(midx); row.appendChild(h2);
+    head.appendChild(close); head.appendChild(row);
+    var mmeta=el("div","mmeta");
+    var pills=[["区域 · "+c.region,"region",c.region],["行业 · "+c.group,"industry",c.group],["技术 · "+c.category,"category",c.category],["服务商 · "+c.providerType,"provider",c.providerType]];
+    pills.forEach(function(p){
+      var pl=el("span","pill",p[0]);
+      pl.onclick=function(){ closeModal(false); setFilter(p[1],p[2]); };
+      mmeta.appendChild(pl);
+    });
+    head.appendChild(mmeta);
+
+    var body=el("div","mbody");
+
+    function sec(title){
+      var s=el("div","msec");
+      var st=el("div","st"); var d=el("span","dot2"); st.appendChild(d); st.appendChild(document.createTextNode(title));
+      s.appendChild(st); return s;
+    }
+    function txt(html){ var t=el("div","stxt"); t.innerHTML=html; return t; }
+
+    // 基本信息
+    function siteHTML(url, text, note){
+      var out = url ? '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+'</a><span class="site-tag">官网 ↗</span>' : esc(text);
+      if(note) out += '<span class="site-note">'+esc(note)+'</span>';
+      return out;
+    }
+    var s1=sec("基本信息");
+    var kv=el("div","kv");
+    var rows=[
+      ["申报单位（甲方）", siteHTML(c.companyUrl, c.company, c.companyNote)],
+      ["推荐单位", esc(RECO[c.region]||c.region)],
+      ["所在地区", esc(c.region+(c.city?(" · "+c.city):""))],
+      ["所属行业", esc(c.industry+"（"+c.group+"）")],
+      ["技术大类", esc(c.category)],
+      ["服务商（乙方）", siteHTML(c.providerUrl, c.provider, c.providerNote)],
+      ["应用场景", esc(c.scenario)]
+    ];
+    rows.forEach(function(r){ var it=el("div","item"); var k=el("div","k",r[0]); var v=el("div","v"); v.innerHTML=r[1]; it.appendChild(k); it.appendChild(v); kv.appendChild(it); });
+    s1.appendChild(kv); body.appendChild(s1);
+
+    // 官网直达
+    if(c.companyUrl || c.providerUrl){
+      var sl=sec("官网直达（新窗口打开）");
+      var box=el("div","sitelinks");
+      if(c.companyUrl){ var a1=el("a","sitelink"); a1.href=c.companyUrl; a1.target="_blank"; a1.rel="noopener noreferrer"; a1.innerHTML='访问甲方官网 · '+esc(c.company)+' <span class="sname">↗</span>'; box.appendChild(a1); }
+      if(c.providerUrl){ var a2=el("a","sitelink"); a2.href=c.providerUrl; a2.target="_blank"; a2.rel="noopener noreferrer"; a2.innerHTML='访问乙方官网 · '+esc(c.provider)+' <span class="sname">↗</span>'; box.appendChild(a2); }
+      sl.appendChild(box); body.appendChild(sl);
+    }
+
+    // 案例摘要
+    var s2=sec("案例摘要");
+    s2.appendChild(txt("<b>"+esc(c.summary)+"</b><br>"+esc(c.scenario)));
+    body.appendChild(s2);
+
+    // 痛点
+    var s3=sec("痛点与需求");
+    s3.appendChild(txt(esc(c.pain)));
+    body.appendChild(s3);
+
+    // 解决方案
+    var s4=sec("解决方案与技术路线");
+    s4.appendChild(txt(esc(c.solution)));
+    var stack=el("div","stack"); stack.style.marginTop="8px";
+    c.stack.forEach(function(t){ var tg=el("span","tag",t); tg.onclick=function(){ closeModal(false); setFilter("tag",t); }; stack.appendChild(tg); });
+    s4.appendChild(stack); body.appendChild(s4);
+
+    // 成效
+    var s5=sec("应用成效");
+    s5.appendChild(txt(esc(c.benefit)));
+    if(c.metrics && c.metrics.length){
+      var mt=el("div","metrics"); mt.style.marginTop="10px";
+      c.metrics.forEach(function(mm){ var m2=el("div","metric"); var mv=el("div","mv",mm.v); var mk=el("div","mk",mm.k); m2.appendChild(mv); m2.appendChild(mk); mt.appendChild(m2); });
+      s5.appendChild(mt);
+    }
+    body.appendChild(s5);
+
+    // 关键词
+    var s6=sec("关键词");
+    var kw=el("div","stack");
+    c.keywords.forEach(function(t){ var tg=el("span","tag",t); tg.onclick=function(){ closeModal(false); setFilter("tag",t); }; kw.appendChild(tg); });
+    s6.appendChild(kw); body.appendChild(s6);
+
+    // 相关案例
+    var rel = relatedCases(c);
+    if(rel.length){
+      var s7=sec("相关案例（同行业 / 同技术 / 同区域）");
+      var rg=el("div","relgrid");
+      rel.forEach(function(r){
+        var rc=el("div","relcard");
+        var rt=el("div","rt",r.id+". "+r.name);
+        var rcc=el("div","rc",r.company+" · "+r.region+" · "+r.category);
+        rc.appendChild(rt); rc.appendChild(rcc);
+        rc.onclick=function(){ openModal(r.id); };
+        rg.appendChild(rc);
+      });
+      s7.appendChild(rg); body.appendChild(s7);
+    }
+
+    var foot=el("div","mfoot");
+    var src=el("div","src","来源：工业和信息化部《2026年中小企业高质量发展典型案例入选名单》及企业/主管部门公开信息综合整理。");
+    var cb=el("button","closebtn","关闭"); cb.onclick=closeModal;
+    foot.appendChild(src); foot.appendChild(cb);
+    body.appendChild(foot);
+
+    m.appendChild(head); m.appendChild(body);
+    document.getElementById("overlay").classList.add("open");
+    document.body.style.overflow="hidden";
+    try{ if(location.hash !== "#c"+c.id){ history.replaceState(null,"","#c"+c.id); } }catch(e){}
+    m.scrollTop=0;
+  }
+
+  function closeModal(clearHash){
+    document.getElementById("overlay").classList.remove("open");
+    document.body.style.overflow="";
+    if(clearHash!==false){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
+  }
+
+  // ---------- Filter set ----------
+  function setFilter(key, val){
+    state[key] = val;
+    renderFilters(); renderGrid(); window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  // ---------- Events ----------
+  document.getElementById("searchInput").addEventListener("input", function(e){ state.q=e.target.value; renderGrid(); });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    state={q:"",region:"",category:"",industry:"",provider:"",tag:""};
+    document.getElementById("searchInput").value="";
+    renderFilters(); renderGrid();
+  });
+  document.getElementById("overlay").addEventListener("click", function(e){ if(e.target===this) closeModal(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeModal(); });
+
+  // ---------- Boot ----------
+  function boot(){
+    renderStats();
+    renderRegionChart(); renderTechChart(); renderIndustryChart();
+    renderFilters(); renderGrid();
+    var h=location.hash;
+    if(h && h.indexOf("#c")===0){ var id=parseInt(h.slice(2),10); if(!isNaN(id)) openModal(id); }
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", boot); } else { boot(); }
+})();
+</script>
+</body>
+</html>
