@@ -158,9 +158,23 @@ footer{max-width:1240px;margin:0 auto;padding:0 22px 50px}
 footer .fbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:12px;color:var(--sub);line-height:1.8}
 footer .fbox b{color:var(--ink)}
 
+
+.filter-toggle{display:none;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand2));border:none;border-radius:10px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.filter-toggle .arrow{transition:transform .2s}
+.filter-toggle.open .arrow{transform:rotate(180deg)}
+.overlay{-webkit-overflow-scrolling:touch}
+.modal{-webkit-overflow-scrolling:touch}
+
 /* ===== Responsive ===== */
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.stats .grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.charts{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.relgrid{grid-template-columns:1fr}}
+@media(max-width:680px){
+  .filters{position:static;box-shadow:none}
+  .filter-toggle{display:inline-flex}
+  .chiprows{display:none}
+  .chiprows.open{display:block;margin-top:4px}
+}
+
 </style>
 </head>
 <body>
@@ -204,22 +218,25 @@ footer .fbox b{color:var(--ink)}
       <div class="searchbox"><span class="ic">🔍</span><input id="searchInput" type="text" placeholder="搜索案例名称 / 企业 / 关键词 / 技术…"></div>
       <span class="flabel" style="width:auto">结果 <b id="resultCount" style="color:var(--brand)">31</b> 个</span>
       <button class="resetbtn" id="resetBtn">↺ 重置全部</button>
+      <button class="filter-toggle" id="filterToggle" type="button">筛选 <span class="arrow">▾</span></button>
     </div>
-    <div class="frow">
-      <span class="flabel">区域</span>
-      <div class="chips" id="regionChips"></div>
-    </div>
-    <div class="frow">
-      <span class="flabel">技术大类</span>
-      <div class="chips" id="categoryChips"></div>
-    </div>
-    <div class="frow">
-      <span class="flabel">行业</span>
-      <div class="chips" id="industryChips"></div>
-    </div>
-    <div class="frow">
-      <span class="flabel">服务商</span>
-      <div class="chips" id="providerChips"></div>
+    <div class="chiprows" id="chipRows">
+      <div class="frow">
+        <span class="flabel">区域</span>
+        <div class="chips" id="regionChips"></div>
+      </div>
+      <div class="frow">
+        <span class="flabel">技术大类</span>
+        <div class="chips" id="categoryChips"></div>
+      </div>
+      <div class="frow">
+        <span class="flabel">行业</span>
+        <div class="chips" id="industryChips"></div>
+      </div>
+      <div class="frow">
+        <span class="flabel">服务商</span>
+        <div class="chips" id="providerChips"></div>
+      </div>
     </div>
   </div>
 
@@ -572,6 +589,15 @@ footer .fbox b{color:var(--ink)}
     document.getElementById("searchInput").value="";
     renderFilters(); renderGrid();
   });
+  var filterToggle = document.getElementById("filterToggle");
+  var chipRows = document.getElementById("chipRows");
+  if(filterToggle && chipRows){
+    filterToggle.addEventListener("click", function(){
+      var open = chipRows.classList.toggle("open");
+      filterToggle.classList.toggle("open", open);
+      filterToggle.innerHTML = open ? '筛选 <span class="arrow">▴</span>' : '筛选 <span class="arrow">▾</span>';
+    });
+  }
   document.getElementById("overlay").addEventListener("click", function(e){ if(e.target===this) closeModal(); });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeModal(); });
 
