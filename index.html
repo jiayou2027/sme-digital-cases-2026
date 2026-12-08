@@ -600,6 +600,42 @@ body.dark .frow .flabel,body.dark .rrow .rscore,body.dark .tracecode .dicon,body
 body.dark .mon-status .stnote{color:#9fb3d3}
 body.dark .prdmeta .pm{color:#9db8ff}
 
+
+/* ===== 浅色模式：演示台/日志/驾驶舱 不再发黑 ===== */
+body:not(.dark) .stage{background:linear-gradient(160deg,#eef3f8,#dde7f2);border:1px solid #d5dfec}
+body:not(.dark) .stage .gridbg{background-image:linear-gradient(rgba(15,23,42,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.06) 1px,transparent 1px);background-size:22px 22px}
+body:not(.dark) .stage .objlbl{color:#475569}
+body:not(.dark) .stage .def{background:rgba(15,23,42,.08);border:1px dashed rgba(15,23,42,.32)}
+body:not(.dark) .stage .box .conf{color:#be123c}
+body:not(.dark) .stage .resultbadge{color:#0e7490;background:rgba(8,145,178,.1);border-color:rgba(8,145,178,.3)}
+body:not(.dark) .alog{background:#f1f5f9;color:#334155;border:1px solid var(--line)}
+body:not(.dark) .cockpit{background:radial-gradient(1100px 500px at 15% -10%,rgba(37,99,235,.12),transparent 55%),radial-gradient(900px 500px at 95% 0%,rgba(124,58,237,.1),transparent 50%),linear-gradient(150deg,#eef3fa,#dde7f4 45%,#e4ecf7);color:#1f2937}
+body:not(.dark) .ckhead{background:rgba(255,255,255,.72);border-bottom:1px solid rgba(15,23,42,.08)}
+body:not(.dark) .cktitle{background:linear-gradient(90deg,#1d4ed8,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+body:not(.dark) .ckhead .clock{color:#475569}
+body:not(.dark) .ckhead .live{background:#eef2ff;border-color:#dfe8ff;color:#1d4ed8}
+body:not(.dark) .ckclose{color:#1d4ed8;background:#fff;border:1px solid #dbe4f0}
+body:not(.dark) .ckk{background:rgba(255,255,255,.82);border-color:rgba(15,23,42,.1);backdrop-filter:blur(6px)}
+body:not(.dark) .ckv{background:linear-gradient(90deg,#1d4ed8,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+body:not(.dark) .ckl{color:#64748b}
+body:not(.dark) .ckpanel{background:rgba(255,255,255,.86);border-color:rgba(15,23,42,.1)}
+body:not(.dark) .ckpt{color:#1d4ed8}
+body:not(.dark) .ckdonut svg text{fill:#1f2937}
+body:not(.dark) .ckdonut svg text:last-of-type{fill:#64748b}
+body:not(.dark) .cbarrow:hover{background:rgba(37,99,235,.07)}
+body:not(.dark) .cbarrow.on{background:rgba(37,99,235,.14)}
+body:not(.dark) .cbname{color:#475569}
+body:not(.dark) .cbtrack{background:rgba(15,23,42,.08)}
+body:not(.dark) .cbval{color:#475569}
+body:not(.dark) .cktrend{background:#fff;border:1px solid #e2e8f0}
+body:not(.dark) .ckdetail{background:rgba(255,255,255,.86);border-color:rgba(15,23,42,.1)}
+body:not(.dark) .ckdtag{color:#64748b}
+body:not(.dark) .ckditem{background:#fff;border:1px solid #e2e8f0}
+body:not(.dark) .ckdname{color:#1f2937}
+body:not(.dark) .ckdmeta{color:#64748b}
+body:not(.dark) .ckdlist .dbtn{color:#fff}
+body:not(.dark) .donutlegend .dl{color:#334155}
+
 /* ===== Footer ===== */
 footer{max-width:1240px;margin:0 auto;padding:0 22px 50px}
 footer .fbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:12px;color:var(--sub);line-height:1.8}
