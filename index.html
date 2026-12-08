@@ -417,6 +417,8 @@ main{max-width:1240px;margin:0 auto;padding:26px 22px 80px}
 .reptoolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 
 
+.cknavlink{background:linear-gradient(120deg,#0ea5e9,#10b981);color:#fff;box-shadow:0 4px 16px rgba(14,165,233,.38)}
+.cknavlink:hover{filter:brightness(1.08)}
 /* ===== 炫酷导航 ===== */
 .brand .logo{box-shadow:0 0 14px rgba(37,99,235,.55)}
 .nlink{position:relative;transition:.2s}
@@ -527,6 +529,45 @@ body.dark .theme-toggle{background:rgba(255,255,255,.08);border-color:#26385a}
 .antablewrap{margin-bottom:4px}
 @media(max-width:680px){.ancharts{grid-template-columns:1fr}.barname{font-size:10px}}
 
+
+/* ===== 驾驶舱大屏 ===== */
+.cockpit{position:fixed;inset:0;z-index:98;background:radial-gradient(1000px 500px at 15% -10%,rgba(14,165,233,.35),transparent 55%),radial-gradient(900px 500px at 95% 0%,rgba(124,58,237,.35),transparent 50%),linear-gradient(150deg,#050b18,#0b1830 45%,#10204a);display:none;flex-direction:column;color:#e7eefb}
+.cockpit.open{display:flex}
+.ckhead{display:flex;align-items:center;gap:12px;padding:14px 20px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.cktitle{font-size:18px;font-weight:900;flex:1;min-width:200px;background:linear-gradient(90deg,#7db2ff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ckhead .clock{color:rgba(255,255,255,.7)}
+.ckhead .live{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.ckclose{font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:8px 14px;cursor:pointer}
+.ckbody{flex:1;overflow:auto;padding:18px}
+.ckkpi{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.ckk{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;backdrop-filter:blur(6px)}
+.ckv{font-size:28px;font-weight:900;background:linear-gradient(90deg,#7db2ff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ckl{font-size:12px;color:rgba(255,255,255,.6);margin-top:4px}
+.ckgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.ckpanel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;min-height:180px}
+.ckpt{font-size:13px;font-weight:800;color:#aac4ff;margin-bottom:10px}
+.ckdonut{display:flex;justify-content:center;margin:6px 0}
+.ckdonut svg text{fill:#e7eefb}
+.cbar{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.cbarrow{display:flex;align-items:center;gap:8px;cursor:pointer;padding:3px 6px;border-radius:8px}
+.cbarrow:hover{background:rgba(255,255,255,.06)}
+.cbarrow.on{background:rgba(59,130,246,.18)}
+.cbname{width:86px;font-size:11.5px;color:rgba(255,255,255,.75);text-align:right;flex-shrink:0}
+.cbtrack{flex:1;height:14px;background:rgba(255,255,255,.08);border-radius:7px;overflow:hidden}
+.cbfill{height:100%;border-radius:7px;transition:width .5s}
+.cbval{width:26px;font-size:11.5px;color:rgba(255,255,255,.75);flex-shrink:0}
+.cktrend{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px}
+.ckdetail{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px}
+.ckdtag{font-weight:600;color:#8fa2c0;font-size:12px}
+.ckdlist{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:340px;overflow:auto}
+.ckditem{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:10px 14px;flex-wrap:wrap}
+.ckdleft{display:flex;align-items:center;gap:10px;flex:1;min-width:220px}
+.ckdidx{font-size:12px;font-weight:800;color:#0b1830;background:linear-gradient(120deg,#7db2ff,#22d3ee);padding:3px 8px;border-radius:7px}
+.ckdname{font-size:13px;font-weight:700;color:#e7eefb}
+.ckdmeta{font-size:11px;color:rgba(255,255,255,.55);margin-top:2px}
+@media(max-width:900px){.ckkpi{grid-template-columns:repeat(3,1fr)}.ckgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ckkpi{grid-template-columns:repeat(2,1fr)}.ckgrid{grid-template-columns:1fr}.cktitle{font-size:15px}}
+
 /* ===== Footer ===== */
 footer{max-width:1240px;margin:0 auto;padding:0 22px 50px}
 footer .fbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:12px;color:var(--sub);line-height:1.8}
@@ -559,6 +600,7 @@ footer .fbox b{color:var(--ink)}
     <a href="#insights" class="nlink">数据洞察</a>
     <a href="#cases" class="nlink">案例库</a>
     <a href="#about" class="nlink">关于</a>
+    <a class="nlink cknavlink" data-open="cockpit">📊 驾驶舱</a>
     <a class="nlink sysnavlink" data-open="systems">📦 应用系统</a>
   </div>
   <div class="navspacer"></div>
@@ -571,6 +613,7 @@ footer .fbox b{color:var(--ink)}
   <a href="#insights">数据洞察</a>
   <a href="#cases">案例库</a>
   <a href="#about">关于</a>
+  <a data-open="cockpit" class="cknavlink">📊 驾驶舱</a>
   <a data-open="systems" class="sysnavlink">📦 应用系统</a>
   <a class="theme-toggle-m" id="themeToggleM">🌙 切换深色模式</a>
 </div>
@@ -1004,9 +1047,15 @@ footer .fbox b{color:var(--ink)}
   var navAnchors = document.querySelectorAll(".nlink, .mobilemenu a");
   navAnchors.forEach(function(a){
     a.addEventListener("click", function(){
-      if(a.getAttribute("data-open") === "systems"){
+      var op=a.getAttribute("data-open");
+      if(op === "systems"){
         if(mobilemenu) mobilemenu.classList.remove("open");
         openSystemsView();
+        return;
+      }
+      if(op === "cockpit"){
+        if(mobilemenu) mobilemenu.classList.remove("open");
+        openCockpit();
         return;
       }
       document.querySelectorAll(".nlink").forEach(function(x){ x.classList.remove("active"); });
@@ -1742,7 +1791,7 @@ function renderDemo(c){
 
   
 /* ============ 应用系统 ============ */
-﻿/* ============ 应用系统定义（参数化仿真） ============ */
+/* ============ 应用系统定义（参数化仿真） ============ */
 function noiseSeries(n, center, amp, min, max){
   var out=[];
   for(var i=0;i<n;i++){
@@ -2239,6 +2288,17 @@ function buildAlertCenter(def){
   var items=genAlerts(def);
   var filter='全部';
 
+  var tools=document.createElement('div'); tools.className='alerttools';
+  var bClose=document.createElement('button'); bClose.className='dbtn dmini'; bClose.textContent='✅ 全部闭环';
+  var bExport=document.createElement('button'); bExport.className='dbtn ghost dmini'; bExport.textContent='⬇ 导出告警';
+  tools.appendChild(bClose); tools.appendChild(bExport);
+  root.appendChild(tools);
+  bClose.addEventListener('click', function(){ items.forEach(function(a){ if(a.status!=='已闭环') a.status='已闭环'; }); summary.innerHTML=sumHTML(); renderList(); });
+  bExport.addEventListener('click', function(){
+    var rows=[['时间','等级','标题','来源','状态']];
+    items.forEach(function(a){ rows.push([ts(),a.level,a.title,a.src,a.status]); });
+    downloadBlob((def.name||'系统')+'-告警清单.csv', rows.map(function(r){ return r.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(','); }).join(String.fromCharCode(10)), 'text/csv;charset=utf-8');
+  });
   var summary=document.createElement('div'); summary.className='alertsum';
   function sumHTML(){
     var cnt={严重:0,重要:0,一般:0,提示:0,待处理:0,已闭环:0};
@@ -2292,6 +2352,78 @@ function buildAlertCenter(def){
   return root;
 }
 
+
+function dataURLtoBlob(dataurl){
+  var arr=dataurl.split(','), mime=(arr[0].match(/:(.*?);/)||[])[1]||'image/png';
+  var bstr=atob(arr[1]), n=bstr.length, u8=new Uint8Array(n);
+  while(n--){ u8[n]=bstr.charCodeAt(n); }
+  return new Blob([u8],{type:mime});
+}
+function canvasRoundRect(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function exportAnalyticsPNG(data, dim, title, trend){
+  var W=1200,H=860;
+  var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  var ctx=cv.getContext('2d');
+  var palette=['#3b82f6','#0ea5e9','#8b5cf6','#f59e0b','#10b981','#ef4444'];
+  var g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,'#0b1220'); g.addColorStop(1,'#12245e');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#fff'; ctx.font='bold 34px sans-serif'; ctx.textBaseline='top';
+  ctx.fillText(title,40,30);
+  ctx.fillStyle='#8ea0bd'; ctx.font='19px sans-serif';
+  ctx.fillText(dim+'维度 · 统计分析 · '+new Date().toLocaleString('zh-CN',{hour12:false}),40,76);
+  var total=data.vals.reduce(function(a,b){return a+b;},0);
+  var peak=Math.max.apply(null,data.vals);
+  var kpis=[['数据总量',total],['峰值',peak],['维度数',data.cats.length],['环比',Math.round(45+Math.random()*40)+'%']];
+  var kx=40;
+  kpis.forEach(function(k){
+    ctx.fillStyle='rgba(255,255,255,.06)'; canvasRoundRect(ctx,kx,110,260,78,12); ctx.fill();
+    ctx.fillStyle='#7db2ff'; ctx.font='bold 30px sans-serif'; ctx.fillText(String(k[1]),kx+16,126);
+    ctx.fillStyle='#8ea0bd'; ctx.font='16px sans-serif'; ctx.fillText(k[0],kx+16,168);
+    kx+=280;
+  });
+  var bx=40, by=230, bw=340, bh=330;
+  var max=Math.max.apply(null,data.vals)||1;
+  var bw2=bw/data.cats.length;
+  ctx.strokeStyle='rgba(255,255,255,.12)';
+  for(var gy=by; gy<=by+bh; gy+=55){ ctx.beginPath(); ctx.moveTo(bx,gy); ctx.lineTo(bx+bw,gy); ctx.stroke(); }
+  data.cats.forEach(function(c,i){
+    var h=Math.max(8, data.vals[i]/max*(bh-40));
+    var x=bx+i*bw2+8, y=by+bh-20-h;
+    ctx.fillStyle=palette[i%palette.length];
+    ctx.fillRect(x,y,bw2-16,h);
+    ctx.fillStyle='#c4d1e6'; ctx.font='14px sans-serif';
+    ctx.fillText(String(data.vals[i]), x+(bw2-16)/2-8, y-22);
+    ctx.fillText(String(c).slice(0,5), x, by+bh+12);
+  });
+  var cx=520, cy=420, R=105, total2=total||1, acc=0;
+  data.vals.forEach(function(v,i){
+    var a0=acc/total2*Math.PI*2-Math.PI/2, a1=(acc+v)/total2*Math.PI*2-Math.PI/2;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,R,a0,a1); ctx.closePath();
+    ctx.fillStyle=palette[i%palette.length]; ctx.fill(); acc+=v;
+  });
+  ctx.fillStyle='#0b1220'; ctx.beginPath(); ctx.arc(cx,cy,R*0.55,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='bold 40px sans-serif'; ctx.textAlign='center'; ctx.fillText(String(total),cx,cy-10);
+  ctx.fillStyle='#8ea0bd'; ctx.font='16px sans-serif'; ctx.fillText('总量',cx,cy+30); ctx.textAlign='left';
+  var ly=cy-R;
+  data.cats.forEach(function(c,i){
+    ctx.fillStyle=palette[i%palette.length]; ctx.fillRect(cx+R+30,ly+i*30,14,14);
+    ctx.fillStyle='#c4d1e6'; ctx.font='15px sans-serif'; ctx.fillText(c+'  '+data.vals[i],cx+R+56,ly+i*30+12);
+  });
+  var tx=40, ty=610, tw=W-80, th=190;
+  ctx.strokeStyle='rgba(255,255,255,.12)';
+  for(var g2=0; g2<=4; g2++){ ctx.beginPath(); ctx.moveTo(tx,ty+th*g2/4); ctx.lineTo(tx+tw,ty+th*g2/4); ctx.stroke(); }
+  var tmin=Math.min.apply(null,trend), tmax=Math.max.apply(null,trend);
+  ctx.strokeStyle='#22d3ee'; ctx.lineWidth=3; ctx.beginPath();
+  trend.forEach(function(v,i){ var x=tx+tw*i/(trend.length-1); var y=ty+th-(th-24)*(v-tmin)/((tmax-tmin)||1)-10; if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+  ctx.stroke();
+  ctx.fillStyle='#8ea0bd'; ctx.font='16px sans-serif'; ctx.fillText('24h 趋势', tx, ty-14);
+  ctx.fillStyle='rgba(255,255,255,.45)'; ctx.font='14px sans-serif';
+  ctx.fillText('中小企业数智化转型 · 31 案例 · 全局驾驶舱（示意数据）', 40, H-28);
+  var url=cv.toDataURL('image/png');
+  downloadBlob((title||'分析')+'-统计分析.png', dataURLtoBlob(url), 'image/png');
+  return url;
+}
+
 /* ============ 统计分析（多图表联动） ============ */
 function buildAnalytics(def, cfg){
   var root=document.createElement('div'); root.className='analytics';
@@ -2318,7 +2450,9 @@ function buildAnalytics(def, cfg){
   var dimSel=document.createElement('select'); dimSel.className='pselect';
   ['模块','告警等级'].forEach(function(d){ var o=document.createElement('option'); o.value=d; o.textContent=d; dimSel.appendChild(o); });
   var refresh=document.createElement('button'); refresh.className='dbtn dmini'; refresh.textContent='🔄 刷新数据';
-  top.appendChild(dimSel); top.appendChild(refresh);
+  var pngBtn=document.createElement('button'); pngBtn.className='dbtn dmini'; pngBtn.textContent='📥 导出 PNG';
+  pngBtn.addEventListener('click', function(){ exportAnalyticsPNG(data, dim, cfg.title, trend); });
+  top.appendChild(dimSel); top.appendChild(refresh); top.appendChild(pngBtn);
   root.appendChild(top);
 
   // KPI
@@ -2543,7 +2677,141 @@ function buildSystemsView(){
 }
 
 
-  // ---------- Boot ----------
+  
+/* ============ 驾驶舱 ============ */
+﻿/* ============ 全局驾驶舱大屏 ============ */
+var COCKPIT=null;
+var COCKPIT_FOCUS=null;
+function cockpitCounts(key){
+  var m={}; CASES.forEach(function(c){ var v=c[key]||'其他'; m[v]=(m[v]||0)+1; });
+  return m;
+}
+function cockpitDonut(cats, vals, focusVal, palette){
+  var total=vals.reduce(function(a,b){return a+b;},0)||1;
+  var R=52, C=2*Math.PI*R, acc=0, segs='';
+  vals.forEach(function(v,i){
+    var frac=v/total, len=frac*C;
+    var on=(focusVal && focusVal===cats[i]);
+    segs+='<circle cx="70" cy="70" r="52" fill="none" stroke="'+palette[i%palette.length]+'" stroke-width="'+(on?30:20)+'" stroke-dasharray="'+len.toFixed(1)+' '+(C-len).toFixed(1)+'" stroke-dashoffset="'+(-acc).toFixed(1)+'" transform="rotate(-90 70 70)"/>';
+    acc+=len;
+  });
+  return '<svg viewBox="0 0 140 140" width="150" height="150">'+segs+'<text x="70" y="64" text-anchor="middle" font-size="22" font-weight="800" fill="#e7eefb">'+total+'</text><text x="70" y="84" text-anchor="middle" font-size="10" fill="#8fa2c0">总量</text></svg>';
+}
+function cockpitHBar(cats, vals, focusVal, onpick){
+  var box=document.createElement('div'); box.className='cbar';
+  var max=Math.max.apply(null,vals)||1;
+  var palette=['#3b82f6','#0ea5e9','#8b5cf6','#f59e0b','#10b981','#ef4444','#ec4899','#14b8a6','#f97316','#6366f1','#84cc16','#eab308','#06b6d4'];
+  cats.forEach(function(c,i){
+    var row=document.createElement('div'); row.className='cbarrow'+(focusVal===c?' on':'');
+    var nm=document.createElement('div'); nm.className='cbname'; nm.textContent=c;
+    var track=document.createElement('div'); track.className='cbtrack';
+    var fill=document.createElement('div'); fill.className='cbfill';
+    fill.style.width=Math.max(6,Math.round(vals[i]/max*100))+'%';
+    fill.style.background='linear-gradient(90deg,'+palette[i%palette.length]+','+palette[(i+1)%palette.length]+')';
+    track.appendChild(fill);
+    var vl=document.createElement('div'); vl.className='cbval'; vl.textContent=vals[i];
+    row.appendChild(nm); row.appendChild(track); row.appendChild(vl);
+    row.addEventListener('click', function(){ onpick(c); });
+    box.appendChild(row);
+  });
+  return box;
+}
+function buildCockpit(){
+  var v=document.createElement('div'); v.className='cockpit'; v.id='cockpit';
+
+  var head=document.createElement('div'); head.className='ckhead';
+  head.innerHTML='<div class="cktitle">🛰️ 中小企业数智化转型 · 全局驾驶舱</div><span class="live"><span class="livedot"></span>LIVE</span><span class="clock">--:--:--</span>';
+  var close=document.createElement('button'); close.className='ckclose'; close.textContent='✕ 关闭';
+  close.addEventListener('click', closeCockpit);
+  head.appendChild(close);
+  v.appendChild(head);
+  var clk=head.querySelector('.clock');
+  function tick(){ clk.textContent=ts(); } tick(); setInterval(tick,1000);
+
+  var body=document.createElement('div'); body.className='ckbody';
+
+  // KPI
+  var regionCount=cockpitCounts('region'), catCount=cockpitCounts('category'), grpCount=cockpitCounts('group'), provCount=cockpitCounts('providerType');
+  var kpi=document.createElement('div'); kpi.className='ckkpi';
+  var kpis=[['典型案例',CASES.length],['覆盖省区市',Object.keys(regionCount).length],['涉及行业',Object.keys(grpCount).length],['技术大类',Object.keys(catCount).length],['服务商类型',Object.keys(provCount).length],['平均闭环率',Math.round(88+Math.random()*8)+'%']];
+  kpis.forEach(function(k){ var d=document.createElement('div'); d.className='ckk'; d.innerHTML='<div class="ckv">'+k[1]+'</div><div class="ckl">'+k[0]+'</div>'; kpi.appendChild(d); });
+  body.appendChild(kpi);
+
+  var grids=document.createElement('div'); grids.className='ckgrid';
+  body.appendChild(grids);
+
+  function panel(title){ var p=document.createElement('div'); p.className='ckpanel'; p.innerHTML='<div class="ckpt">'+title+'</div>'; grids.appendChild(p); return p; }
+
+  var p1=panel('区域分布');
+  var p2=panel('技术大类');
+  var p3=panel('行业分布');
+  var p4=panel('服务商类型');
+  var p5=panel('告警等级（示意）');
+  var p6=panel('全局告警趋势（24h）');
+
+  // drill-down 明细
+  var detail=document.createElement('div'); detail.className='ckdetail';
+  detail.innerHTML='<div class="ckpt">🔍 下钻明细 <span class="ckdtag" id="ckdtag">（点击上方图表联动）</span></div>';
+  var dlist=document.createElement('div'); dlist.className='ckdlist';
+  detail.appendChild(dlist);
+  body.appendChild(detail);
+
+  var palette=['#3b82f6','#0ea5e9','#8b5cf6','#f59e0b','#10b981','#ef4444','#ec4899','#14b8a6','#f97316','#6366f1','#84cc16','#eab308','#06b6d4'];
+
+  function sorted(m){ return Object.keys(m).sort(function(a,b){ return m[b]-m[a]; }); }
+  function valsOf(m,keys){ return keys.map(function(k){ return m[k]; }); }
+
+  function renderCharts(){
+    p1.innerHTML='<div class="ckpt">区域分布</div>'; p1.appendChild(cockpitHBar(sorted(regionCount), valsOf(regionCount,sorted(regionCount)), COCKPIT_FOCUS&&COCKPIT_FOCUS.dim==='region'?COCKPIT_FOCUS.value:null, function(c){ pick('region',c); }));
+    p2.innerHTML='<div class="ckpt">技术大类</div>';
+    var ck=sorted(catCount); p2.innerHTML+='<div class="ckdonut">'+cockpitDonut(ck, valsOf(catCount,ck), COCKPIT_FOCUS&&COCKPIT_FOCUS.dim==='category'?COCKPIT_FOCUS.value:null, palette)+'</div>';
+    var lg='<div class="donutlegend">'; ck.forEach(function(c,i){ lg+='<div class="dl '+(COCKPIT_FOCUS&&COCKPIT_FOCUS.dim==='category'&&COCKPIT_FOCUS.value===c?'on':'')+'" data-i="'+i+'"><i style="background:'+palette[i%palette.length]+'"></i>'+esc(c)+' <b>'+catCount[c]+'</b></div>'; }); lg+='</div>';
+    p2.innerHTML+=lg;
+    p2.querySelectorAll('.dl').forEach(function(dl){ dl.addEventListener('click', function(){ pick('category', ck[+dl.getAttribute('data-i')]); }); });
+    p3.innerHTML='<div class="ckpt">行业分布</div>'; p3.appendChild(cockpitHBar(sorted(grpCount), valsOf(grpCount,sorted(grpCount)), COCKPIT_FOCUS&&COCKPIT_FOCUS.dim==='group'?COCKPIT_FOCUS.value:null, function(c){ pick('group',c); }));
+    p4.innerHTML='<div class="ckpt">服务商类型</div>'; p4.appendChild(cockpitHBar(sorted(provCount), valsOf(provCount,sorted(provCount)), COCKPIT_FOCUS&&COCKPIT_FOCUS.dim==='providerType'?COCKPIT_FOCUS.value:null, function(c){ pick('providerType',c); }));
+    var lvlCats=['严重','重要','一般','提示'], lvlVals=[7+Math.round(Math.random()*4),14+Math.round(Math.random()*6),22+Math.round(Math.random()*8),30+Math.round(Math.random()*10)];
+    p5.innerHTML='<div class="ckpt">告警等级（示意）</div><div class="ckdonut">'+cockpitDonut(lvlCats, lvlVals, null, ['#ef4444','#f59e0b','#0ea5e9','#64748b'])+'</div><div class="donutlegend">'+lvlCats.map(function(c,i){ return '<div class="dl"><i style="background:'+['#ef4444','#f59e0b','#0ea5e9','#64748b'][i]+'"></i>'+c+' <b>'+lvlVals[i]+'</b></div>'; }).join('')+'</div>';
+    var trend=noiseSeries(30, 55, 22, 0, 100);
+    p6.innerHTML='<div class="ckpt">全局告警趋势（24h）</div><div class="cktrend">'+lineChart(trend,{min:0,max:100,h:150})+'</div>';
+  }
+
+  function pick(dim, value){
+    COCKPIT_FOCUS={dim:dim, value:value};
+    var map={region:'区域',category:'技术大类',group:'行业',providerType:'服务商类型'};
+    document.getElementById('ckdtag').textContent='当前维度：'+map[dim]+' · '+value;
+    var key = dim==='region'?'region':(dim==='category'?'category':(dim==='group'?'group':'providerType'));
+    var list=CASES.filter(function(c){ return c[key]===value; });
+    dlist.innerHTML='';
+    list.forEach(function(c){
+      var it=document.createElement('div'); it.className='ckditem';
+      var left=document.createElement('div'); left.className='ckdleft';
+      left.innerHTML='<span class="ckdidx">'+String(c.id).padStart(2,'0')+'</span><div><div class="ckdname">'+esc(c.name)+'</div><div class="ckdmeta">'+esc(c.company)+' · '+esc(c.region)+' · '+esc(c.industry)+'</div></div>';
+      var go=document.createElement('button'); go.className='dbtn dmini'; go.textContent='进入系统 →';
+      go.addEventListener('click', function(){ closeCockpit(); openSystemsView(c.id); });
+      it.appendChild(left); it.appendChild(go);
+      dlist.appendChild(it);
+    });
+    renderCharts();
+  }
+
+  renderCharts();
+  v.appendChild(body);
+  document.body.appendChild(v);
+  return v;
+}
+function openCockpit(){
+  if(!COCKPIT) COCKPIT=buildCockpit();
+  COCKPIT.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCockpit(){
+  if(COCKPIT) COCKPIT.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+
+// ---------- Boot ----------
   function boot(){
     renderStats();
     renderRegionChart(); renderTechChart(); renderIndustryChart();
