@@ -153,6 +153,125 @@ main{max-width:1240px;margin:0 auto;padding:26px 22px 80px}
 .sitelink:hover{filter:brightness(1.07)}
 .sitelink .sname{font-size:11px;font-weight:600;opacity:.9}
 
+
+/* ===== DEMO ===== */
+.demo{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.demo .dhead{display:flex;align-items:center;gap:8px;padding:11px 14px;background:linear-gradient(120deg,#eef2ff,#e6fbff);border-bottom:1px solid var(--line)}
+.demo .dicon{font-size:16px}
+.demo .dtitle{font-size:13px;font-weight:800;color:var(--brand)}
+.demo .dbody{padding:14px}
+.demo .dnote{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6;background:#f8fafd;border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+.dbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand2));border:none;border-radius:10px;padding:9px 16px;cursor:pointer}
+.dbtn:active{transform:scale(.97)}
+.dbtn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.dbtn:disabled{opacity:.55;cursor:default}
+.dchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.dchip{font-size:11.5px;padding:3px 9px;border-radius:7px;background:#eef2ff;color:#3450b8;border:1px solid #dfe8ff}
+.stage{position:relative;height:180px;border-radius:12px;background:linear-gradient(160deg,#0f172a,#1e293b);overflow:hidden}
+.stage .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.08) 1px,transparent 1px);background-size:22px 22px}
+.stage .obj{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:54px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.stage .objlbl{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:11px;color:#cbd5e1;letter-spacing:1px}
+.stage .def{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.4)}
+.stage .box{position:absolute;border:2px solid #f43f5e;border-radius:6px;opacity:0;transition:opacity .25s;pointer-events:none;transform:translate(-50%,-50%)}
+.stage .box .tag{position:absolute;top:-19px;left:-2px;font-size:10.5px;color:#fff;background:#f43f5e;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.stage .box .conf{position:absolute;bottom:-16px;right:-2px;font-size:9.5px;color:#fda4af;white-space:nowrap}
+.stage .box.on{opacity:1}
+.scan{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#22d3ee,transparent);box-shadow:0 0 14px #22d3ee;opacity:0}
+.stage.scanning .scan{opacity:1;animation:scanY 1.15s linear}
+@keyframes scanY{from{top:0}to{top:100%}}
+.stage .resultbadge{position:absolute;top:8px;right:8px;font-size:11px;color:#22d3ee;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);padding:2px 8px;border-radius:6px;display:none}
+.stage .resultbadge.on{display:block}
+.mform{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mform .fld{display:flex;flex-direction:column;gap:4px}
+.mform label{font-size:11.5px;color:var(--sub);font-weight:600}
+.mform select,.mform input{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#fff;outline:none}
+.results{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.rrow{display:flex;align-items:center;gap:8px}
+.rrow .rname{width:46%;font-size:12.5px;font-weight:700;min-width:0}
+.rrow .rbar{flex:1;height:14px;background:#edf1f8;border-radius:7px;overflow:hidden}
+.rrow .rfill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:7px;transition:width .8s ease}
+.rrow .rscore{width:36px;font-size:12px;color:var(--sub);text-align:right}
+.rrow .rtag{font-size:10.5px;color:#b45309;background:#fef3c7;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.chatbox{display:flex;flex-direction:column;gap:9px;max-height:300px;overflow-y:auto}
+.bubble{max-width:86%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.6}
+.bubble.bot{background:#f1f5ff;border:1px solid #e2e8ff;align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.user{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bubble .bname{font-size:11px;font-weight:800;opacity:.7;margin-bottom:3px;display:block}
+.qchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.typing{color:var(--sub);font-size:12px;align-self:flex-start;padding:2px 12px}
+.readout{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.readout .val{font-size:34px;font-weight:900;color:var(--brand)}
+.readout .unit{font-size:13px;color:var(--sub)}
+.status{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700}
+.status.ok{background:#dcfce7;color:#15803d}
+.status.warn{background:#fef3c7;color:#b45309}
+.status.bad{background:#fee2e2;color:#b91c1c}
+.controls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pchart{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.sched{display:flex;flex-direction:column;gap:8px}
+.srow{display:flex;align-items:center;gap:8px}
+.srow .mname{width:70px;font-size:11.5px;color:var(--sub);flex-shrink:0;text-align:right}
+.srow .track{position:relative;flex:1;height:26px;background:#f4f6fb;border-radius:7px;overflow:hidden}
+.jobbar{position:absolute;top:3px;height:20px;border-radius:5px;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;transition:left .7s ease,width .7s ease;overflow:hidden;white-space:nowrap;padding:0 2px}
+.tracecode{display:flex;align-items:center;gap:10px;background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tracecode .code{font-family:Consolas,monospace;font-size:14px;font-weight:700;letter-spacing:1px}
+.tracechain{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.tstep{display:flex;gap:10px;align-items:flex-start;opacity:.35;transition:opacity .3s}
+.tstep.on{opacity:1}
+.tstep .dot{width:22px;height:22px;border-radius:50%;background:#e2e8f0;color:#64748b;display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px}
+.tstep.on .dot{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff}
+.tstep .st{font-size:13px;font-weight:700}
+.tstep .si{font-size:11.5px;color:var(--sub)}
+.priceresult{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.pbox{flex:1;min-width:120px;background:linear-gradient(120deg,#eef4ff,#e8fbff);border:1px solid #dbeafe;border-radius:12px;padding:12px 14px;text-align:center}
+.pbox .pv{font-size:24px;font-weight:900;color:var(--brand)}
+.pbox .pk{font-size:11.5px;color:var(--sub)}
+.agents{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.agent{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;opacity:.5;transition:opacity .3s}
+.agent.on{opacity:1;border-color:var(--brand);background:#f5f8ff}
+.agent .aic{font-size:20px}
+.agent .an{font-size:13px;font-weight:700}
+.agent .at{font-size:11.5px;color:var(--sub)}
+.agent .spinner{margin-left:auto;display:none;color:var(--brand)}
+.agent.working .spinner{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.agent .done{margin-left:auto;color:var(--green);font-weight:900;display:none}
+.agent.on .done{display:block}
+.alog{margin-top:10px;background:#0f172a;border-radius:10px;padding:10px 12px;font-family:Consolas,monospace;font-size:11.5px;color:#a5f3fc;line-height:1.7;max-height:120px;overflow-y:auto;white-space:pre-wrap}
+.big{font-size:42px;font-weight:900;color:var(--brand);text-align:center;line-height:1.1}
+.big .sub{font-size:12px;color:var(--sub);font-weight:600}
+.funnel{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.frow2{display:flex;align-items:center;gap:8px}
+.frow2 .fl{width:46%;font-size:11.5px;color:var(--sub);text-align:right}
+.frow2 .fbar{flex:1;height:16px;background:#edf1f8;border-radius:8px;overflow:hidden}
+.frow2 .ffill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--brand2));border-radius:8px;transition:width .8s ease}
+.frow2 .fv{font-size:12px;font-weight:800;color:var(--violet);width:70px}
+.top3{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.top3 .t3{font-size:12.5px;background:#f8fafd;border:1px solid var(--line);border-radius:8px;padding:7px 10px;opacity:0;transition:opacity .4s}
+.top3 .t3.on{opacity:1}
+.doccols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.doccol{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.doccol .dname{font-size:12px;font-weight:800;padding:8px 10px;background:#f4f6fb;border-bottom:1px solid var(--line)}
+.docline{font-size:12px;padding:6px 10px;border-bottom:1px solid #f1f4fa}
+.docline.diff{background:#fff1f2;color:#be123c}
+.docline.match{background:#ecfdf5;color:#047857}
+.cardout{margin-top:8px;border:1px dashed var(--brand);border-radius:10px;padding:10px 12px;background:#f8fafd}
+.cardout .ctitle{font-size:12.5px;font-weight:800;color:var(--brand);margin-bottom:4px}
+.cardout .crow{font-size:12px;color:#334155;padding:4px 0;border-bottom:1px dashed #e6e9f2}
+.dflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.fstep{font-size:11.5px;background:#edf1f8;color:#475569;padding:5px 10px;border-radius:8px}
+.fstep.on{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;font-weight:700}
+.farrow{color:#cbd5e1}
+.dmetrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dmetric{background:linear-gradient(120deg,#eef4ff,#e8fbff);border:1px solid #dbeafe;border-radius:10px;padding:10px 12px;text-align:center}
+.dmetric .dv{font-size:22px;font-weight:900;color:var(--brand)}
+.dmetric .dk{font-size:11px;color:var(--sub)}
+.report{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;display:none}
+.report.on{display:block}
+.report .rtitle{font-size:13px;font-weight:800;margin-bottom:6px}
+.report .rline{font-size:12px;color:#334155;padding:3px 0;border-bottom:1px dashed #e6e9f2}
+@media(max-width:680px){.mform{grid-template-columns:1fr}.doccols{grid-template-columns:1fr}.rrow .rname{width:44%}.dmetrics{grid-template-columns:repeat(2,1fr)}}
+
 /* ===== Footer ===== */
 footer{max-width:1240px;margin:0 auto;padding:0 22px 50px}
 footer .fbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:12px;color:var(--sub);line-height:1.8}
@@ -254,7 +373,7 @@ footer .fbox b{color:var(--ink)}
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
 
 <script>window.CASES=
-[{"id":1,"name":"基于机器视觉与智能排产的电缆生产质量管控与追溯应用","company":"河北华伦线缆有限公司","region":"河北","city":"沧州·河间","industry":"电线电缆制造","group":"装备制造","category":"机器视觉与图像智能","tags":["机器视觉","智能排产","质量追溯","工业互联网"],"provider":"河钢数字（联合建设）+ 河间市智能制造创新服务平台","providerType":"联合建设","scenario":"电缆排线工序的搭线/缠绕缺陷识别、生产计划排产优化与全流程质量追溯","pain":"传统电缆排线工序依赖人工干预，易发生搭线、缠绕造成损失；人工抽检与纸质记录难以快速定位缺陷，缺陷回溯耗时长、追溯困难。","solution":"分步将现场视觉缺陷识别、高级计划排产（APS）与产品编码追溯接入工业互联网平台：在排线装置加装视觉检测实时识别搭线/缠绕并预警；以排产算法优化多规格小批量的订单切换；为每盘电缆赋予唯一编码并关联生产数据，实现全流程可追溯。","stack":["机器视觉缺陷识别","APS高级计划排产","一物一码编码追溯","工业互联网平台","算法云服务"],"benefit":"产品合格率提升至95%以上，产能提高10%；缺陷回溯从人工数小时缩短至1分钟以内，可回溯8万余条生产数据快速定位缺陷产品。","metrics":[{"k":"产品合格率","v":"95%+"},{"k":"产能提升","v":"+10%"},{"k":"缺陷回溯","v":"<1分钟"}],"keywords":["电缆排线","机器视觉","排产优化","全流程追溯"],"summary":"河北唯一入选：机器视觉识别排线缺陷+APS排产+一物一码追溯，合格率95%+、产能+10%。","companyUrl":"http://www.hualuncable.com","providerUrl":"http://www.hbisdt.com","providerNote":"河钢数字技术股份有限公司"},{"id":2,"name":"基于大模型与知识图谱的中小企业政策精准匹配应用","company":"扬州市中小企业发展服务中心","region":"江苏","city":"扬州","industry":"企业服务/政务数字化","group":"公共服务","category":"大模型与生成式AI","tags":["大模型","知识图谱","政策匹配","RAG"],"provider":"扬州市中小企业发展服务中心（DeepSeek本地化 + Qwen大模型）","providerType":"自主建设","scenario":"惠企政策精准匹配：从“企业找政策”到“政策找企业”","pain":"惠企政策数量多、条款表述模糊（如“行业领先”），企业难以快速读懂并匹配自身条件；政策拆解周期长、申报门槛不清，资金兑付链路长。","solution":"构建“规则引擎 + 大模型”双引擎：对全市461条惠企政策进行AI解析，自动提取行业导向、规模标准、适用资质等核心要素建立政策标签库；结合企业画像动态匹配，打通“政策发布—智能匹配—线上申报—资金直达”闭环。","stack":["DeepSeek本地化","规则引擎+大模型双引擎","政策标签库","企业画像","智能推荐"],"benefit":"显著缩短政策拆解周期，实现政策精准“滴灌”；企业仅需输入名称即可自动适配政策，形成申报、核验、资金兑付全流程数字化闭环。","metrics":[{"k":"解析政策","v":"461条"},{"k":"服务模式","v":"政策找企业"}],"keywords":["政策匹配","知识图谱","DeepSeek","资金直达"],"summary":"规则引擎+大模型双引擎实现“政策找企业”，政策拆解、申报、兑付全流程闭环。","companyUrl":"http://sme.yangzhou.gov.cn","companyNote":"扬州市中小微企业公共服务平台"},{"id":3,"name":"基于大模型的“AI企小服”中小企业一站式智能服务应用","company":"苏州工业园区企业发展服务中心","region":"江苏","city":"苏州","industry":"企业服务/政务数字化","group":"公共服务","category":"大模型与生成式AI","tags":["大模型","AI服务体","数字画像","智能问答"],"provider":"苏州工业园区企业发展服务中心（自建AI服务体）","providerType":"自主建设","scenario":"中小企业一站式智能服务“AI企小服”：政策咨询、申报解读、政企精准对接","pain":"企业不了解政策、看不懂申报要件，线下咨询时效低；政务服务依赖人工难以7×24小时响应，政策与企业错配问题突出。","solution":"推出“企小服”AI服务体：先精细拆解各级政策条目、标准化解读申报要件，再与根据企业工商、研发、经营等数据生成的“数字画像”深度匹配，实现政策与企业精准对接，并提供7×24小时全天候咨询。","stack":["大模型","政策条目拆解","企业数字画像","智能问答","7×24服务"],"benefit":"企业获得7×24小时全天候政策咨询响应，政策与适配企业精准对接，显著降低企业申报成本、提升政策触达率与获得感。","metrics":[{"k":"服务时效","v":"7×24小时"},{"k":"匹配方式","v":"数字画像精准对接"}],"keywords":["AI企小服","智能服务","数字画像","7×24"],"summary":"“人工智能+政务”AI服务体：政策拆解+数字画像匹配，7×24小时一站式企业服务。","companyUrl":"http://sme.sipac.gov.cn"},{"id":4,"name":"基于DTFuseNet多模态模型的PTFE悬浮树脂管道固液比智能检测应用","company":"浙江巨圣氟化学有限公司","region":"浙江","city":"衢州","industry":"氟化工新材料","group":"化工新材料","category":"大模型与生成式AI","tags":["多模态模型","DTFuseNet","在线质检","混合比例预测"],"provider":"合作服务商：浙江观微智能科技有限公司（参与建设）","providerType":"产学研合作","scenario":"PTFE悬浮树脂管道输送过程中固液比（混合比例）的智能检测与工艺监测","pain":"PTFE悬浮树脂浆料输送中固液比波动直接影响产品质量，传统人工取样化验滞后、误判率高，难以应对遮挡、噪声、信号漂移等复杂工况。","solution":"自研DTFuseNet多模态融合模型，融合多传感器数据对PTFE混合比例进行实时智能预测与在线质检，提升在遮挡、噪声、信号漂移等复杂工况下的鲁棒性，显著降低人工依赖与误判率。","stack":["DTFuseNet多模态融合","多传感器融合","在线质检","混合比例智能预测"],"benefit":"显著降低人工依赖与误判率，适用于浆料输送关键工艺监测与故障预防，具备良好的工业可部署性、实时性与稳定性。","metrics":[{"k":"检测方式","v":"在线实时监测"}],"keywords":["PTFE","多模态融合","固液比","在线质检"],"summary":"自研DTFuseNet多模态模型，实现PTFE悬浮树脂管道固液比在线智能检测，鲁棒抗干扰。","companyUrl":"https://www.juhua.com.cn","companyNote":"巨化集团官网"},{"id":5,"name":"基于AI三维视觉与多机器人协同的光缆盘自动封装应用","company":"浙江东通光网物联科技有限公司","region":"浙江","city":"湖州","industry":"光通信制造","group":"电子制造","category":"机器视觉与图像智能","tags":["AI三维视觉","多机器人协同","AGV","自动封装"],"provider":"自研（自筹约80万元、自研多模态大模型智能体）","providerType":"自主建设","scenario":"光缆成品盘自动封装：盘具品牌标识识别、表面缺陷在线检测与自动包装","pain":"光缆成品包装环节盘具品牌标识一致性检验长期依赖人工目视，光线、角度、Logo近似度、人员熟练度任一波动都可能造成错装、错印、漏检；车间物流“人找料”效率低。","solution":"自研基于多模态大模型的光缆盘具标识检测智能体，实现从盘具识别、表面缺陷在线检测到自动封装；多台搭载立体视觉与多传感器融合的AGV物流车自主调度，完成“人找料”到“料找人”的转变。","stack":["多模态大模型","AI三维视觉","AGV/多机器人协同","在线缺陷检测","智能物流调度"],"benefit":"盘具标识1秒识别，质检不再依赖人工目检；库存周转率提升24.3%；AI在识别、检测、自动包装、维修知识库多点开花。","metrics":[{"k":"标识识别","v":"1秒"},{"k":"库存周转率","v":"+24.3%"}],"keywords":["光缆封装","AI质检","AGV","多机器人"],"summary":"自研多模态大模型智能体，光缆盘具标识1秒识别、自动封装，库存周转率+24.3%。","companyUrl":"http://www.zjdt.cn"},{"id":6,"name":"基于机器视觉与多机器人协同的汽车零部件激光落料生产应用","company":"安徽宝锦激光科技有限公司","region":"安徽","city":"马鞍山·博望","industry":"汽车零部件/激光加工","group":"装备制造","category":"机器视觉与图像智能","tags":["机器视觉","多机器人协同","激光落料","开卷落料线"],"provider":"自建（激光+压铸+热成型多工艺集成）","providerType":"自主建设","scenario":"汽车零部件激光开卷落料生产线的视觉定位与多机器人协同上下料","pain":"汽车零部件多品种小批量，激光落料上料依赖人工、定位精度与节拍受限；多机器人协同与快速换产难度大。","solution":"基于机器视觉实现板料定位与缺陷识别，多机器人协同完成上料、落料、分拣；结合AI控制打通“激光+压铸+热成型”多工艺集成，深度服务新能源汽车与高端装备轻量化。","stack":["机器视觉定位","多机器人协同","激光开卷落料","AI控制"],"benefit":"提升激光落料精度与节拍，降低人工依赖，支撑新能源汽车轻量化零部件高效生产，实现从单一设备制造向多工艺集成制造跨越。","metrics":[{"k":"制造模式","v":"多工艺集成"}],"keywords":["激光落料","机器视觉","多机器人","汽车轻量化"],"summary":"机器视觉定位+多机器人协同激光落料，服务新能源汽车轻量化零部件多工艺集成制造。"},{"id":7,"name":"基于AI视觉识别的终端门店巡店验真与追溯应用","company":"福建省泉州喜多多食品有限公司","region":"福建","city":"泉州","industry":"食品饮料","group":"食品饮料","category":"机器视觉与图像智能","tags":["AI视觉识别","终端巡店","验真","追溯"],"provider":"惠合科技（e店佳平台 AI陈列自检）+ 一物一码追溯体系","providerType":"第三方平台赋能","scenario":"终端门店巡店验真与全链路追溯：陈列自检、门店验真、防伪与渠道管控","pain":"终端门店数量多、分布广，陈列标准执行靠业务人员人工巡检、效率低且难以验真；渠道窜货、促销核销难追溯。","solution":"基于AI视觉识别的终端巡店：业务/经销商人员拍摄货架照片，AI自动完成陈列自检与生动化核验；结合“一物一码”为每件商品赋唯一身份，扫码完成门店验真、防伪与渠道追溯闭环。","stack":["AI陈列自检","货架图像识别","一物一码","渠道管控","追溯体系"],"benefit":"降低人工巡店成本、提升陈列合规率与巡检真实性，实现商品从出厂到终端全链路可追溯，保障渠道价格与促销有效性。","metrics":[{"k":"追溯范围","v":"全链路可追溯"}],"keywords":["终端巡店","AI陈列自检","一物一码","渠道管控"],"summary":"AI视觉陈列自检+一物一码，实现终端门店巡店验真与全链路追溯闭环。","companyUrl":"http://www.xiduoduo.com.cn","providerUrl":"http://www.hzhuihe.cn","providerNote":"杭州惠合信息科技有限公司（e店佳）"},{"id":8,"name":"基于AI视觉检测与数字孪生的口服液体制剂质量管控与智能仓储应用","company":"华润三九（南昌）药业有限公司","region":"江西","city":"南昌","industry":"医药制造","group":"生物医药","category":"机器视觉与图像智能","tags":["AI视觉检测","数字孪生","智能仓储","质量管控"],"provider":"自建（华润三九智能制造体系）","providerType":"自主建设","scenario":"口服液体制剂质量管控与智能仓储：灯检自动化、车间数字孪生、立体仓储调度","pain":"口服液体制剂灯检依赖人工目检，漏检风险高、速度慢；车间管控与仓储调度以人工为主，产能瓶颈突出。","solution":"应用AI视觉识别结合高压放电技术，推动PVC包装口服液灯检全产线自动化联动；基于数字孪生建立全车间仿真模型为制造关键环节提供决策支持；打通智能仓储实现物料与成品自动化调度。","stack":["AI视觉灯检","高压放电检测","数字孪生车间","智能仓储","全产业链溯源"],"benefit":"灯检精度与速度双提升，车间可视化与实时预警，有效缓解产能瓶颈，保障口服液体制剂质量稳定。","metrics":[{"k":"灯检模式","v":"全产线自动化联动"}],"keywords":["口服液灯检","数字孪生","智能仓储","质量追溯"],"summary":"AI视觉+高压放电全自动化灯检，数字孪生车间+智能仓储，破解口服液体制剂产能瓶颈。","companyUrl":"https://www.999.com.cn","companyNote":"华润三九医药官网"},{"id":9,"name":"基于工业智能体的化工生产日报自动生成与物料平衡核算应用","company":"江西晨光新材料股份有限公司","region":"江西","city":"九江·湖口","industry":"有机硅/化工新材料","group":"化工新材料","category":"大模型与生成式AI","tags":["工业智能体","生产日报自动生成","物料平衡核算","工业互联网"],"provider":"江西移动（5G+新材料联合建设）","providerType":"联合建设","scenario":"化工生产日报自动生成与物料平衡核算","pain":"化工生产日报人工汇总耗时长、易出错；物料投入产出平衡核算依赖人工确认，生产管理精细化水平低。","solution":"建设企业级工业互联网平台与MES，以物料平衡为主线覆盖装置加工、进出厂、罐区管理；内置200余个工业APP，接入384个车间重要点位实时数据，引入AI算法实现生产日报自动生成与物料平衡自动核算。","stack":["工业互联网平台","MES物料平衡","AI算法","工业APP","5G专网"],"benefit":"生产率提高50%，产品生产周期缩短5%以上，产品合格率达99.9%以上行业领先水平。","metrics":[{"k":"生产率","v":"+50%"},{"k":"生产周期","v":"-5%"},{"k":"合格率","v":"99.9%+"}],"keywords":["生产日报","物料平衡","工业APP","5G"],"summary":"工业互联网+工业智能体：生产日报自动生成、物料平衡自动核算，生产率+50%。","companyUrl":"http://www.cgsilane.com","providerUrl":"https://www.chinamobile.com/aboutus/culture/intro/province_culture_intro/jx/","providerNote":"中国移动通信集团江西有限公司"},{"id":10,"name":"基于大小模型融合的特种铜材退火镀锡炉温自适应控制应用","company":"江西康成特导新材股份有限公司","region":"江西","city":"鹰潭","industry":"铜合金材料加工","group":"有色金属","category":"大模型与生成式AI","tags":["大小模型融合","炉温自适应控制","退火镀锡","时序优化"],"provider":"自研","providerType":"自主建设","scenario":"特种铜材退火镀锡工序的炉温自适应控制","pain":"退火镀锡工序炉温控制依赖人工经验，温度波动影响铜线性能与镀层质量；多规格切换频繁，参数难以及时实时优化。","solution":"采用大小模型融合策略：小模型负责高频实时炉温预测与快速调节，大模型负责工艺知识推理与参数寻优，实现退火镀锡炉温自适应控制，稳定镀层质量并降低能耗。","stack":["大小模型融合","炉温实时预测","工艺参数寻优","自适应控制"],"benefit":"稳定特种铜材退火镀锡质量、减少温度波动带来的性能偏差，支撑Φ0.016mm级铜合金线材等高精产品稳定量产。","metrics":[{"k":"控制方式","v":"炉温自适应"}],"keywords":["铜材退火镀锡","炉温控制","大小模型"],"summary":"大小模型融合驱动退火镀锡炉温自适应控制，稳定特种铜材镀层质量。","companyUrl":"http://www.kc-group.cn"},{"id":11,"name":"基于开源大模型生产执行智能体的产供销风险预警应用","company":"江西中易高精电子材料有限公司","region":"江西","city":"鹰潭·贵溪","industry":"特种电磁线/电子材料","group":"电子制造","category":"大模型与生成式AI","tags":["开源大模型","生产执行智能体","产供销风险预警","数字孪生"],"provider":"自研（数据驱动柔性智能工厂）","providerType":"自主建设","scenario":"特种电磁线产供销协同风险预警：订单、生产、供应全链路风险识别与动态调整","pain":"特种电磁线生产流程长、订单波动大，产供销数据分散，计划排产依赖人工经验，交期与库存风险难以提前预警。","solution":"基于开源大模型构建生产执行智能体，融合一体化智能管理平台与数字孪生系统，实现计划自动排产、全流程可视化管控，并对产供销环节进行风险预警与动态调整。","stack":["开源大模型","生产执行智能体","数字孪生","自动排产","风险预警"],"benefit":"将生产执行与产供销数据贯通于智能体之上，实现订单、生产、供应环节风险的提前识别与预警，提升计划排产与产销协同效率，保障特种微细电磁线、漆包铜扁线、键合引线等微电连接材料的稳定交付。","metrics":[{"k":"管控方式","v":"产供销风险预警"}],"keywords":["电磁线","开源大模型","生产执行智能体","风险预警"],"summary":"开源大模型生产执行智能体贯通产供销数据，实现风险事前预警与产销协同。"},{"id":12,"name":"基于大模型的废旧金属回收智能定价与全链路闭环管控应用","company":"江西保太有色金属集团有限公司","region":"江西","city":"鹰潭","industry":"再生有色金属","group":"有色金属","category":"大模型与生成式AI","tags":["大模型","智能定价","全链路闭环管控","工业互联网"],"provider":"自研（保太云智能制造工业互联网平台）","providerType":"自主建设","scenario":"废旧金属回收智能定价与回收—加工—销售全链路闭环管控","pain":"废旧金属回收定价依赖人工、价格混乱，供应商结算效率低；回收、加工、物流数据分散，全链路管控难。","solution":"基于“保太云”平台与大模型构建“保太价”动态定价体系，集成供应商协同、车辆叫号、智能分拣、生产管理、异常检验、结算付款全流程数字化，形成回收全链条闭环管控。","stack":["保太云平台","动态定价","智能分拣","供应商协同","结算自动化"],"benefit":"“保太价”成为行业参考风向标，报价日浏览量超10万人次；带动2万余家废品供应商同步智改数转，回收网络覆盖全国20余省区市。","metrics":[{"k":"报价日浏览","v":"10万+"},{"k":"带动供应商","v":"2万+"}],"keywords":["再生金属","智能定价","全链路闭环","保太价"],"summary":"保太云+大模型构建“保太价”动态定价体系，废旧金属回收全链路闭环，带动2万+供应商智改数转。","companyUrl":"http://www.baotaigroup.com.cn"},{"id":13,"name":"基于AI时序预测模型的PCB微钻针质量预警与根因定位应用","company":"江西胜源新辰精密工业有限公司","region":"江西","city":"吉安","industry":"电子元器件/精密刀具","group":"电子制造","category":"数据智能与预测分析","tags":["AI时序预测","质量预警","根因定位"],"provider":"自研","providerType":"自主建设","scenario":"PCB微钻针生产过程质量预警与缺陷根因定位","pain":"PCB微钻针属于高精密耗材，质量波动与工艺参数强相关；传统事后检测难以及时预警，缺陷根因定位靠经验、耗时长。","solution":"基于AI时序预测模型对微钻针生产关键工艺参数进行实时监控与趋势预测，异常发生前提前预警，并结合参数关联分析自动定位根因，指导工艺及时纠偏。","stack":["AI时序预测","过程质量监控","根因分析","工艺参数关联"],"benefit":"将质量管控从事后检测前移到事前预警，降低微钻针不良率、减少批量质量损失，支撑高端AI算力板高精度加工需求。","metrics":[{"k":"管控模式","v":"事前预警"}],"keywords":["PCB微钻针","时序预测","质量预警","根因定位"],"summary":"AI时序预测实现PCB微钻针质量事前预警与根因定位，减少批量质量损失。","companyUrl":"http://www.pcbdrill.com","companyNote":"母公司江西明和通达精工官网"},{"id":14,"name":"基于工业视觉模型的钢构件智能焊接系统应用","company":"智迈德股份有限公司","region":"山东","city":"潍坊","industry":"智能焊接装备","group":"装备制造","category":"机器视觉与图像智能","tags":["工业视觉模型","智能焊接","焊缝跟踪","复合视觉传感器"],"provider":"自研（BAYKAL复合视觉传感器工作站）","providerType":"自主建设","scenario":"装配式建筑钢梁智能焊接的视觉引导与焊缝跟踪","pain":"钢结构构件非标多品种、焊缝位置偏差大，机器人按预设轨迹“盲焊”易焊偏、撞枪；焊工依赖度高、技能人才紧缺。","solution":"配备BAYKAL复合视觉传感器（不依赖自然光）：大视距粗定位+小视距精准寻位纠偏，前馈与反馈结合的焊缝跟踪在行进中实时修正；配合碰撞检测与奇异点规避，实现钢梁柔性化智能焊接。","stack":["复合视觉传感器","焊缝跟踪","双定位寻位纠偏","碰撞检测","柔性焊接"],"benefit":"焊接精度高、速度快，解决“多品种”换型难，降低对熟练焊工依赖，支撑装配式建筑钢结构柔性化生产。","metrics":[{"k":"定位模式","v":"大/小视距双定位"}],"keywords":["钢构件焊接","视觉引导","焊缝跟踪","柔性制造"],"summary":"复合视觉传感器双定位+焊缝实时跟踪，实现钢构件“免示教”柔性智能焊接。","companyUrl":"http://www.zhimaide.com"},{"id":15,"name":"基于行业大模型的煤基化工全流程智能管控应用","company":"山东恒信高科能源有限公司","region":"山东","city":"泰安·宁阳","industry":"煤基化工","group":"化工新材料","category":"大模型与生成式AI","tags":["行业大模型","智能体","工艺优化","设备健康预测"],"provider":"联合山东省计算中心（国家超级计算济南中心）定制开发","providerType":"产学研合作","scenario":"煤基化工全流程智能管控：知识应用、报警分析、设备健康预测、工艺智能优化","pain":"煤化工装置非线性、大滞后、多变量强耦合，人工盯盘参数频繁超区间波动、报警频发，能耗高、产品质量不稳定。","solution":"联合山东省计算中心二次开发煤基精细化工产业大模型，打造知识应用、报警分析、设备健康预测、工艺智能优化四大智能体；大模型以多变量协同优化自动接管阀门与工艺条件调节。","stack":["行业垂域大模型","多变量协同优化","四大智能体","报警分析","设备健康预测"],"benefit":"装置报警总次数下降94.09%，关键被控变量波动平均降低30%—70%，人工操作频次下降80%—98%，装置自控率提升至98%。","metrics":[{"k":"报警次数","v":"-94.09%"},{"k":"变量波动","v":"-30%~70%"},{"k":"自控率","v":"98%"}],"keywords":["煤化工","行业大模型","智能体","工艺优化"],"summary":"煤基化工垂域大模型+四大智能体，报警-94.09%、自控率98%，全流程质效跃升。","companyUrl":"http://www.sdhxgk.cn","providerUrl":"http://www.nsccjn.cn","providerNote":"国家超级计算济南中心"},{"id":16,"name":"基于多智能体协同的工矿装备营销询盘应答与智能报价应用","company":"山东中煤工矿物资集团有限公司","region":"山东","city":"济宁","industry":"工矿装备贸易","group":"装备制造","category":"多智能体协同","tags":["多智能体协同","LLM","RAG","智能报价"],"provider":"自研（中煤智人AI系统/智能研究院）","providerType":"自主建设","scenario":"工矿装备营销询盘应答与智能报价（含跨境贸易）","pain":"跨境工矿装备询盘多语种、跨时区，人工应答慢、报价靠经验、商务资料生成耗时，无法实现24小时服务。","solution":"自研“中煤智人AI系统”，依托LLM大模型、RAG行业知识库、多模态智能体集群，自动解析工况需求、匹配矿机方案、生成商务资料与智能报价，实现内外贸一体化智能运营。","stack":["LLM大模型","RAG知识库","多智能体集群","智能报价","跨境贸易"],"benefit":"询盘自动解析与24小时不间断服务，缩短报价与商务响应周期，拓展矿山装备、工矿物资外贸新赛道。","metrics":[{"k":"服务时效","v":"24小时不间断"}],"keywords":["工矿装备","询盘应答","智能报价","多智能体"],"summary":"中煤智人AI系统多智能体集群，自动解析询盘、匹配方案、智能报价，赋能跨境贸易。","companyUrl":"http://www.zhongmeigk.com"},{"id":17,"name":"基于多智能体协同的电力检测装备研发选型及报告生成应用","company":"河南宏博测控技术有限公司","region":"河南","city":"郑州","industry":"电力检测装备","group":"装备制造","category":"多智能体协同","tags":["多智能体协同","研发选型","报告生成"],"provider":"自研","providerType":"自主建设","scenario":"电力检测装备的研发选型与检测报告自动生成","pain":"电力检测装备型号多、参数复杂，研发选型依赖专家经验；检测报告编制重复劳动多、耗时长、易出错。","solution":"基于多智能体协同构建电力检测装备研发选型与报告生成应用：选型智能体根据检测需求推荐装备配置，报告智能体自动归集检测数据并生成标准化报告。","stack":["多智能体协同","选型推荐","报告自动生成","知识库"],"benefit":"缩短研发选型周期、降低报告编制工作量，提升电力检测业务标准化与效率，支撑电力检测领域智能化升级。","metrics":[{"k":"报告模式","v":"自动生成"}],"keywords":["电力检测","多智能体","选型","报告生成"],"summary":"多智能体协同支撑电力检测装备研发选型与检测报告自动生成。","companyUrl":"http://www.hnhbck.com"},{"id":18,"name":"基于工业视觉模型的氧化锌压敏电阻片柔性生产应用","company":"南阳金冠实业有限公司","region":"河南","city":"南阳","industry":"电子元器件","group":"电子制造","category":"机器视觉与图像智能","tags":["工业视觉模型","柔性生产","缺陷检测"],"provider":"自研/联合（工业视觉落地柔性制造）","providerType":"自主建设","scenario":"氧化锌压敏电阻片柔性生产：外观缺陷检测与柔性制造","pain":"压敏电阻片产量大、外观缺陷细小，人工检测效率低、漏检率高；多规格混产对柔性制造要求高。","solution":"基于工业视觉模型落地电子元器件柔性制造环节，实现压敏电阻片外观缺陷的自动识别与分拣，并配合产线柔性调度适应多规格生产。","stack":["工业视觉模型","缺陷识别分拣","柔性产线调度"],"benefit":"提升压敏电阻片检测效率与产品品质，减少人工目检依赖，支撑电子元器件柔性化高效生产。","metrics":[{"k":"制造模式","v":"柔性生产"}],"keywords":["压敏电阻","工业视觉","柔性生产","缺陷检测"],"summary":"工业视觉模型落地压敏电阻片柔性制造，自动识别外观缺陷并分拣。","companyUrl":"http://www.nyjgsy.com"},{"id":19,"name":"基于AI视觉模型的新能源汽车电驱动定子焊接缺陷智能识别应用","company":"博格华纳汽车零部件（武汉）有限公司","region":"湖北","city":"武汉","industry":"汽车零部件","group":"装备制造","category":"机器视觉与图像智能","tags":["AI视觉模型","焊接缺陷识别","MES追溯"],"provider":"自建（AI视觉模型嵌入检测工位）","providerType":"自主建设","scenario":"新能源汽车电驱动定子焊接缺陷智能识别","pain":"电驱动定子焊接质量直接关系电机性能与安全，人工检测漏焊、虚焊、偏移等缺陷效率低、易漏检。","solution":"将AI视觉模型嵌入电驱动定子焊接检测工位，实时识别漏焊、虚焊、偏移等五类缺陷；检测数据同步接入MES与质量追溯系统，实现100%在线检测。","stack":["AI视觉模型","焊接缺陷识别","MES","质量追溯"],"benefit":"实现100%在线检测，缺陷识别准确率99.9%以上，人工检测工作量下降80%以上。","metrics":[{"k":"在线检测","v":"100%"},{"k":"识别准确率","v":"99.9%+"},{"k":"人工检测","v":"-80%+"}],"keywords":["电驱动定子","焊接缺陷","AI视觉","MES追溯"],"summary":"AI视觉模型嵌入定子焊接检测，识别五类缺陷、100%在线检测，人工工作量-80%。","companyUrl":"https://www.borgwarner.com/zh/home","companyNote":"博格华纳中国官网"},{"id":20,"name":"基于AI蛋白质模型的高性能诊断用酶设计与高通量筛选应用","company":"武汉瀚海新酶生物科技有限公司","region":"湖北","city":"武汉","industry":"生物医药","group":"生物医药","category":"AI for Science","tags":["AI蛋白质模型","酶设计","高通量筛选","AI4S"],"provider":"自研（Hevo AI+平台），合作赛陇生物等","providerType":"自主建设","scenario":"高性能诊断用酶的智能设计与高通量筛选","pain":"酶研发长期“经验试错”，单轮“设计—构建—测试—学习”(DBTL)周期长达1—2个月，有效突变检出率不足1%，关键酶原料被海外垄断。","solution":"构建AI辅助酶定向进化平台（Hevo AI+），以AI蛋白质模型对海量虚拟突变体进行活性与稳定性预测并优先排序，将需要实际验证的突变体从百万级锐减至万级/千级，再经超高通量筛选完成验证。","stack":["AI蛋白质模型","虚拟筛选","高通量筛选","定向进化","DBTL循环"],"benefit":"研发从“试错型”转向“预测与设计型”，有效突变检出率与筛选广度大幅提升、研发周期显著缩短，推动诊断用酶国产替代。","metrics":[{"k":"虚拟筛选","v":"百万→万/千级"}],"keywords":["诊断用酶","AI蛋白质模型","高通量筛选","国产替代"],"summary":"AI蛋白质模型+高通量筛选，酶研发从“试错”走向“预测设计”，助推诊断用酶国产替代。","companyUrl":"http://www.hzymes.com"},{"id":21,"name":"基于大语言模型的体系文件条款一致性智能比对应用","company":"日精仪器武汉有限公司","region":"湖北","city":"武汉","industry":"仪器仪表","group":"装备制造","category":"大模型与生成式AI","tags":["大语言模型","RAG","体系文件比对"],"provider":"自建（内网文件核准智能体）","providerType":"自主建设","scenario":"质量管理体系文件条款一致性智能比对","pain":"质量管理体系文件数量多、版本更新频繁，人工逐条比对版本差异、核验引用表单有效性耗时耗力，跨部门会签周期长。","solution":"在企业内网部署基于大语言模型与RAG技术的“文件核准智能体”，自动解析条款、比对版本差异、核验引用表单有效性，生成结构化报告交工程师复核。","stack":["大语言模型","RAG","条款解析","版本比对","结构化报告"],"benefit":"单份文件照合工时由约3小时降至30分钟以内，核查效率提升80%以上，跨部门会签周期由2—3天缩短至1天以内。","metrics":[{"k":"照合工时","v":"3h→30min"},{"k":"核查效率","v":"+80%"},{"k":"会签周期","v":"2-3天→1天内"}],"keywords":["体系文件","条款比对","RAG","会签"],"summary":"内网部署大语言模型+RAG“文件核准智能体”，照合3小时→30分钟、会签缩至1天。","companyUrl":"http://www.wh-ns.cn"},{"id":22,"name":"基于AI视觉的机加工图纸比对与检测作业指导书自动生成应用","company":"武汉泛洲中越合金材料股份有限公司","region":"湖北","city":"武汉","industry":"有色金属机加工","group":"有色金属","category":"机器视觉与图像智能","tags":["AI视觉","图纸比对","检测作业指导书自动生成"],"provider":"自研（AI视觉平台）","providerType":"自主建设","scenario":"机加工图纸识别比对与检测作业指导书（检测卡）自动生成","pain":"客户来图与内部图纸人工比对耗时，检测卡编制依赖人工、易错；气门导管等精密件外观检测漏判风险高。","solution":"将客户来图与内部图纸识别比对、检测卡生成接入AI视觉平台，以历史机加工图纸微调模型，通过“气泡号”标注关联尺寸、公差与图纸坐标，自动生成结构化检测卡；外观检测实现零漏判。","stack":["AI视觉平台","图纸识别比对","气泡号标注","检测卡自动生成"],"benefit":"单页图纸识别缩短至30秒以内，检测卡自动生成准确率98%以上，编制工作量下降80%。","metrics":[{"k":"图纸识别","v":"<30秒"},{"k":"检测卡准确率","v":"98%+"},{"k":"编制工作量","v":"-80%"}],"keywords":["图纸比对","检测卡生成","AI视觉","机加工"],"summary":"AI视觉平台自动比对图纸并生成检测卡，识别<30秒、准确率98%+、工作量-80%。","companyUrl":"https://www.fzchuetsu.com"},{"id":23,"name":"基于AI调度与立体仓储的全自动板材加工应用","company":"霍立克电气有限公司","region":"湖北","city":"武汉","industry":"电气装备","group":"装备制造","category":"智能调度与物流优化","tags":["AI调度","立体仓储","板材加工","MOM"],"provider":"自建（联通MOM制造运营平台）","providerType":"自主建设","scenario":"全自动板材加工：板材立体仓储与机器人折剪冲数控加工联动","pain":"电气车间板材靠人工查找、立体库与折剪冲数控设备节拍脱节，仓储人工成本高、查找耗时。","solution":"将自动化板料立体库、机器人折剪冲数控加工中心与制造运营管理平台（MOM）全面联通，由智能调度算法统筹供料与加工节拍，实现板材自动出库与多台数控设备排程高效衔接。","stack":["智能调度算法","自动化板料立体库","机器人折剪冲","MOM平台","排程衔接"],"benefit":"系统连续稳定运行1年以上，车间板材查找时间缩短90%，仓储人工成本降低60%。","metrics":[{"k":"查找时间","v":"-90%"},{"k":"仓储人工","v":"-60%"}],"keywords":["板材加工","立体仓储","智能调度","MOM"],"summary":"立体库+MOM+智能调度打通，板材自动出库与数控加工衔接，查找时间-90%。","companyUrl":"http://www.hlkdq.com"},{"id":24,"name":"基于MES-吊挂系统数据融合的服装生产动态排产与敏捷交付应用","company":"武汉祖旺制衣有限公司","region":"湖北","city":"武汉","industry":"服装制造","group":"纺织服装","category":"数据融合与智能排产","tags":["MES融合","吊挂系统","排产大模型","动态排产"],"provider":"自建（本地排产大模型）","providerType":"自主建设","scenario":"服装生产动态排产与敏捷交付","pain":"服装订单多品种小批量、插单频繁，人工排产难以及时响应，订单准时交付率低（75%）。","solution":"将缝制吊挂系统工位级实时记录接入MES，基于历史工单数据微调本地排产大模型；出现节拍偏差或紧急插单时，模型自动推演动态重排建议，经计划员确认后下发执行。","stack":["MES","吊挂系统数据融合","排产大模型","动态重排","敏捷交付"],"benefit":"上线三个月，订单准时交付率由75%提升至98%。","metrics":[{"k":"准时交付率","v":"75%→98%"}],"keywords":["服装排产","吊挂系统","MES","大模型","敏捷交付"],"summary":"MES融合吊挂系统工位级数据，本地排产大模型动态重排，准交率75%→98%。"},{"id":25,"name":"基于工业大模型协同的板材制造智能排产与供应链决策应用","company":"广西大王椰新材料科技有限公司","region":"广西","city":"来宾·象州","industry":"木材加工/家居板材","group":"建材家居","category":"大模型与生成式AI","tags":["工业大模型","智能排产","供应链决策","MES"],"provider":"自建（MES/MRP/数字孪生 + 工业大模型）","providerType":"自主建设","scenario":"板材制造智能排产与供应链决策","pain":"家具装饰板材订单波动大，排产靠经验、订单一多就手忙脚乱，库存与供应链协同能力弱。","solution":"建设MES数字化生产管理平台、数字孪生车间设备管理平台，引入工业大模型协同智能排产与供应链决策，实现自动采集、数据分析、闭环管理，重构板材数智化工厂。","stack":["工业大模型","MES","MRP","数字孪生","供应链决策"],"benefit":"MES上线后生产效率提升40%，库存周转率提升30%，2025年产值超2亿元；获广西“先进级智能工厂”与自治区企业技术中心认定。","metrics":[{"k":"生产效率","v":"+40%"},{"k":"库存周转","v":"+30%"},{"k":"2025产值","v":"2亿+"}],"keywords":["板材制造","智能排产","供应链决策","工业大模型"],"summary":"工业大模型协同智能排产与供应链决策，效率+40%、库存周转+30%。","companyUrl":"https://www.dwywood.com","companyNote":"大王椰品牌官网"},{"id":26,"name":"基于工业视觉模型的锂亚电池电芯组装与注液质量智能管控应用","company":"广西睿奕新能源股份有限公司","region":"广西","city":"梧州","industry":"锂亚电池","group":"新能源","category":"机器视觉与图像智能","tags":["工业视觉模型","电芯组装","注液质量管控"],"provider":"自治区“人工智能+制造”立项（工业以太网 + AI视觉）","providerType":"联合建设","scenario":"锂亚电池电芯组装与注液质量智能管控","pain":"锂亚电池电芯组装与注液工序对定位精度要求高，焊接缺陷漏检率高（25%），人工质检难以保障一致性与追溯。","solution":"实施“人工智能驱动锂亚电池电芯组装及自动化注液产线改造”，AI视觉检测部署于全自动上料、注液定位、焊接定位、焊接缺陷检测等关键工位，MES同步采集产量、良品率等全流程数据。","stack":["工业视觉模型","注液定位","焊接缺陷检测","MES追溯","工业以太网"],"benefit":"注液定位精度进一步提升，焊接缺陷漏检率由25%降至0.5%以下，识别准确率达99.5%以上。","metrics":[{"k":"漏检率","v":"25%→0.5%"},{"k":"识别准确率","v":"99.5%+"}],"keywords":["锂亚电池","注液质量","焊接检测","工业视觉"],"summary":"AI视觉+自动化注液产线改造，焊接缺陷漏检率25%→0.5%、准确率99.5%+。","companyUrl":"http://www.ramwaybat.com"},{"id":27,"name":"基于MES与AI视觉的锂电池生产追溯及多工序缺陷检测应用","company":"广西宁福新能源科技有限公司","region":"广西","city":"南宁","industry":"锂电池","group":"新能源","category":"机器视觉与图像智能","tags":["MES","AI视觉","生产追溯","多工序缺陷检测"],"provider":"自建（多氟多旗下）","providerType":"自主建设","scenario":"锂电池生产追溯及多工序缺陷检测","pain":"锂电池工序多、缺陷类型复杂，质量追溯难；传统抽检难以覆盖全工序，安全隐患与不良品管控压力大。","solution":"依托MES系统搭建生产数据采集、实时监控与可视化追溯体系，从原料批次到每颗电芯的生产参数全程留痕；结合AI视觉实现多工序缺陷自动检测，不良品信息在系统内冻结。","stack":["MES","AI视觉检测","全生命周期追溯","数据采集监控"],"benefit":"实现新能源电池从生产到回收全生命周期来源可查、去向可追，多工序缺陷检测自动化，显著降低不良品流出风险。","metrics":[{"k":"追溯范围","v":"全生命周期"}],"keywords":["锂电池","MES","AI视觉","追溯","缺陷检测"],"summary":"MES全生命周期追溯+AI视觉多工序缺陷检测，电芯从原料到回收全程可查可追。","companyUrl":"http://www.dfdchem.com","companyNote":"多氟多集团官网"},{"id":28,"name":"基于工业视觉模型的电磁线在线缺陷检测应用","company":"海南金盘智能科技股份有限公司","region":"海南","city":"海口","industry":"电气装备","group":"装备制造","category":"机器视觉与图像智能","tags":["工业视觉模型","电磁线缺陷检测","在线检测"],"provider":"自研（金盘科技数字化工厂体系）","providerType":"自主建设","scenario":"电磁线（漆包线）在线缺陷检测","pain":"电磁线是变压器核心材料，表面缺陷细微、生产速度高，人工抽检难以全覆盖，缺陷漏检影响产品性能与安全。","solution":"基于工业视觉模型构建电磁线在线缺陷检测系统，采用高分辨率相机与高亮度光源组成机器视觉体系，对漆包线表面缺陷进行微米级实时识别与分级报警，并与工艺参数自适应控制联动。","stack":["工业视觉模型","高分辨率成像","在线缺陷检测","工艺参数自适应"],"benefit":"实现电磁线缺陷在线全覆盖检测，支撑干式变压器数字化工厂单月产能突破200万kVA，电磁线车间挤压产能翻倍。","metrics":[{"k":"单月产能","v":"200万kVA+"}],"keywords":["电磁线","在线检测","工业视觉","干式变压器"],"summary":"工业视觉模型实现电磁线缺陷在线全覆盖检测，支撑数字化工厂单月产能200万kVA+。","companyUrl":"https://www.jst.com.cn"},{"id":29,"name":"基于数字孪生与质量在线检测的钛合金锻造智能管控应用","company":"兰州兰石超合金新材料有限公司","region":"甘肃","city":"兰州","industry":"钛合金锻造","group":"装备制造","category":"数字孪生与仿真","tags":["数字孪生","在线检测","快锻","碳足迹"],"provider":"兰石集团自建（125MN快锻液压机组）","providerType":"自主建设","scenario":"钛合金锻造智能管控：数字孪生与质量在线检测","pain":"高端钛合金锻件工艺复杂、对锻造过程一致性要求高，传统人工管控难以实现全过程精准诊断与质量追溯。","solution":"依托125MN快锻液压机组集成智能工艺系统、数字孪生系统、在线检测系统与碳足迹追踪系统，用数据连接车间各单元，对超合金锻造过程进行规划、管理、诊断与优化。","stack":["数字孪生","在线检测","智能工艺系统","碳足迹追踪","快锻机组"],"benefit":"提升高端锻件自主制造能力与过程一致性，打造快锻行业智能制造与数字化车间样板，助力高端装备制造业高质量发展。","metrics":[{"k":"锻压能力","v":"万吨级智能锻压"}],"keywords":["钛合金锻造","数字孪生","在线检测","快锻"],"summary":"125MN快锻机组集成数字孪生+在线检测+碳足迹追踪，打造快锻行业数字化样板。","companyUrl":"http://www.lsjt.com.cn","companyNote":"兰石集团官网"},{"id":30,"name":"基于多智能体协同的制造资源统筹与智能排程应用","company":"青岛中集冷藏箱制造有限公司","region":"青岛","city":"青岛","industry":"冷藏集装箱制造","group":"装备制造","category":"多智能体协同","tags":["多智能体协同","智能排程","APS","制造资源统筹"],"provider":"自建（APS智能排产 + AI智能体）","providerType":"自主建设","scenario":"制造资源统筹与智能排程","pain":"冷藏集装箱订单波动大、定制化多、人工依赖高，制造资源（产能/物料/人员/设备）统筹难，排产效率低。","solution":"依托AI智能设计与排产智能体，搭建APS智能排产系统，打通ERP、MOM、PLM全系统数据，整合全部生产要素，建立以换型成本、设备负荷、交期权重为核心的调度算法，自主生成最优排程方案。","stack":["多智能体协同","APS智能排产","ERP/MOM/PLM数据打通","调度算法"],"benefit":"扭转传统制造低效困局，应对海外订单峰谷波动，机械臂接管折弯、翻转等工位，实现全球首座集装箱行业“灯塔工厂”级智造。","metrics":[{"k":"工厂等级","v":"灯塔工厂"}],"keywords":["冷藏箱","APS","智能排程","多智能体","制造资源"],"summary":"APS智能排产打通ERP/MOM/PLM，多智能体统筹制造资源，支撑灯塔工厂智造。","companyUrl":"https://www.qdcimc.com"},{"id":31,"name":"基于AI视觉检测的PCBA灌胶缺陷管控与快速换产应用","company":"青岛领智电子科技有限公司","region":"青岛","city":"青岛","industry":"电子制造/PCBA","group":"电子制造","category":"机器视觉与图像智能","tags":["AI视觉检测","PCBA灌胶","缺陷管控","快速换产"],"provider":"卡奥斯COSMOPlat（创智物联胶州互联工厂）","providerType":"第三方平台赋能","scenario":"PCBA灌胶缺陷管控与快速换产","pain":"切换型号需对照纸质文件手动设置灌胶参数，A/B胶料配比靠定期人工抽检，溢胶、缺胶及元器件底部气泡只能人工目检，换产时间长、缺陷难以及时发现。","solution":"基于AI视觉检测平台，采用UV组合光源多波长成像获取灌胶高清图像，自动识别溢胶、缺胶、气泡等缺陷；结合工艺参数自动下发实现快速换产与双组分树脂灌胶精准管控。","stack":["AI视觉检测","UV组合光源多波长成像","缺陷识别","快速换产"],"benefit":"支持多种产品同时在线生产，实现0换产时间，打胶精度由±0.5mm提升至±0.1mm，打胶不良率由3.2%降至0.1%以下。","metrics":[{"k":"换产时间","v":"0"},{"k":"打胶精度","v":"±0.5→±0.1mm"},{"k":"不良率","v":"3.2%→0.1%"}],"keywords":["PCBA灌胶","AI视觉","快速换产","缺陷管控"],"summary":"卡奥斯AI视觉+UV多波长成像，PCBA灌胶缺陷管控，0换产、不良率3.2%→0.1%。","companyUrl":"https://www.cosmoplat.com","companyNote":"卡奥斯COSMOPlat官网","providerUrl":"https://www.cosmoplat.com","providerNote":"卡奥斯COSMOPlat"}];
+[{"id":1,"name":"基于机器视觉与智能排产的电缆生产质量管控与追溯应用","company":"河北华伦线缆有限公司","region":"河北","city":"沧州·河间","industry":"电线电缆制造","group":"装备制造","category":"机器视觉与图像智能","tags":["机器视觉","智能排产","质量追溯","工业互联网"],"provider":"河钢数字（联合建设）+ 河间市智能制造创新服务平台","providerType":"联合建设","scenario":"电缆排线工序的搭线/缠绕缺陷识别、生产计划排产优化与全流程质量追溯","pain":"传统电缆排线工序依赖人工干预，易发生搭线、缠绕造成损失；人工抽检与纸质记录难以快速定位缺陷，缺陷回溯耗时长、追溯困难。","solution":"分步将现场视觉缺陷识别、高级计划排产（APS）与产品编码追溯接入工业互联网平台：在排线装置加装视觉检测实时识别搭线/缠绕并预警；以排产算法优化多规格小批量的订单切换；为每盘电缆赋予唯一编码并关联生产数据，实现全流程可追溯。","stack":["机器视觉缺陷识别","APS高级计划排产","一物一码编码追溯","工业互联网平台","算法云服务"],"benefit":"产品合格率提升至95%以上，产能提高10%；缺陷回溯从人工数小时缩短至1分钟以内，可回溯8万余条生产数据快速定位缺陷产品。","metrics":[{"k":"产品合格率","v":"95%+"},{"k":"产能提升","v":"+10%"},{"k":"缺陷回溯","v":"<1分钟"}],"keywords":["电缆排线","机器视觉","排产优化","全流程追溯"],"summary":"河北唯一入选：机器视觉识别排线缺陷+APS排产+一物一码追溯，合格率95%+、产能+10%。","companyUrl":"http://www.hualuncable.com","providerUrl":"http://www.hbisdt.com","providerNote":"河钢数字技术股份有限公司","demo":{"type":"vision","title":"电缆表面缺陷智能检测","object":"🧵","objectLabel":"电缆表面（排线工位）","detectLabel":"检出","defects":[{"label":"搭线","x":26,"y":32},{"label":"缠绕","x":64,"y":36},{"label":"表面划痕","x":46,"y":70}],"result":"检出 3 处缺陷 · 实时预警","metrics":["合格率 95%+","缺陷回溯 <1分钟","产能 +10%"],"note":"机器视觉识别排线搭线/缠绕，联动一物一码全流程追溯"}},{"id":2,"name":"基于大模型与知识图谱的中小企业政策精准匹配应用","company":"扬州市中小企业发展服务中心","region":"江苏","city":"扬州","industry":"企业服务/政务数字化","group":"公共服务","category":"大模型与生成式AI","tags":["大模型","知识图谱","政策匹配","RAG"],"provider":"扬州市中小企业发展服务中心（DeepSeek本地化 + Qwen大模型）","providerType":"自主建设","scenario":"惠企政策精准匹配：从“企业找政策”到“政策找企业”","pain":"惠企政策数量多、条款表述模糊（如“行业领先”），企业难以快速读懂并匹配自身条件；政策拆解周期长、申报门槛不清，资金兑付链路长。","solution":"构建“规则引擎 + 大模型”双引擎：对全市461条惠企政策进行AI解析，自动提取行业导向、规模标准、适用资质等核心要素建立政策标签库；结合企业画像动态匹配，打通“政策发布—智能匹配—线上申报—资金直达”闭环。","stack":["DeepSeek本地化","规则引擎+大模型双引擎","政策标签库","企业画像","智能推荐"],"benefit":"显著缩短政策拆解周期，实现政策精准“滴灌”；企业仅需输入名称即可自动适配政策，形成申报、核验、资金兑付全流程数字化闭环。","metrics":[{"k":"解析政策","v":"461条"},{"k":"服务模式","v":"政策找企业"}],"keywords":["政策匹配","知识图谱","DeepSeek","资金直达"],"summary":"规则引擎+大模型双引擎实现“政策找企业”，政策拆解、申报、兑付全流程闭环。","companyUrl":"http://sme.yangzhou.gov.cn","companyNote":"扬州市中小微企业公共服务平台","demo":{"type":"match","title":"政策精准匹配 · 政策找企业","inputs":[{"label":"所属行业","options":["新材料","智能制造","软件信息","新能源"]},{"label":"企业规模","options":["大型","中型","小型","微型"]}],"results":[{"name":"省级专精特新中小企业培育","score":96,"tags":["技术改造","奖补"]},{"name":"制造业“智改数转”贷款贴息","score":91,"tags":["金融支持"]},{"name":"高新技术企业研发费用加计扣除","score":85,"tags":["税收优惠"]}],"note":"规则引擎 + 大模型双引擎，已解析全市461条惠企政策，申报—核验—兑付全流程闭环"}},{"id":3,"name":"基于大模型的“AI企小服”中小企业一站式智能服务应用","company":"苏州工业园区企业发展服务中心","region":"江苏","city":"苏州","industry":"企业服务/政务数字化","group":"公共服务","category":"大模型与生成式AI","tags":["大模型","AI服务体","数字画像","智能问答"],"provider":"苏州工业园区企业发展服务中心（自建AI服务体）","providerType":"自主建设","scenario":"中小企业一站式智能服务“AI企小服”：政策咨询、申报解读、政企精准对接","pain":"企业不了解政策、看不懂申报要件，线下咨询时效低；政务服务依赖人工难以7×24小时响应，政策与企业错配问题突出。","solution":"推出“企小服”AI服务体：先精细拆解各级政策条目、标准化解读申报要件，再与根据企业工商、研发、经营等数据生成的“数字画像”深度匹配，实现政策与企业精准对接，并提供7×24小时全天候咨询。","stack":["大模型","政策条目拆解","企业数字画像","智能问答","7×24服务"],"benefit":"企业获得7×24小时全天候政策咨询响应，政策与适配企业精准对接，显著降低企业申报成本、提升政策触达率与获得感。","metrics":[{"k":"服务时效","v":"7×24小时"},{"k":"匹配方式","v":"数字画像精准对接"}],"keywords":["AI企小服","智能服务","数字画像","7×24"],"summary":"“人工智能+政务”AI服务体：政策拆解+数字画像匹配，7×24小时一站式企业服务。","companyUrl":"http://sme.sipac.gov.cn","demo":{"type":"chat","title":"AI企小服 · 7×24小时政策智能问答","bot":"企小服","greeting":"您好，我是“企小服”AI服务体，已同步您的企业数字画像，随时为您解答政策申报问题～","qas":[{"q":"我们想申报高企，需要什么条件？","a":"已为您匹配：高新技术企业认定需满足知识产权、研发费用占比、科技人员占比等 8 项核心指标。结合您的数字画像，建议优先补齐近 3 年研发投入归集材料。"},{"q":"最近有哪些适合我们的奖补政策？","a":"根据画像匹配到 3 项可申报政策：① 专精特新培育 ② 智改数转贴息 ③ 首台套保险补偿，申报窗口已为您置顶提醒。"},{"q":"申报材料在哪里提交？","a":"支持全程在线申报：登录园区企业服务平台 →“易申报”→ 自动带出证照与经营数据，签字盖章后即可提交，不见面审批。"}]}},{"id":4,"name":"基于DTFuseNet多模态模型的PTFE悬浮树脂管道固液比智能检测应用","company":"浙江巨圣氟化学有限公司","region":"浙江","city":"衢州","industry":"氟化工新材料","group":"化工新材料","category":"大模型与生成式AI","tags":["多模态模型","DTFuseNet","在线质检","混合比例预测"],"provider":"合作服务商：浙江观微智能科技有限公司（参与建设）","providerType":"产学研合作","scenario":"PTFE悬浮树脂管道输送过程中固液比（混合比例）的智能检测与工艺监测","pain":"PTFE悬浮树脂浆料输送中固液比波动直接影响产品质量，传统人工取样化验滞后、误判率高，难以应对遮挡、噪声、信号漂移等复杂工况。","solution":"自研DTFuseNet多模态融合模型，融合多传感器数据对PTFE混合比例进行实时智能预测与在线质检，提升在遮挡、噪声、信号漂移等复杂工况下的鲁棒性，显著降低人工依赖与误判率。","stack":["DTFuseNet多模态融合","多传感器融合","在线质检","混合比例智能预测"],"benefit":"显著降低人工依赖与误判率，适用于浆料输送关键工艺监测与故障预防，具备良好的工业可部署性、实时性与稳定性。","metrics":[{"k":"检测方式","v":"在线实时监测"}],"keywords":["PTFE","多模态融合","固液比","在线质检"],"summary":"自研DTFuseNet多模态模型，实现PTFE悬浮树脂管道固液比在线智能检测，鲁棒抗干扰。","companyUrl":"https://www.juhua.com.cn","companyNote":"巨化集团官网","demo":{"type":"process","title":"PTFE悬浮树脂管道固液比实时监测","unit":"%","target":[52,60],"baseline":56,"spike":71,"ymax":80,"metricLabel":"固液比","metrics":["多模态融合","抗遮挡/噪声/漂移","在线实时监测"],"note":"自研 DTFuseNet 多模态模型，实时预测 PTFE 混合比例，误判率显著下降"}},{"id":5,"name":"基于AI三维视觉与多机器人协同的光缆盘自动封装应用","company":"浙江东通光网物联科技有限公司","region":"浙江","city":"湖州","industry":"光通信制造","group":"电子制造","category":"机器视觉与图像智能","tags":["AI三维视觉","多机器人协同","AGV","自动封装"],"provider":"自研（自筹约80万元、自研多模态大模型智能体）","providerType":"自主建设","scenario":"光缆成品盘自动封装：盘具品牌标识识别、表面缺陷在线检测与自动包装","pain":"光缆成品包装环节盘具品牌标识一致性检验长期依赖人工目视，光线、角度、Logo近似度、人员熟练度任一波动都可能造成错装、错印、漏检；车间物流“人找料”效率低。","solution":"自研基于多模态大模型的光缆盘具标识检测智能体，实现从盘具识别、表面缺陷在线检测到自动封装；多台搭载立体视觉与多传感器融合的AGV物流车自主调度，完成“人找料”到“料找人”的转变。","stack":["多模态大模型","AI三维视觉","AGV/多机器人协同","在线缺陷检测","智能物流调度"],"benefit":"盘具标识1秒识别，质检不再依赖人工目检；库存周转率提升24.3%；AI在识别、检测、自动包装、维修知识库多点开花。","metrics":[{"k":"标识识别","v":"1秒"},{"k":"库存周转率","v":"+24.3%"}],"keywords":["光缆封装","AI质检","AGV","多机器人"],"summary":"自研多模态大模型智能体，光缆盘具标识1秒识别、自动封装，库存周转率+24.3%。","companyUrl":"http://www.zjdt.cn","demo":{"type":"vision","title":"光缆盘具标识一致性识别","object":"🛞","objectLabel":"光缆盘具端面","detectLabel":"识别","defects":[{"label":"Logo错印","x":30,"y":26},{"label":"标识漏印","x":62,"y":52},{"label":"盘面划伤","x":40,"y":74}],"result":"识别完成 · 自动封装","metrics":["识别速度 1秒","库存周转 +24.3%","多传感器融合"],"note":"自研多模态大模型智能体，盘具标识识别→缺陷检测→自动封装一气呵成"}},{"id":6,"name":"基于机器视觉与多机器人协同的汽车零部件激光落料生产应用","company":"安徽宝锦激光科技有限公司","region":"安徽","city":"马鞍山·博望","industry":"汽车零部件/激光加工","group":"装备制造","category":"机器视觉与图像智能","tags":["机器视觉","多机器人协同","激光落料","开卷落料线"],"provider":"自建（激光+压铸+热成型多工艺集成）","providerType":"自主建设","scenario":"汽车零部件激光开卷落料生产线的视觉定位与多机器人协同上下料","pain":"汽车零部件多品种小批量，激光落料上料依赖人工、定位精度与节拍受限；多机器人协同与快速换产难度大。","solution":"基于机器视觉实现板料定位与缺陷识别，多机器人协同完成上料、落料、分拣；结合AI控制打通“激光+压铸+热成型”多工艺集成，深度服务新能源汽车与高端装备轻量化。","stack":["机器视觉定位","多机器人协同","激光开卷落料","AI控制"],"benefit":"提升激光落料精度与节拍，降低人工依赖，支撑新能源汽车轻量化零部件高效生产，实现从单一设备制造向多工艺集成制造跨越。","metrics":[{"k":"制造模式","v":"多工艺集成"}],"keywords":["激光落料","机器视觉","多机器人","汽车轻量化"],"summary":"机器视觉定位+多机器人协同激光落料，服务新能源汽车轻量化零部件多工艺集成制造。","demo":{"type":"vision","title":"汽车板料定位与激光落料","object":"🔲","objectLabel":"汽车零部件板料","detectLabel":"定位","defects":[{"label":"定位点①","x":24,"y":30},{"label":"定位点②","x":72,"y":30},{"label":"定位点③","x":48,"y":68}],"result":"完成 3 处定位 · 落料路径已生成","metrics":["视觉定位 ±0.1mm","多机器人协同","激光+压铸+热成型"],"note":"机器视觉定位 + 多机器人协同上下料，服务新能源汽车轻量化"}},{"id":7,"name":"基于AI视觉识别的终端门店巡店验真与追溯应用","company":"福建省泉州喜多多食品有限公司","region":"福建","city":"泉州","industry":"食品饮料","group":"食品饮料","category":"机器视觉与图像智能","tags":["AI视觉识别","终端巡店","验真","追溯"],"provider":"惠合科技（e店佳平台 AI陈列自检）+ 一物一码追溯体系","providerType":"第三方平台赋能","scenario":"终端门店巡店验真与全链路追溯：陈列自检、门店验真、防伪与渠道管控","pain":"终端门店数量多、分布广，陈列标准执行靠业务人员人工巡检、效率低且难以验真；渠道窜货、促销核销难追溯。","solution":"基于AI视觉识别的终端巡店：业务/经销商人员拍摄货架照片，AI自动完成陈列自检与生动化核验；结合“一物一码”为每件商品赋唯一身份，扫码完成门店验真、防伪与渠道追溯闭环。","stack":["AI陈列自检","货架图像识别","一物一码","渠道管控","追溯体系"],"benefit":"降低人工巡店成本、提升陈列合规率与巡检真实性，实现商品从出厂到终端全链路可追溯，保障渠道价格与促销有效性。","metrics":[{"k":"追溯范围","v":"全链路可追溯"}],"keywords":["终端巡店","AI陈列自检","一物一码","渠道管控"],"summary":"AI视觉陈列自检+一物一码，实现终端门店巡店验真与全链路追溯闭环。","companyUrl":"http://www.xiduoduo.com.cn","providerUrl":"http://www.hzhuihe.cn","providerNote":"杭州惠合信息科技有限公司（e店佳）","demo":{"type":"trace","title":"一物一码 · 终端巡店验真与追溯","code":"XDD-2026-001285","chain":[{"step":"生产下线","info":"泉州工厂 · 3号产线"},{"step":"出厂质检","info":"AI视觉/X光质检 · 通过"},{"step":"物流仓储","info":"华东仓 · 已签收"},{"step":"终端门店","info":"泉州东石 · AI陈列自检通过"}],"result":"正品 · 全链路可追溯","note":"AI视觉陈列自检 + 一物一码，渠道管控与防伪追溯闭环"}},{"id":8,"name":"基于AI视觉检测与数字孪生的口服液体制剂质量管控与智能仓储应用","company":"华润三九（南昌）药业有限公司","region":"江西","city":"南昌","industry":"医药制造","group":"生物医药","category":"机器视觉与图像智能","tags":["AI视觉检测","数字孪生","智能仓储","质量管控"],"provider":"自建（华润三九智能制造体系）","providerType":"自主建设","scenario":"口服液体制剂质量管控与智能仓储：灯检自动化、车间数字孪生、立体仓储调度","pain":"口服液体制剂灯检依赖人工目检，漏检风险高、速度慢；车间管控与仓储调度以人工为主，产能瓶颈突出。","solution":"应用AI视觉识别结合高压放电技术，推动PVC包装口服液灯检全产线自动化联动；基于数字孪生建立全车间仿真模型为制造关键环节提供决策支持；打通智能仓储实现物料与成品自动化调度。","stack":["AI视觉灯检","高压放电检测","数字孪生车间","智能仓储","全产业链溯源"],"benefit":"灯检精度与速度双提升，车间可视化与实时预警，有效缓解产能瓶颈，保障口服液体制剂质量稳定。","metrics":[{"k":"灯检模式","v":"全产线自动化联动"}],"keywords":["口服液灯检","数字孪生","智能仓储","质量追溯"],"summary":"AI视觉+高压放电全自动化灯检，数字孪生车间+智能仓储，破解口服液体制剂产能瓶颈。","companyUrl":"https://www.999.com.cn","companyNote":"华润三九医药官网","demo":{"type":"vision","title":"口服液体制剂 AI 灯检","object":"🧪","objectLabel":"口服液瓶（灯检工位）","detectLabel":"检出","defects":[{"label":"可见异物","x":34,"y":30},{"label":"液位异常","x":60,"y":48},{"label":"瓶身裂纹","x":44,"y":72}],"result":"检出 3 处缺陷 · 自动剔除","metrics":["全产线自动化灯检","数字孪生车间","智能仓储联动"],"note":"AI视觉 + 高压放电灯检，全产线自动化联动，质量可追溯"}},{"id":9,"name":"基于工业智能体的化工生产日报自动生成与物料平衡核算应用","company":"江西晨光新材料股份有限公司","region":"江西","city":"九江·湖口","industry":"有机硅/化工新材料","group":"化工新材料","category":"大模型与生成式AI","tags":["工业智能体","生产日报自动生成","物料平衡核算","工业互联网"],"provider":"江西移动（5G+新材料联合建设）","providerType":"联合建设","scenario":"化工生产日报自动生成与物料平衡核算","pain":"化工生产日报人工汇总耗时长、易出错；物料投入产出平衡核算依赖人工确认，生产管理精细化水平低。","solution":"建设企业级工业互联网平台与MES，以物料平衡为主线覆盖装置加工、进出厂、罐区管理；内置200余个工业APP，接入384个车间重要点位实时数据，引入AI算法实现生产日报自动生成与物料平衡自动核算。","stack":["工业互联网平台","MES物料平衡","AI算法","工业APP","5G专网"],"benefit":"生产率提高50%，产品生产周期缩短5%以上，产品合格率达99.9%以上行业领先水平。","metrics":[{"k":"生产率","v":"+50%"},{"k":"生产周期","v":"-5%"},{"k":"合格率","v":"99.9%+"}],"keywords":["生产日报","物料平衡","工业APP","5G"],"summary":"工业互联网+工业智能体：生产日报自动生成、物料平衡自动核算，生产率+50%。","companyUrl":"http://www.cgsilane.com","providerUrl":"https://www.chinamobile.com/aboutus/culture/intro/province_culture_intro/jx/","providerNote":"中国移动通信集团江西有限公司","demo":{"type":"digitaltwin","title":"化工生产日报自动生成 & 物料平衡核算","metrics":[{"k":"今日产量","v":186,"unit":"吨"},{"k":"原料投入","v":204,"unit":"吨"},{"k":"物料平衡率","v":99.4,"unit":"%"},{"k":"产品合格率","v":99.92,"unit":"%"}],"flow":["原料进厂","装置加工","罐区管理","成品出库"],"generateReport":true,"reportTitle":"2026-12-08 生产日报（自动生成）","reportRows":["装置A（硅烷偶联剂）：投入 88t · 产出 80t · 收率 90.9%","装置B（中间体）：投入 116t · 产出 106t · 收率 91.4%","物料平衡核算：偏差 +0.6% · 自动核对通过"],"note":"工业互联网平台 + 200+工业APP，384个点位实时接入，AI自动生成日报与物料平衡"}},{"id":10,"name":"基于大小模型融合的特种铜材退火镀锡炉温自适应控制应用","company":"江西康成特导新材股份有限公司","region":"江西","city":"鹰潭","industry":"铜合金材料加工","group":"有色金属","category":"大模型与生成式AI","tags":["大小模型融合","炉温自适应控制","退火镀锡","时序优化"],"provider":"自研","providerType":"自主建设","scenario":"特种铜材退火镀锡工序的炉温自适应控制","pain":"退火镀锡工序炉温控制依赖人工经验，温度波动影响铜线性能与镀层质量；多规格切换频繁，参数难以及时实时优化。","solution":"采用大小模型融合策略：小模型负责高频实时炉温预测与快速调节，大模型负责工艺知识推理与参数寻优，实现退火镀锡炉温自适应控制，稳定镀层质量并降低能耗。","stack":["大小模型融合","炉温实时预测","工艺参数寻优","自适应控制"],"benefit":"稳定特种铜材退火镀锡质量、减少温度波动带来的性能偏差，支撑Φ0.016mm级铜合金线材等高精产品稳定量产。","metrics":[{"k":"控制方式","v":"炉温自适应"}],"keywords":["铜材退火镀锡","炉温控制","大小模型"],"summary":"大小模型融合驱动退火镀锡炉温自适应控制，稳定特种铜材镀层质量。","companyUrl":"http://www.kc-group.cn","demo":{"type":"process","title":"退火镀锡炉温自适应控制","unit":"℃","target":[255,265],"baseline":260,"spike":292,"ymax":310,"metricLabel":"炉温","metrics":["大小模型融合","Φ0.016mm级线材","镀层质量稳定"],"note":"小模型实时预测 + 大模型参数寻优，炉温自适应、能耗下降"}},{"id":11,"name":"基于开源大模型生产执行智能体的产供销风险预警应用","company":"江西中易高精电子材料有限公司","region":"江西","city":"鹰潭·贵溪","industry":"特种电磁线/电子材料","group":"电子制造","category":"大模型与生成式AI","tags":["开源大模型","生产执行智能体","产供销风险预警","数字孪生"],"provider":"自研（数据驱动柔性智能工厂）","providerType":"自主建设","scenario":"特种电磁线产供销协同风险预警：订单、生产、供应全链路风险识别与动态调整","pain":"特种电磁线生产流程长、订单波动大，产供销数据分散，计划排产依赖人工经验，交期与库存风险难以提前预警。","solution":"基于开源大模型构建生产执行智能体，融合一体化智能管理平台与数字孪生系统，实现计划自动排产、全流程可视化管控，并对产供销环节进行风险预警与动态调整。","stack":["开源大模型","生产执行智能体","数字孪生","自动排产","风险预警"],"benefit":"将生产执行与产供销数据贯通于智能体之上，实现订单、生产、供应环节风险的提前识别与预警，提升计划排产与产销协同效率，保障特种微细电磁线、漆包铜扁线、键合引线等微电连接材料的稳定交付。","metrics":[{"k":"管控方式","v":"产供销风险预警"}],"keywords":["电磁线","开源大模型","生产执行智能体","风险预警"],"summary":"开源大模型生产执行智能体贯通产供销数据，实现风险事前预警与产销协同。","demo":{"type":"forecast","title":"产供销协同风险预警","hist":[42,45,48,47,52,55,58,61],"forecast":[66,74,82],"threshold":70,"unit":"风险指数","alerts":[{"t":"供应风险","msg":"铜杆原料到货延迟，影响排产"},{"t":"交期风险","msg":"订单 #B-221 存在延期交付风险"},{"t":"库存风险","msg":"成品库存周转低于安全线"}],"note":"开源大模型生产执行智能体，产供销数据贯通、风险事前预警"}},{"id":12,"name":"基于大模型的废旧金属回收智能定价与全链路闭环管控应用","company":"江西保太有色金属集团有限公司","region":"江西","city":"鹰潭","industry":"再生有色金属","group":"有色金属","category":"大模型与生成式AI","tags":["大模型","智能定价","全链路闭环管控","工业互联网"],"provider":"自研（保太云智能制造工业互联网平台）","providerType":"自主建设","scenario":"废旧金属回收智能定价与回收—加工—销售全链路闭环管控","pain":"废旧金属回收定价依赖人工、价格混乱，供应商结算效率低；回收、加工、物流数据分散，全链路管控难。","solution":"基于“保太云”平台与大模型构建“保太价”动态定价体系，集成供应商协同、车辆叫号、智能分拣、生产管理、异常检验、结算付款全流程数字化，形成回收全链条闭环管控。","stack":["保太云平台","动态定价","智能分拣","供应商协同","结算自动化"],"benefit":"“保太价”成为行业参考风向标，报价日浏览量超10万人次；带动2万余家废品供应商同步智改数转，回收网络覆盖全国20余省区市。","metrics":[{"k":"报价日浏览","v":"10万+"},{"k":"带动供应商","v":"2万+"}],"keywords":["再生金属","智能定价","全链路闭环","保太价"],"summary":"保太云+大模型构建“保太价”动态定价体系，废旧金属回收全链路闭环，带动2万+供应商智改数转。","companyUrl":"http://www.baotaigroup.com.cn","demo":{"type":"pricing","title":"废旧金属回收智能定价","inputs":[{"label":"金属品类","options":["光亮铜","黄铜","铝","不锈钢"]},{"label":"纯度品级","options":["一等","二等","统货"]}],"basePrices":{"光亮铜":68000,"黄铜":46000,"铝":18000,"不锈钢":12800},"gradeFactor":{"一等":1,"二等":0.94,"统货":0.85},"unit":"元/吨","note":"“保太价”动态定价体系，日浏览量10万+，行业风向标"}},{"id":13,"name":"基于AI时序预测模型的PCB微钻针质量预警与根因定位应用","company":"江西胜源新辰精密工业有限公司","region":"江西","city":"吉安","industry":"电子元器件/精密刀具","group":"电子制造","category":"数据智能与预测分析","tags":["AI时序预测","质量预警","根因定位"],"provider":"自研","providerType":"自主建设","scenario":"PCB微钻针生产过程质量预警与缺陷根因定位","pain":"PCB微钻针属于高精密耗材，质量波动与工艺参数强相关；传统事后检测难以及时预警，缺陷根因定位靠经验、耗时长。","solution":"基于AI时序预测模型对微钻针生产关键工艺参数进行实时监控与趋势预测，异常发生前提前预警，并结合参数关联分析自动定位根因，指导工艺及时纠偏。","stack":["AI时序预测","过程质量监控","根因分析","工艺参数关联"],"benefit":"将质量管控从事后检测前移到事前预警，降低微钻针不良率、减少批量质量损失，支撑高端AI算力板高精度加工需求。","metrics":[{"k":"管控模式","v":"事前预警"}],"keywords":["PCB微钻针","时序预测","质量预警","根因定位"],"summary":"AI时序预测实现PCB微钻针质量事前预警与根因定位，减少批量质量损失。","companyUrl":"http://www.pcbdrill.com","companyNote":"母公司江西明和通达精工官网","demo":{"type":"forecast","title":"PCB微钻针质量参数时序预警","hist":[30,35,42,48,55,63,70],"forecast":[79,88,95],"threshold":75,"unit":"磨损指数","alerts":[{"t":"刀具磨损","msg":"钻针 #C-108 磨损趋势超阈值"},{"t":"断针风险","msg":"高纵横比钻针存在断针隐患"},{"t":"孔径漂移","msg":"孔径尺寸呈漂移趋势"}],"note":"AI时序预测模型，质量管控从事后检测前移到事前预警"}},{"id":14,"name":"基于工业视觉模型的钢构件智能焊接系统应用","company":"智迈德股份有限公司","region":"山东","city":"潍坊","industry":"智能焊接装备","group":"装备制造","category":"机器视觉与图像智能","tags":["工业视觉模型","智能焊接","焊缝跟踪","复合视觉传感器"],"provider":"自研（BAYKAL复合视觉传感器工作站）","providerType":"自主建设","scenario":"装配式建筑钢梁智能焊接的视觉引导与焊缝跟踪","pain":"钢结构构件非标多品种、焊缝位置偏差大，机器人按预设轨迹“盲焊”易焊偏、撞枪；焊工依赖度高、技能人才紧缺。","solution":"配备BAYKAL复合视觉传感器（不依赖自然光）：大视距粗定位+小视距精准寻位纠偏，前馈与反馈结合的焊缝跟踪在行进中实时修正；配合碰撞检测与奇异点规避，实现钢梁柔性化智能焊接。","stack":["复合视觉传感器","焊缝跟踪","双定位寻位纠偏","碰撞检测","柔性焊接"],"benefit":"焊接精度高、速度快，解决“多品种”换型难，降低对熟练焊工依赖，支撑装配式建筑钢结构柔性化生产。","metrics":[{"k":"定位模式","v":"大/小视距双定位"}],"keywords":["钢构件焊接","视觉引导","焊缝跟踪","柔性制造"],"summary":"复合视觉传感器双定位+焊缝实时跟踪，实现钢构件“免示教”柔性智能焊接。","companyUrl":"http://www.zhimaide.com","demo":{"type":"vision","title":"钢构件焊缝视觉引导","object":"🛠️","objectLabel":"钢梁构件焊缝","detectLabel":"定位","defects":[{"label":"焊缝①","x":28,"y":34},{"label":"焊缝②","x":64,"y":40},{"label":"焊缝③","x":46,"y":72}],"result":"大视距粗定位 + 小视距精准寻位 · 焊缝跟踪完成","metrics":["双定位寻位纠偏","免示教焊接","碰撞检测"],"note":"复合视觉传感器，不依赖自然光，柔性化智能焊接"}},{"id":15,"name":"基于行业大模型的煤基化工全流程智能管控应用","company":"山东恒信高科能源有限公司","region":"山东","city":"泰安·宁阳","industry":"煤基化工","group":"化工新材料","category":"大模型与生成式AI","tags":["行业大模型","智能体","工艺优化","设备健康预测"],"provider":"联合山东省计算中心（国家超级计算济南中心）定制开发","providerType":"产学研合作","scenario":"煤基化工全流程智能管控：知识应用、报警分析、设备健康预测、工艺智能优化","pain":"煤化工装置非线性、大滞后、多变量强耦合，人工盯盘参数频繁超区间波动、报警频发，能耗高、产品质量不稳定。","solution":"联合山东省计算中心二次开发煤基精细化工产业大模型，打造知识应用、报警分析、设备健康预测、工艺智能优化四大智能体；大模型以多变量协同优化自动接管阀门与工艺条件调节。","stack":["行业垂域大模型","多变量协同优化","四大智能体","报警分析","设备健康预测"],"benefit":"装置报警总次数下降94.09%，关键被控变量波动平均降低30%—70%，人工操作频次下降80%—98%，装置自控率提升至98%。","metrics":[{"k":"报警次数","v":"-94.09%"},{"k":"变量波动","v":"-30%~70%"},{"k":"自控率","v":"98%"}],"keywords":["煤化工","行业大模型","智能体","工艺优化"],"summary":"煤基化工垂域大模型+四大智能体，报警-94.09%、自控率98%，全流程质效跃升。","companyUrl":"http://www.sdhxgk.cn","providerUrl":"http://www.nsccjn.cn","providerNote":"国家超级计算济南中心","demo":{"type":"process","title":"煤基化工工艺智能优化与报警管控","unit":"%","target":[8,16],"baseline":12,"spike":34,"ymax":40,"metricLabel":"关键变量波动","metrics":["报警次数 -94.09%","自控率 98%","人工操作 -80~98%"],"note":"行业大模型 + 四大智能体，多变量协同优化自动接管工艺调节"}},{"id":16,"name":"基于多智能体协同的工矿装备营销询盘应答与智能报价应用","company":"山东中煤工矿物资集团有限公司","region":"山东","city":"济宁","industry":"工矿装备贸易","group":"装备制造","category":"多智能体协同","tags":["多智能体协同","LLM","RAG","智能报价"],"provider":"自研（中煤智人AI系统/智能研究院）","providerType":"自主建设","scenario":"工矿装备营销询盘应答与智能报价（含跨境贸易）","pain":"跨境工矿装备询盘多语种、跨时区，人工应答慢、报价靠经验、商务资料生成耗时，无法实现24小时服务。","solution":"自研“中煤智人AI系统”，依托LLM大模型、RAG行业知识库、多模态智能体集群，自动解析工况需求、匹配矿机方案、生成商务资料与智能报价，实现内外贸一体化智能运营。","stack":["LLM大模型","RAG知识库","多智能体集群","智能报价","跨境贸易"],"benefit":"询盘自动解析与24小时不间断服务，缩短报价与商务响应周期，拓展矿山装备、工矿物资外贸新赛道。","metrics":[{"k":"服务时效","v":"24小时不间断"}],"keywords":["工矿装备","询盘应答","智能报价","多智能体"],"summary":"中煤智人AI系统多智能体集群，自动解析询盘、匹配方案、智能报价，赋能跨境贸易。","companyUrl":"http://www.zhongmeigk.com","demo":{"type":"multiagent","title":"工矿装备询盘应答 · 多智能体协同","agents":[{"icon":"🌐","name":"询盘解析智能体","task":"解析多语种询盘与工况需求"},{"icon":"⚙️","name":"方案匹配智能体","task":"匹配矿机方案与工况参数"},{"icon":"💰","name":"报价生成智能体","task":"生成商务报价与资料"}],"final":"已生成报价单 · 支持 24 小时不间断跨境服务","note":"LLM + RAG行业知识库 + 多智能体集群，内外贸一体化智能运营"}},{"id":17,"name":"基于多智能体协同的电力检测装备研发选型及报告生成应用","company":"河南宏博测控技术有限公司","region":"河南","city":"郑州","industry":"电力检测装备","group":"装备制造","category":"多智能体协同","tags":["多智能体协同","研发选型","报告生成"],"provider":"自研","providerType":"自主建设","scenario":"电力检测装备的研发选型与检测报告自动生成","pain":"电力检测装备型号多、参数复杂，研发选型依赖专家经验；检测报告编制重复劳动多、耗时长、易出错。","solution":"基于多智能体协同构建电力检测装备研发选型与报告生成应用：选型智能体根据检测需求推荐装备配置，报告智能体自动归集检测数据并生成标准化报告。","stack":["多智能体协同","选型推荐","报告自动生成","知识库"],"benefit":"缩短研发选型周期、降低报告编制工作量，提升电力检测业务标准化与效率，支撑电力检测领域智能化升级。","metrics":[{"k":"报告模式","v":"自动生成"}],"keywords":["电力检测","多智能体","选型","报告生成"],"summary":"多智能体协同支撑电力检测装备研发选型与检测报告自动生成。","companyUrl":"http://www.hnhbck.com","demo":{"type":"match","title":"电力检测装备智能选型与报告生成","inputs":[{"label":"检测场景","options":["配网巡检","变电站监测","电缆故障","绝缘检测"]},{"label":"电压等级","options":["10kV","35kV","110kV"]}],"results":[{"name":"智能局放检测仪 HB-PD200","score":95,"tags":["推荐"]},{"name":"红外测温巡检套装 HB-IR60","score":88,"tags":["备选"]},{"name":"电缆故障定位系统 HB-FL10","score":80,"tags":["备选"]}],"note":"多智能体协同：选型智能体 + 报告智能体，自动生成标准化检测报告"}},{"id":18,"name":"基于工业视觉模型的氧化锌压敏电阻片柔性生产应用","company":"南阳金冠实业有限公司","region":"河南","city":"南阳","industry":"电子元器件","group":"电子制造","category":"机器视觉与图像智能","tags":["工业视觉模型","柔性生产","缺陷检测"],"provider":"自研/联合（工业视觉落地柔性制造）","providerType":"自主建设","scenario":"氧化锌压敏电阻片柔性生产：外观缺陷检测与柔性制造","pain":"压敏电阻片产量大、外观缺陷细小，人工检测效率低、漏检率高；多规格混产对柔性制造要求高。","solution":"基于工业视觉模型落地电子元器件柔性制造环节，实现压敏电阻片外观缺陷的自动识别与分拣，并配合产线柔性调度适应多规格生产。","stack":["工业视觉模型","缺陷识别分拣","柔性产线调度"],"benefit":"提升压敏电阻片检测效率与产品品质，减少人工目检依赖，支撑电子元器件柔性化高效生产。","metrics":[{"k":"制造模式","v":"柔性生产"}],"keywords":["压敏电阻","工业视觉","柔性生产","缺陷检测"],"summary":"工业视觉模型落地压敏电阻片柔性制造，自动识别外观缺陷并分拣。","companyUrl":"http://www.nyjgsy.com","demo":{"type":"vision","title":"氧化锌压敏电阻片外观缺陷检测","object":"🔘","objectLabel":"压敏电阻片","detectLabel":"检出","defects":[{"label":"边缘破损","x":30,"y":28},{"label":"表面气孔","x":62,"y":50},{"label":"涂层不均","x":44,"y":74}],"result":"检出 3 处缺陷 · 自动分拣","metrics":["柔性产线","自动识别分拣","多规格混产"],"note":"工业视觉模型落地电子元器件柔性制造，自动识别与分拣"}},{"id":19,"name":"基于AI视觉模型的新能源汽车电驱动定子焊接缺陷智能识别应用","company":"博格华纳汽车零部件（武汉）有限公司","region":"湖北","city":"武汉","industry":"汽车零部件","group":"装备制造","category":"机器视觉与图像智能","tags":["AI视觉模型","焊接缺陷识别","MES追溯"],"provider":"自建（AI视觉模型嵌入检测工位）","providerType":"自主建设","scenario":"新能源汽车电驱动定子焊接缺陷智能识别","pain":"电驱动定子焊接质量直接关系电机性能与安全，人工检测漏焊、虚焊、偏移等缺陷效率低、易漏检。","solution":"将AI视觉模型嵌入电驱动定子焊接检测工位，实时识别漏焊、虚焊、偏移等五类缺陷；检测数据同步接入MES与质量追溯系统，实现100%在线检测。","stack":["AI视觉模型","焊接缺陷识别","MES","质量追溯"],"benefit":"实现100%在线检测，缺陷识别准确率99.9%以上，人工检测工作量下降80%以上。","metrics":[{"k":"在线检测","v":"100%"},{"k":"识别准确率","v":"99.9%+"},{"k":"人工检测","v":"-80%+"}],"keywords":["电驱动定子","焊接缺陷","AI视觉","MES追溯"],"summary":"AI视觉模型嵌入定子焊接检测，识别五类缺陷、100%在线检测，人工工作量-80%。","companyUrl":"https://www.borgwarner.com/zh/home","companyNote":"博格华纳中国官网","demo":{"type":"vision","title":"电驱动定子焊接缺陷智能识别","object":"⚡","objectLabel":"定子焊接面","detectLabel":"检出","defects":[{"label":"漏焊","x":28,"y":30},{"label":"虚焊","x":64,"y":40},{"label":"偏移","x":48,"y":70}],"result":"检出 3 类缺陷 · 100%在线检测","metrics":["识别准确率 99.9%+","人工检测 -80%","MES质量追溯"],"note":"AI视觉模型嵌入焊接检测工位，实时识别漏焊/虚焊/偏移等五类缺陷"}},{"id":20,"name":"基于AI蛋白质模型的高性能诊断用酶设计与高通量筛选应用","company":"武汉瀚海新酶生物科技有限公司","region":"湖北","city":"武汉","industry":"生物医药","group":"生物医药","category":"AI for Science","tags":["AI蛋白质模型","酶设计","高通量筛选","AI4S"],"provider":"自研（Hevo AI+平台），合作赛陇生物等","providerType":"自主建设","scenario":"高性能诊断用酶的智能设计与高通量筛选","pain":"酶研发长期“经验试错”，单轮“设计—构建—测试—学习”(DBTL)周期长达1—2个月，有效突变检出率不足1%，关键酶原料被海外垄断。","solution":"构建AI辅助酶定向进化平台（Hevo AI+），以AI蛋白质模型对海量虚拟突变体进行活性与稳定性预测并优先排序，将需要实际验证的突变体从百万级锐减至万级/千级，再经超高通量筛选完成验证。","stack":["AI蛋白质模型","虚拟筛选","高通量筛选","定向进化","DBTL循环"],"benefit":"研发从“试错型”转向“预测与设计型”，有效突变检出率与筛选广度大幅提升、研发周期显著缩短，推动诊断用酶国产替代。","metrics":[{"k":"虚拟筛选","v":"百万→万/千级"}],"keywords":["诊断用酶","AI蛋白质模型","高通量筛选","国产替代"],"summary":"AI蛋白质模型+高通量筛选，酶研发从“试错”走向“预测设计”，助推诊断用酶国产替代。","companyUrl":"http://www.hzymes.com","demo":{"type":"ai4s","title":"AI蛋白质模型 · 高性能诊断用酶设计","total":1000000,"stages":[{"to":10000,"label":"AI虚拟筛选（活性/稳定性预测）"},{"to":1000,"label":"高通量实验验证"}],"top3":["突变体 #08214 · 活性 ↑3.2×","突变体 #45107 · 热稳定 ↑8℃","突变体 #90231 · 表达量 ↑2.1×"],"note":"DBTL 周期由 1-2 月显著缩短，有效突变检出率大幅提升，助推诊断用酶国产替代"}},{"id":21,"name":"基于大语言模型的体系文件条款一致性智能比对应用","company":"日精仪器武汉有限公司","region":"湖北","city":"武汉","industry":"仪器仪表","group":"装备制造","category":"大模型与生成式AI","tags":["大语言模型","RAG","体系文件比对"],"provider":"自建（内网文件核准智能体）","providerType":"自主建设","scenario":"质量管理体系文件条款一致性智能比对","pain":"质量管理体系文件数量多、版本更新频繁，人工逐条比对版本差异、核验引用表单有效性耗时耗力，跨部门会签周期长。","solution":"在企业内网部署基于大语言模型与RAG技术的“文件核准智能体”，自动解析条款、比对版本差异、核验引用表单有效性，生成结构化报告交工程师复核。","stack":["大语言模型","RAG","条款解析","版本比对","结构化报告"],"benefit":"单份文件照合工时由约3小时降至30分钟以内，核查效率提升80%以上，跨部门会签周期由2—3天缩短至1天以内。","metrics":[{"k":"照合工时","v":"3h→30min"},{"k":"核查效率","v":"+80%"},{"k":"会签周期","v":"2-3天→1天内"}],"keywords":["体系文件","条款比对","RAG","会签"],"summary":"内网部署大语言模型+RAG“文件核准智能体”，照合3小时→30分钟、会签缩至1天。","companyUrl":"http://www.wh-ns.cn","demo":{"type":"doc","title":"体系文件条款一致性智能比对","mode":"diff","left":{"name":"体系文件 v2.1","lines":["4.1 组织环境","4.2 相关方需求","5.1 领导作用","6.2 质量目标","7.5 文件化信息","8.3 设计与开发"]},"right":{"name":"体系文件 v2.2","lines":["4.1 组织环境","4.2 相关方需求（新增）","5.1 领导作用","6.2 质量目标（修订）","7.5 文件化信息","8.3 设计与开发（更新）"]},"result":"比对 6 条 · 发现 3 处差异","metrics":["照合 3h→30min","核查效率 +80%","会签 2-3天→1天内"],"note":"内网部署大语言模型 + RAG，自动解析条款、比对版本、核验引用表单"}},{"id":22,"name":"基于AI视觉的机加工图纸比对与检测作业指导书自动生成应用","company":"武汉泛洲中越合金材料股份有限公司","region":"湖北","city":"武汉","industry":"有色金属机加工","group":"有色金属","category":"机器视觉与图像智能","tags":["AI视觉","图纸比对","检测作业指导书自动生成"],"provider":"自研（AI视觉平台）","providerType":"自主建设","scenario":"机加工图纸识别比对与检测作业指导书（检测卡）自动生成","pain":"客户来图与内部图纸人工比对耗时，检测卡编制依赖人工、易错；气门导管等精密件外观检测漏判风险高。","solution":"将客户来图与内部图纸识别比对、检测卡生成接入AI视觉平台，以历史机加工图纸微调模型，通过“气泡号”标注关联尺寸、公差与图纸坐标，自动生成结构化检测卡；外观检测实现零漏判。","stack":["AI视觉平台","图纸识别比对","气泡号标注","检测卡自动生成"],"benefit":"单页图纸识别缩短至30秒以内，检测卡自动生成准确率98%以上，编制工作量下降80%。","metrics":[{"k":"图纸识别","v":"<30秒"},{"k":"检测卡准确率","v":"98%+"},{"k":"编制工作量","v":"-80%"}],"keywords":["图纸比对","检测卡生成","AI视觉","机加工"],"summary":"AI视觉平台自动比对图纸并生成检测卡，识别<30秒、准确率98%+、工作量-80%。","companyUrl":"https://www.fzchuetsu.com","demo":{"type":"doc","title":"AI图纸比对 → 检测卡自动生成","mode":"generate","left":{"name":"客户来图（识别结果）","lines":["Φ12.5 ±0.02","粗糙度 Ra0.8","螺纹 M8×1.25","公差带 H7","倒角 C0.5"]},"card":{"name":"检测作业指导书 DQC-2026-088","rows":["尺寸 Φ12.5 ±0.02 · 千分尺","粗糙度 Ra0.8 · 粗糙度仪","螺纹 M8×1.25 · 通止规","公差带 H7 · 气动量仪","倒角 C0.5 · 目视/样板"]},"result":"检测卡已自动生成","metrics":["识别 <30秒","准确率 98%+","编制工作量 -80%"],"note":"以历史机加工图纸微调模型，“气泡号”标注关联尺寸/公差/坐标"}},{"id":23,"name":"基于AI调度与立体仓储的全自动板材加工应用","company":"霍立克电气有限公司","region":"湖北","city":"武汉","industry":"电气装备","group":"装备制造","category":"智能调度与物流优化","tags":["AI调度","立体仓储","板材加工","MOM"],"provider":"自建（联通MOM制造运营平台）","providerType":"自主建设","scenario":"全自动板材加工：板材立体仓储与机器人折剪冲数控加工联动","pain":"电气车间板材靠人工查找、立体库与折剪冲数控设备节拍脱节，仓储人工成本高、查找耗时。","solution":"将自动化板料立体库、机器人折剪冲数控加工中心与制造运营管理平台（MOM）全面联通，由智能调度算法统筹供料与加工节拍，实现板材自动出库与多台数控设备排程高效衔接。","stack":["智能调度算法","自动化板料立体库","机器人折剪冲","MOM平台","排程衔接"],"benefit":"系统连续稳定运行1年以上，车间板材查找时间缩短90%，仓储人工成本降低60%。","metrics":[{"k":"查找时间","v":"-90%"},{"k":"仓储人工","v":"-60%"}],"keywords":["板材加工","立体仓储","智能调度","MOM"],"summary":"立体库+MOM+智能调度打通，板材自动出库与数控加工衔接，查找时间-90%。","companyUrl":"http://www.hlkdq.com","demo":{"type":"schedule","title":"板材智能调度 · 立体仓储与数控加工联动","machines":["折弯机","剪板机","冲压机","立体库"],"jobs":[{"m":0,"name":"A-柜体","dur":3},{"m":1,"name":"B-面板","dur":4},{"m":2,"name":"C-支架","dur":3},{"m":0,"name":"D-侧板","dur":2},{"m":1,"name":"E-门板","dur":3},{"m":3,"name":"F-出库","dur":2}],"beforeMetric":{"k":"板材查找时间","v":"基准 100%"},"afterMetric":{"k":"板材查找时间","v":"-90%"},"extra":["仓储人工 -60%","稳定运行 1 年以上"],"note":"立体库 + 机器人折剪冲 + MOM 平台，智能调度统筹供料与加工节拍"}},{"id":24,"name":"基于MES-吊挂系统数据融合的服装生产动态排产与敏捷交付应用","company":"武汉祖旺制衣有限公司","region":"湖北","city":"武汉","industry":"服装制造","group":"纺织服装","category":"数据融合与智能排产","tags":["MES融合","吊挂系统","排产大模型","动态排产"],"provider":"自建（本地排产大模型）","providerType":"自主建设","scenario":"服装生产动态排产与敏捷交付","pain":"服装订单多品种小批量、插单频繁，人工排产难以及时响应，订单准时交付率低（75%）。","solution":"将缝制吊挂系统工位级实时记录接入MES，基于历史工单数据微调本地排产大模型；出现节拍偏差或紧急插单时，模型自动推演动态重排建议，经计划员确认后下发执行。","stack":["MES","吊挂系统数据融合","排产大模型","动态重排","敏捷交付"],"benefit":"上线三个月，订单准时交付率由75%提升至98%。","metrics":[{"k":"准时交付率","v":"75%→98%"}],"keywords":["服装排产","吊挂系统","MES","大模型","敏捷交付"],"summary":"MES融合吊挂系统工位级数据，本地排产大模型动态重排，准交率75%→98%。","demo":{"type":"schedule","title":"服装吊挂产线动态排产","machines":["缝制线1","缝制线2","缝制线3","后整线"],"jobs":[{"m":0,"name":"暖衣-A","dur":3},{"m":1,"name":"家居-B","dur":4},{"m":2,"name":"瑜伽-C","dur":3},{"m":0,"name":"插单-D","dur":2},{"m":1,"name":"暖衣-E","dur":3},{"m":3,"name":"整烫-F","dur":2}],"beforeMetric":{"k":"准时交付率","v":"75%"},"afterMetric":{"k":"准时交付率","v":"98%"},"extra":["紧急插单自动重排","MES+吊挂数据融合"],"note":"缝制吊挂系统工位级实时记录接入MES，本地排产大模型动态重排"}},{"id":25,"name":"基于工业大模型协同的板材制造智能排产与供应链决策应用","company":"广西大王椰新材料科技有限公司","region":"广西","city":"来宾·象州","industry":"木材加工/家居板材","group":"建材家居","category":"大模型与生成式AI","tags":["工业大模型","智能排产","供应链决策","MES"],"provider":"自建（MES/MRP/数字孪生 + 工业大模型）","providerType":"自主建设","scenario":"板材制造智能排产与供应链决策","pain":"家具装饰板材订单波动大，排产靠经验、订单一多就手忙脚乱，库存与供应链协同能力弱。","solution":"建设MES数字化生产管理平台、数字孪生车间设备管理平台，引入工业大模型协同智能排产与供应链决策，实现自动采集、数据分析、闭环管理，重构板材数智化工厂。","stack":["工业大模型","MES","MRP","数字孪生","供应链决策"],"benefit":"MES上线后生产效率提升40%，库存周转率提升30%，2025年产值超2亿元；获广西“先进级智能工厂”与自治区企业技术中心认定。","metrics":[{"k":"生产效率","v":"+40%"},{"k":"库存周转","v":"+30%"},{"k":"2025产值","v":"2亿+"}],"keywords":["板材制造","智能排产","供应链决策","工业大模型"],"summary":"工业大模型协同智能排产与供应链决策，效率+40%、库存周转+30%。","companyUrl":"https://www.dwywood.com","companyNote":"大王椰品牌官网","demo":{"type":"schedule","title":"板材制造智能排产与供应链决策","machines":["压贴线1","压贴线2","砂光线","包装线"],"jobs":[{"m":0,"name":"生态板-A","dur":3},{"m":1,"name":"多层板-B","dur":4},{"m":2,"name":"砂光-C","dur":3},{"m":0,"name":"生态板-D","dur":2},{"m":1,"name":"柜体板-E","dur":3},{"m":3,"name":"包装-F","dur":2}],"beforeMetric":{"k":"生产效率","v":"基准"},"afterMetric":{"k":"生产效率","v":"+40%"},"extra":["库存周转 +30%","工业大模型协同"],"note":"MES + 数字孪生 + 工业大模型，智能排产与供应链决策协同"}},{"id":26,"name":"基于工业视觉模型的锂亚电池电芯组装与注液质量智能管控应用","company":"广西睿奕新能源股份有限公司","region":"广西","city":"梧州","industry":"锂亚电池","group":"新能源","category":"机器视觉与图像智能","tags":["工业视觉模型","电芯组装","注液质量管控"],"provider":"自治区“人工智能+制造”立项（工业以太网 + AI视觉）","providerType":"联合建设","scenario":"锂亚电池电芯组装与注液质量智能管控","pain":"锂亚电池电芯组装与注液工序对定位精度要求高，焊接缺陷漏检率高（25%），人工质检难以保障一致性与追溯。","solution":"实施“人工智能驱动锂亚电池电芯组装及自动化注液产线改造”，AI视觉检测部署于全自动上料、注液定位、焊接定位、焊接缺陷检测等关键工位，MES同步采集产量、良品率等全流程数据。","stack":["工业视觉模型","注液定位","焊接缺陷检测","MES追溯","工业以太网"],"benefit":"注液定位精度进一步提升，焊接缺陷漏检率由25%降至0.5%以下，识别准确率达99.5%以上。","metrics":[{"k":"漏检率","v":"25%→0.5%"},{"k":"识别准确率","v":"99.5%+"}],"keywords":["锂亚电池","注液质量","焊接检测","工业视觉"],"summary":"AI视觉+自动化注液产线改造，焊接缺陷漏检率25%→0.5%、准确率99.5%+。","companyUrl":"http://www.ramwaybat.com","demo":{"type":"vision","title":"锂亚电池电芯焊接缺陷检测","object":"🔋","objectLabel":"锂亚电芯（注液/焊接工位）","detectLabel":"检出","defects":[{"label":"漏焊","x":30,"y":30},{"label":"焊偏","x":62,"y":42},{"label":"气孔","x":46,"y":70}],"result":"漏检率 25%→0.5% · 自动拦截","metrics":["识别准确率 99.5%+","注液定位精度↑","MES追溯"],"note":"AI视觉部署于上料/注液定位/焊接定位/缺陷检测等关键工位"}},{"id":27,"name":"基于MES与AI视觉的锂电池生产追溯及多工序缺陷检测应用","company":"广西宁福新能源科技有限公司","region":"广西","city":"南宁","industry":"锂电池","group":"新能源","category":"机器视觉与图像智能","tags":["MES","AI视觉","生产追溯","多工序缺陷检测"],"provider":"自建（多氟多旗下）","providerType":"自主建设","scenario":"锂电池生产追溯及多工序缺陷检测","pain":"锂电池工序多、缺陷类型复杂，质量追溯难；传统抽检难以覆盖全工序，安全隐患与不良品管控压力大。","solution":"依托MES系统搭建生产数据采集、实时监控与可视化追溯体系，从原料批次到每颗电芯的生产参数全程留痕；结合AI视觉实现多工序缺陷自动检测，不良品信息在系统内冻结。","stack":["MES","AI视觉检测","全生命周期追溯","数据采集监控"],"benefit":"实现新能源电池从生产到回收全生命周期来源可查、去向可追，多工序缺陷检测自动化，显著降低不良品流出风险。","metrics":[{"k":"追溯范围","v":"全生命周期"}],"keywords":["锂电池","MES","AI视觉","追溯","缺陷检测"],"summary":"MES全生命周期追溯+AI视觉多工序缺陷检测，电芯从原料到回收全程可查可追。","companyUrl":"http://www.dfdchem.com","companyNote":"多氟多集团官网","demo":{"type":"trace","title":"锂电池全生命周期生产追溯","code":"NF-2026-1208-0037","chain":[{"step":"原料批次","info":"正极/电解液批次已关联"},{"step":"电芯成型","info":"工序参数全程留痕"},{"step":"多工序AI检测","info":"外观/尺寸缺陷自动检出"},{"step":"出货与回收","info":"去向可追 · 回收可溯"}],"result":"来源可查 · 去向可追","note":"MES + AI视觉，从原料批次到每颗电芯全生命周期可追溯，不良品系统内冻结"}},{"id":28,"name":"基于工业视觉模型的电磁线在线缺陷检测应用","company":"海南金盘智能科技股份有限公司","region":"海南","city":"海口","industry":"电气装备","group":"装备制造","category":"机器视觉与图像智能","tags":["工业视觉模型","电磁线缺陷检测","在线检测"],"provider":"自研（金盘科技数字化工厂体系）","providerType":"自主建设","scenario":"电磁线（漆包线）在线缺陷检测","pain":"电磁线是变压器核心材料，表面缺陷细微、生产速度高，人工抽检难以全覆盖，缺陷漏检影响产品性能与安全。","solution":"基于工业视觉模型构建电磁线在线缺陷检测系统，采用高分辨率相机与高亮度光源组成机器视觉体系，对漆包线表面缺陷进行微米级实时识别与分级报警，并与工艺参数自适应控制联动。","stack":["工业视觉模型","高分辨率成像","在线缺陷检测","工艺参数自适应"],"benefit":"实现电磁线缺陷在线全覆盖检测，支撑干式变压器数字化工厂单月产能突破200万kVA，电磁线车间挤压产能翻倍。","metrics":[{"k":"单月产能","v":"200万kVA+"}],"keywords":["电磁线","在线检测","工业视觉","干式变压器"],"summary":"工业视觉模型实现电磁线缺陷在线全覆盖检测，支撑数字化工厂单月产能200万kVA+。","companyUrl":"https://www.jst.com.cn","demo":{"type":"vision","title":"电磁线（漆包线）在线缺陷检测","object":"🧵","objectLabel":"电磁线表面","detectLabel":"检出","defects":[{"label":"漆膜破损","x":28,"y":30},{"label":"表面划痕","x":62,"y":42},{"label":"气泡","x":44,"y":70}],"result":"微米级缺陷在线全覆盖检测","metrics":["单月产能200万kVA+","挤压产能翻倍","工艺参数自适应"],"note":"高分辨率相机 + 高亮度光源组成机器视觉体系，在线检测分级报警"}},{"id":29,"name":"基于数字孪生与质量在线检测的钛合金锻造智能管控应用","company":"兰州兰石超合金新材料有限公司","region":"甘肃","city":"兰州","industry":"钛合金锻造","group":"装备制造","category":"数字孪生与仿真","tags":["数字孪生","在线检测","快锻","碳足迹"],"provider":"兰石集团自建（125MN快锻液压机组）","providerType":"自主建设","scenario":"钛合金锻造智能管控：数字孪生与质量在线检测","pain":"高端钛合金锻件工艺复杂、对锻造过程一致性要求高，传统人工管控难以实现全过程精准诊断与质量追溯。","solution":"依托125MN快锻液压机组集成智能工艺系统、数字孪生系统、在线检测系统与碳足迹追踪系统，用数据连接车间各单元，对超合金锻造过程进行规划、管理、诊断与优化。","stack":["数字孪生","在线检测","智能工艺系统","碳足迹追踪","快锻机组"],"benefit":"提升高端锻件自主制造能力与过程一致性，打造快锻行业智能制造与数字化车间样板，助力高端装备制造业高质量发展。","metrics":[{"k":"锻压能力","v":"万吨级智能锻压"}],"keywords":["钛合金锻造","数字孪生","在线检测","快锻"],"summary":"125MN快锻机组集成数字孪生+在线检测+碳足迹追踪，打造快锻行业数字化样板。","companyUrl":"http://www.lsjt.com.cn","companyNote":"兰石集团官网","demo":{"type":"digitaltwin","title":"钛合金锻造数字孪生智能管控","metrics":[{"k":"锻压吨位","v":125,"unit":"MN"},{"k":"锻件温度","v":968,"unit":"℃"},{"k":"在线检测","v":99.6,"unit":"%"},{"k":"碳足迹","v":-8,"unit":"%"}],"flow":["加热","锻造","热处理","在线检测"],"note":"125MN快锻机组集成数字孪生 + 在线检测 + 碳足迹追踪，全过程诊断优化"}},{"id":30,"name":"基于多智能体协同的制造资源统筹与智能排程应用","company":"青岛中集冷藏箱制造有限公司","region":"青岛","city":"青岛","industry":"冷藏集装箱制造","group":"装备制造","category":"多智能体协同","tags":["多智能体协同","智能排程","APS","制造资源统筹"],"provider":"自建（APS智能排产 + AI智能体）","providerType":"自主建设","scenario":"制造资源统筹与智能排程","pain":"冷藏集装箱订单波动大、定制化多、人工依赖高，制造资源（产能/物料/人员/设备）统筹难，排产效率低。","solution":"依托AI智能设计与排产智能体，搭建APS智能排产系统，打通ERP、MOM、PLM全系统数据，整合全部生产要素，建立以换型成本、设备负荷、交期权重为核心的调度算法，自主生成最优排程方案。","stack":["多智能体协同","APS智能排产","ERP/MOM/PLM数据打通","调度算法"],"benefit":"扭转传统制造低效困局，应对海外订单峰谷波动，机械臂接管折弯、翻转等工位，实现全球首座集装箱行业“灯塔工厂”级智造。","metrics":[{"k":"工厂等级","v":"灯塔工厂"}],"keywords":["冷藏箱","APS","智能排程","多智能体","制造资源"],"summary":"APS智能排产打通ERP/MOM/PLM，多智能体统筹制造资源，支撑灯塔工厂智造。","companyUrl":"https://www.qdcimc.com","demo":{"type":"schedule","title":"制造资源统筹与智能排程 APS","machines":["折弯工位","翻转工位","焊接工位","总装工位"],"jobs":[{"m":0,"name":"箱体-A","dur":3},{"m":1,"name":"翻转-B","dur":4},{"m":2,"name":"焊接-C","dur":3},{"m":0,"name":"箱体-D","dur":2},{"m":1,"name":"翻转-E","dur":3},{"m":3,"name":"总装-F","dur":2}],"beforeMetric":{"k":"排程方式","v":"人工经验"},"afterMetric":{"k":"排程方式","v":"AI最优排程"},"extra":["ERP/MOM/PLM打通","换型/负荷/交期权重"],"note":"APS智能排产整合全要素数据，自主生成最优排程，应对海外订单峰谷"}},{"id":31,"name":"基于AI视觉检测的PCBA灌胶缺陷管控与快速换产应用","company":"青岛领智电子科技有限公司","region":"青岛","city":"青岛","industry":"电子制造/PCBA","group":"电子制造","category":"机器视觉与图像智能","tags":["AI视觉检测","PCBA灌胶","缺陷管控","快速换产"],"provider":"卡奥斯COSMOPlat（创智物联胶州互联工厂）","providerType":"第三方平台赋能","scenario":"PCBA灌胶缺陷管控与快速换产","pain":"切换型号需对照纸质文件手动设置灌胶参数，A/B胶料配比靠定期人工抽检，溢胶、缺胶及元器件底部气泡只能人工目检，换产时间长、缺陷难以及时发现。","solution":"基于AI视觉检测平台，采用UV组合光源多波长成像获取灌胶高清图像，自动识别溢胶、缺胶、气泡等缺陷；结合工艺参数自动下发实现快速换产与双组分树脂灌胶精准管控。","stack":["AI视觉检测","UV组合光源多波长成像","缺陷识别","快速换产"],"benefit":"支持多种产品同时在线生产，实现0换产时间，打胶精度由±0.5mm提升至±0.1mm，打胶不良率由3.2%降至0.1%以下。","metrics":[{"k":"换产时间","v":"0"},{"k":"打胶精度","v":"±0.5→±0.1mm"},{"k":"不良率","v":"3.2%→0.1%"}],"keywords":["PCBA灌胶","AI视觉","快速换产","缺陷管控"],"summary":"卡奥斯AI视觉+UV多波长成像，PCBA灌胶缺陷管控，0换产、不良率3.2%→0.1%。","companyUrl":"https://www.cosmoplat.com","companyNote":"卡奥斯COSMOPlat官网","providerUrl":"https://www.cosmoplat.com","providerNote":"卡奥斯COSMOPlat","demo":{"type":"vision","title":"PCBA灌胶缺陷管控 & 快速换产","object":"🖥️","objectLabel":"PCBA 板（灌胶工位）","detectLabel":"检出","defects":[{"label":"溢胶","x":30,"y":30},{"label":"缺胶","x":62,"y":42},{"label":"元器件底部气泡","x":42,"y":70}],"result":"不良率 3.2%→0.1% · 精准拦截","metrics":["0换产时间","打胶精度 ±0.1mm","UV多波长成像"],"quickChange":true,"note":"AI视觉 + UV组合光源多波长成像，识别溢胶/缺胶/气泡，工艺参数一键切换"}}];
 (function(){
   var CASES = window.CASES;
   var RECO = {
@@ -513,6 +632,10 @@ footer .fbox b{color:var(--ink)}
     s2.appendChild(txt("<b>"+esc(c.summary)+"</b><br>"+esc(c.scenario)));
     body.appendChild(s2);
 
+    // 交互演示 DEMO
+    var demoNode = renderDemo(c);
+    if(demoNode){ body.appendChild(demoNode); }
+
     // 痛点
     var s3=sec("痛点与需求");
     s3.appendChild(txt(esc(c.pain)));
@@ -600,6 +723,588 @@ footer .fbox b{color:var(--ink)}
   }
   document.getElementById("overlay").addEventListener("click", function(e){ if(e.target===this) closeModal(); });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeModal(); });
+
+
+/* ============ DEMO 引擎 ============ */
+/* ===== DEMO 引擎 ===== */
+function svgPoints(samples, o){
+  o = o || {};
+  var w = o.w || 300, h = o.h || 90;
+  var min = o.min != null ? o.min : Math.min.apply(null, samples);
+  var max = o.max != null ? o.max : Math.max.apply(null, samples);
+  var range = (max - min) || 1;
+  var pad = 5;
+  var n = samples.length;
+  return samples.map(function(v, i){
+    var x = pad + (n===1 ? 0 : (w - 2*pad) * i / (n-1));
+    var y = h - pad - (h - 2*pad) * (v - min) / range;
+    return x.toFixed(1) + ',' + y.toFixed(1);
+  }).join(' ');
+}
+function chartWrap(inner, h){
+  return '<svg viewBox="0 0 300 '+(h||90)+'" width="100%" preserveAspectRatio="none" style="display:block">' + inner + '</svg>';
+}
+function lineChart(samples, o){
+  o = o || {};
+  var h = o.h || 90;
+  var min = o.min != null ? o.min : Math.min.apply(null, samples);
+  var max = o.max != null ? o.max : Math.max.apply(null, samples);
+  var inner = '';
+  if(o.band){
+    var y1 = bandY(o.band[0], min, max, h), y2 = bandY(o.band[1], min, max, h);
+    inner += '<rect x="0" y="'+Math.min(y1,y2)+'" width="300" height="'+Math.abs(y2-y1)+'" fill="'+(o.bandFill||'rgba(16,185,129,.12)')+'" />';
+  }
+  if(o.threshold != null){
+    var ty = bandY(o.threshold, min, max, h);
+    inner += '<line x1="0" y1="'+ty+'" x2="300" y2="'+ty+'" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="5 4" />';
+  }
+  if(o.forecast){
+    var hist = samples.slice(0, samples.length - o.forecast.length);
+    var fc = samples.slice(samples.length - o.forecast.length);
+    inner += '<polyline points="'+svgPoints(hist, o)+'" fill="none" stroke="'+(o.color||'#1d4ed8')+'" stroke-width="2.2"/>';
+    inner += '<polyline points="'+svgPoints(fc.concat([fc[fc.length-1]]), o)+'" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6 4"/>';
+  } else {
+    inner += '<polyline points="'+svgPoints(samples, o)+'" fill="none" stroke="'+(o.color||'#1d4ed8')+'" stroke-width="2.2"/>';
+  }
+  return chartWrap(inner, h);
+}
+function bandY(v, min, max, h){
+  var pad = 5;
+  return (h - pad - (h - 2*pad) * (v - min) / ((max-min)||1)).toFixed(1);
+}
+
+var DemoEngines = {
+  vision: function(root, cfg){
+    var stage = document.createElement('div'); stage.className = 'stage';
+    stage.innerHTML = '<div class="gridbg"></div><div class="obj">'+cfg.object+'</div><div class="objlbl">'+esc(cfg.objectLabel||'')+'</div><div class="resultbadge" id="vb"></div><div class="scan"></div>';
+    var vb = stage.querySelector('.resultbadge');
+    cfg.defects.forEach(function(d){
+      var dot = document.createElement('div'); dot.className='def';
+      dot.style.left = d.x+'%'; dot.style.top = d.y+'%';
+      stage.appendChild(dot);
+      var box = document.createElement('div'); box.className='box';
+      box.style.left = d.x+'%'; box.style.top = d.y+'%';
+      box.style.width = '24%'; box.style.height = '17%';
+      box.innerHTML = '<span class="tag">'+esc(d.label)+'</span><span class="conf">'+Math.floor(96+Math.random()*3.9)+'.'+Math.floor(Math.random()*10)+'%</span>';
+      stage.appendChild(box);
+    });
+    root.appendChild(stage);
+
+    var btn = document.createElement('button'); btn.className='dbtn'; btn.style.marginTop='10px'; btn.textContent = '🔍 开始'+(cfg.detectLabel||'检测');
+    root.appendChild(btn);
+    var result = document.createElement('div'); result.className='resultbadge'; result.style.cssText='position:static;display:none;margin-top:10px;font-size:12.5px;font-weight:700;color:#15803d;background:#dcfce7;border:1px solid #bbf7d0;padding:6px 10px;border-radius:8px';
+    root.appendChild(result);
+
+    if(cfg.quickChange){
+      var qcRow = document.createElement('div'); qcRow.style.cssText='display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap';
+      var qcBtn = document.createElement('button'); qcBtn.className='dbtn ghost'; qcBtn.textContent='⚡ 快速换产';
+      var qcInfo = document.createElement('span'); qcInfo.className='dchip'; qcInfo.textContent='当前：A:B=2:1 · 轨迹P1';
+      qcRow.appendChild(qcBtn); qcRow.appendChild(qcInfo);
+      root.appendChild(qcRow);
+      var qcIdx = 0;
+      var qcPresets = ['A:B=2:1 · 轨迹P1','A:B=1.5:1 · 轨迹P2','A:B=3:1 · 轨迹P3'];
+      qcBtn.addEventListener('click', function(){
+        qcIdx = (qcIdx+1)%qcPresets.length;
+        qcInfo.textContent = '当前：'+qcPresets[qcIdx];
+        qcInfo.style.transition='none'; qcInfo.style.background='#dcfce7'; qcInfo.style.color='#15803d';
+        setTimeout(function(){ qcInfo.style.background=''; qcInfo.style.color=''; }, 400);
+      });
+    }
+
+    btn.addEventListener('click', function(){
+      stage.querySelectorAll('.box').forEach(function(b){ b.classList.remove('on'); });
+      vb.classList.remove('on'); result.style.display='none';
+      stage.classList.add('scanning');
+      btn.disabled = true;
+      setTimeout(function(){
+        stage.querySelectorAll('.box').forEach(function(b){ b.classList.add('on'); });
+        vb.textContent = cfg.result; vb.classList.add('on');
+        result.textContent = '✔ ' + cfg.result; result.style.display='block';
+        stage.classList.remove('scanning');
+        btn.disabled = false; btn.textContent = '🔄 重新'+(cfg.detectLabel||'检测');
+      }, 1250);
+    });
+
+    if(cfg.metrics){
+      var chips = document.createElement('div'); chips.className='dchips';
+      cfg.metrics.forEach(function(m){ var s=document.createElement('span'); s.className='dchip'; s.textContent=m; chips.appendChild(s); });
+      root.appendChild(chips);
+    }
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  },
+
+  match: function(root, cfg){
+    var form = document.createElement('div'); form.className='mform';
+    var selects = [];
+    cfg.inputs.forEach(function(inp){
+      var fld = document.createElement('div'); fld.className='fld';
+      var lb = document.createElement('label'); lb.textContent = inp.label;
+      var sel = document.createElement('select');
+      inp.options.forEach(function(o){ var op=document.createElement('option'); op.textContent=o; op.value=o; sel.appendChild(op); });
+      fld.appendChild(lb); fld.appendChild(sel);
+      form.appendChild(fld); selects.push(sel);
+    });
+    root.appendChild(form);
+
+    var btn = document.createElement('button'); btn.className='dbtn'; btn.style.marginTop='10px'; btn.textContent='🎯 开始匹配';
+    root.appendChild(btn);
+
+    var resBox = document.createElement('div'); resBox.className='results';
+    cfg.results.forEach(function(r){
+      var row = document.createElement('div'); row.className='rrow';
+      var nm = document.createElement('div'); nm.className='rname'; nm.textContent=r.name;
+      var bar = document.createElement('div'); bar.className='rbar';
+      var fill = document.createElement('div'); fill.className='rfill'; fill.style.width='0%';
+      bar.appendChild(fill);
+      var sc = document.createElement('div'); sc.className='rscore'; sc.textContent='0%';
+      row.appendChild(nm); row.appendChild(bar); row.appendChild(sc);
+      r.tags.forEach(function(t){ var tg=document.createElement('span'); tg.className='rtag'; tg.textContent=t; row.appendChild(tg); });
+      row._fill=fill; row._sc=sc; row._score=r.score;
+      resBox.appendChild(row);
+    });
+    root.appendChild(resBox);
+
+    btn.addEventListener('click', function(){
+      var offset = selects.map(function(s){ return s.selectedIndex; }).reduce(function(a,b){return a+b;},0) * 3;
+      resBox.querySelectorAll('.rrow').forEach(function(row, i){
+        var score = Math.max(40, Math.min(99, row._score + (offset%7)));
+        row._fill.style.width = score+'%';
+        row._sc.textContent = score+'%';
+      });
+      btn.textContent = '🔁 重新匹配';
+    });
+
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  },
+
+  chat: function(root, cfg){
+    var box = document.createElement('div'); box.className='chatbox';
+    var g = document.createElement('div'); g.className='bubble bot'; g.innerHTML='<span class="bname">'+esc(cfg.bot)+'</span>'+esc(cfg.greeting);
+    box.appendChild(g);
+    root.appendChild(box);
+
+    var qc = document.createElement('div'); qc.className='qchips';
+    cfg.qas.forEach(function(qa, i){
+      var c = document.createElement('span'); c.className='chip'; c.textContent = qa.q;
+      c.style.cursor='pointer';
+      c.addEventListener('click', function(){
+        var ub = document.createElement('div'); ub.className='bubble user'; ub.textContent = qa.q;
+        box.appendChild(ub);
+        var ty = document.createElement('div'); ty.className='typing'; ty.textContent = cfg.bot+' 正在回答…';
+        box.appendChild(ty);
+        box.scrollTop = box.scrollHeight;
+        setTimeout(function(){
+          box.removeChild(ty);
+          var ab = document.createElement('div'); ab.className='bubble bot'; ab.innerHTML='<span class="bname">'+esc(cfg.bot)+'</span>'+esc(qa.a);
+          box.appendChild(ab);
+          box.scrollTop = box.scrollHeight;
+        }, 650);
+      });
+      qc.appendChild(c);
+    });
+    root.appendChild(qc);
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  }
+,
+
+  process: function(root, cfg){
+    var readout = document.createElement('div'); readout.className='readout';
+    var val = document.createElement('span'); val.className='val'; val.textContent = cfg.baseline;
+    var unit = document.createElement('span'); unit.className='unit'; unit.textContent = cfg.unit + ' · ' + cfg.metricLabel;
+    var status = document.createElement('span'); status.className='status ok'; status.textContent='✔ 运行正常';
+    readout.appendChild(val); readout.appendChild(unit); readout.appendChild(status);
+    root.appendChild(readout);
+
+    var chartBox = document.createElement('div'); chartBox.className='pchart';
+    var samples = [];
+    for(var i=0;i<30;i++){ samples.push(cfg.baseline + (Math.random()*2-1)*(cfg.target[1]-cfg.target[0])*0.12); }
+    function redraw(){
+      var min = 0, max = cfg.ymax || 100;
+      chartBox.innerHTML = lineChart(samples, {min:0, max:max, band:cfg.target, h:84});
+    }
+    redraw();
+    root.appendChild(chartBox);
+
+    var controls = document.createElement('div'); controls.className='controls';
+    var b1 = document.createElement('button'); b1.className='dbtn'; b1.textContent='💥 注入扰动';
+    var b2 = document.createElement('button'); b2.className='dbtn ghost'; b2.textContent='✨ 稳定运行';
+    controls.appendChild(b1); controls.appendChild(b2);
+    root.appendChild(controls);
+
+    var timer = null;
+    function settle(){
+      if(timer) clearInterval(timer);
+      var cur = samples[samples.length-1];
+      var target = cfg.baseline;
+      var steps = 0;
+      timer = setInterval(function(){
+        cur += (target-cur)*0.4;
+        samples.push(cur);
+        if(samples.length>40) samples.shift();
+        redraw();
+        val.textContent = Math.round(cur);
+        steps++;
+        if(Math.abs(cur-target)<0.6 || steps>40){
+          clearInterval(timer); timer=null;
+          status.className='status ok'; status.textContent='✔ 已自适应回调至目标区间';
+          val.textContent = Math.round(cfg.baseline);
+        }
+      }, 60);
+    }
+    b1.addEventListener('click', function(){
+      if(timer) clearInterval(timer);
+      samples.push(cfg.spike);
+      if(samples.length>40) samples.shift();
+      redraw();
+      val.textContent = Math.round(cfg.spike);
+      status.className='status warn'; status.textContent='⚠ 参数偏高 · AI自适应调节中…';
+      settle();
+    });
+    b2.addEventListener('click', settle);
+
+    if(cfg.metrics){ var chips=document.createElement('div'); chips.className='dchips'; cfg.metrics.forEach(function(m){ var s=document.createElement('span'); s.className='dchip'; s.textContent=m; chips.appendChild(s); }); root.appendChild(chips); }
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  },
+
+  forecast: function(root, cfg){
+    var all = cfg.hist.concat(cfg.forecast);
+    var chartBox = document.createElement('div'); chartBox.className='pchart';
+    chartBox.innerHTML = lineChart(cfg.hist, {min:0, max:100, h:100, threshold:cfg.threshold, color:'#1d4ed8'});
+    root.appendChild(chartBox);
+    var legend = document.createElement('div'); legend.className='dchips';
+    legend.innerHTML = '<span class="dchip">历史 '+esc(cfg.unit)+'</span><span class="dchip" style="background:#fef3c7;color:#b45309;border-color:#fde7c8">预测</span><span class="dchip" style="background:#fee2e2;color:#b91c1c;border-color:#fecaca">预警阈值</span>';
+    root.appendChild(legend);
+
+    var btn = document.createElement('button'); btn.className='dbtn'; btn.style.marginTop='10px'; btn.textContent='📈 开始预测';
+    root.appendChild(btn);
+
+    var alerts = document.createElement('div'); alerts.className='top3';
+    cfg.alerts.forEach(function(a){
+      var t = document.createElement('div'); t.className='t3'; t.innerHTML='<b>'+esc(a.t)+'</b> · '+esc(a.msg);
+      alerts.appendChild(t);
+    });
+    root.appendChild(alerts);
+
+    btn.addEventListener('click', function(){
+      chartBox.innerHTML = lineChart(all, {min:0, max:100, h:100, threshold:cfg.threshold, color:'#1d4ed8', forecast:cfg.forecast});
+      alerts.querySelectorAll('.t3').forEach(function(t, i){ setTimeout(function(){ t.classList.add('on'); }, 250*i); });
+      btn.textContent = '🔁 重新预测';
+    });
+
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  },
+
+  schedule: function(root, cfg){
+    var box = document.createElement('div'); box.className='sched';
+    var rows = [];
+    cfg.machines.forEach(function(mn, mi){
+      var row = document.createElement('div'); row.className='srow';
+      var name = document.createElement('div'); name.className='mname'; name.textContent = mn;
+      var track = document.createElement('div'); track.className='track';
+      row.appendChild(name); row.appendChild(track);
+      box.appendChild(row);
+      var jobs = cfg.jobs.filter(function(j){ return j.m===mi; });
+      var bars = [];
+      var x = 2, col = ['#2563eb','#0ea5e9','#7c3aed','#f59e0b','#10b981','#e11d48'];
+      jobs.forEach(function(j, ji){
+        var b = document.createElement('div'); b.className='jobbar';
+        b.style.background = col[(mi+ji)%col.length];
+        b.textContent = j.name;
+        track.appendChild(b);
+        bars.push({b:b, j:j});
+      });
+      rows.push({track:track, bars:bars, mi:mi});
+    });
+    root.appendChild(box);
+
+    var metricRow = document.createElement('div'); metricRow.style.cssText='display:flex;gap:14px;margin-top:12px;flex-wrap:wrap';
+    var m1 = document.createElement('div'); m1.className='pbox'; m1.innerHTML='<div class="pk">'+esc(cfg.beforeMetric.k)+'</div><div class="pv" style="font-size:20px">'+esc(cfg.beforeMetric.v)+'</div>';
+    var m2 = document.createElement('div'); m2.className='pbox'; m2.innerHTML='<div class="pk">优化后</div><div class="pv" style="font-size:20px">—</div>';
+    metricRow.appendChild(m1); metricRow.appendChild(m2);
+    root.appendChild(metricRow);
+
+    function layout(gaps){
+      rows.forEach(function(r){
+        var x = 0;
+        r.bars.forEach(function(bi, i){
+          var dur = bi.j.dur;
+          var w = (gaps ? dur : dur) * 13; // width %
+          bi.b.style.left = x + '%';
+          bi.b.style.width = w + '%';
+          x += w + (gaps ? 11 : 1);
+        });
+      });
+    }
+    layout(true);
+
+    var btn = document.createElement('button'); btn.className='dbtn'; btn.style.marginTop='10px'; btn.textContent='⚙️ 一键智能'+(cfg.type==='schedule'?'排产/调度':'优化');
+    root.appendChild(btn);
+    var extra = document.createElement('div'); extra.className='dchips';
+    (cfg.extra||[]).forEach(function(e){ var s=document.createElement('span'); s.className='dchip'; s.textContent=e; extra.appendChild(s); });
+    root.appendChild(extra);
+
+    var optimized = false;
+    btn.addEventListener('click', function(){
+      if(!optimized){
+        layout(false);
+        m2.querySelector('.pv').textContent = cfg.afterMetric.v;
+        m2.querySelector('.pv').style.color = '#15803d';
+        optimized = true;
+        btn.textContent = '↩ 还原为人工排产';
+      } else {
+        layout(true);
+        m2.querySelector('.pv').textContent = '—';
+        m2.querySelector('.pv').style.color = '';
+        optimized = false;
+        btn.textContent = '⚙️ 一键智能'+(cfg.type==='schedule'?'排产/调度':'优化');
+      }
+    });
+
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  },
+
+  trace: function(root, cfg){
+    var codeRow = document.createElement('div'); codeRow.className='tracecode';
+    codeRow.innerHTML = '<span class="dicon">🔎</span><span class="code">'+esc(cfg.code)+'</span>';
+    root.appendChild(codeRow);
+
+    var chain = document.createElement('div'); chain.className='tracechain';
+    cfg.chain.forEach(function(st, i){
+      var s = document.createElement('div'); s.className='tstep';
+      s.innerHTML = '<span class="dot">'+(i+1)+'</span><div><div class="st">'+esc(st.step)+'</div><div class="si">'+esc(st.info)+'</div></div>';
+      chain.appendChild(s);
+    });
+    root.appendChild(chain);
+
+    var btn = document.createElement('button'); btn.className='dbtn'; btn.style.marginTop='10px'; btn.textContent='📱 扫码验真';
+    root.appendChild(btn);
+    var result = document.createElement('div'); result.className='resultbadge'; result.style.cssText='position:static;display:none;margin-top:10px;font-size:13px;font-weight:800;color:#15803d;background:#dcfce7;border:1px solid #bbf7d0;padding:8px 12px;border-radius:10px;text-align:center';
+    root.appendChild(result);
+
+    btn.addEventListener('click', function(){
+      chain.querySelectorAll('.tstep').forEach(function(s){ s.classList.remove('on'); });
+      result.style.display='none';
+      chain.querySelectorAll('.tstep').forEach(function(s, i){
+        setTimeout(function(){ s.classList.add('on'); }, 300*(i+1));
+      });
+      setTimeout(function(){ result.textContent = '✔ ' + cfg.result; result.style.display='block'; }, 300*(cfg.chain.length+1));
+    });
+
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  },
+
+  pricing: function(root, cfg){
+    var form = document.createElement('div'); form.className='mform';
+    var s1 = document.createElement('select'), s2 = document.createElement('select');
+    cfg.inputs[0].options.forEach(function(o){ var op=document.createElement('option'); op.textContent=o; s1.appendChild(op); });
+    cfg.inputs[1].options.forEach(function(o){ var op=document.createElement('option'); op.textContent=o; s2.appendChild(op); });
+    var f1=document.createElement('div'); f1.className='fld'; f1.innerHTML='<label>'+esc(cfg.inputs[0].label)+'</label>'; f1.appendChild(s1);
+    var f2=document.createElement('div'); f2.className='fld'; f2.innerHTML='<label>'+esc(cfg.inputs[1].label)+'</label>'; f2.appendChild(s2);
+    var f3=document.createElement('div'); f3.className='fld'; f3.innerHTML='<label>回收重量（吨）</label>';
+    var wInput=document.createElement('input'); wInput.type='number'; wInput.value='1.5'; wInput.min='0'; wInput.step='0.1'; wInput.style.cssText='padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;outline:none';
+    f3.appendChild(wInput);
+    form.appendChild(f1); form.appendChild(f2); form.appendChild(f3);
+    root.appendChild(form);
+
+    var res = document.createElement('div'); res.className='priceresult';
+    var pb1=document.createElement('div'); pb1.className='pbox'; pb1.innerHTML='<div class="pk">实时单价</div><div class="pv">—</div>';
+    var pb2=document.createElement('div'); pb2.className='pbox'; pb2.innerHTML='<div class="pk">预计结算</div><div class="pv">—</div>';
+    res.appendChild(pb1); res.appendChild(pb2);
+    root.appendChild(res);
+
+    function calc(){
+      var cat = s1.value, grade = s2.value, w = parseFloat(wInput.value)||0;
+      var price = Math.round((cfg.basePrices[cat]||0) * (cfg.gradeFactor[grade]||1));
+      pb1.querySelector('.pv').textContent = '¥' + price.toLocaleString() + ' /吨';
+      pb2.querySelector('.pv').textContent = '¥' + Math.round(price*w).toLocaleString();
+    }
+    s1.addEventListener('change', calc); s2.addEventListener('change', calc); wInput.addEventListener('input', calc);
+    calc();
+
+    var tag = document.createElement('div'); tag.className='dchip'; tag.style.marginTop='8px'; tag.textContent='“保太价” · 实时动态定价';
+    root.appendChild(tag);
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  },
+
+  multiagent: function(root, cfg){
+    var agents = document.createElement('div'); agents.className='agents';
+    cfg.agents.forEach(function(a){
+      var d = document.createElement('div'); d.className='agent';
+      d.innerHTML = '<span class="aic">'+a.icon+'</span><div style="flex:1"><div class="an">'+esc(a.name)+'</div><div class="at">'+esc(a.task)+'</div></div><span class="spinner">◌</span><span class="done">✓</span>';
+      agents.appendChild(d);
+    });
+    root.appendChild(agents);
+
+    var log = document.createElement('div'); log.className='alog';
+    root.appendChild(log);
+
+    var btn = document.createElement('button'); btn.className='dbtn'; btn.style.marginTop='10px'; btn.textContent='🚀 启动多智能体协同';
+    root.appendChild(btn);
+    var finalBox = document.createElement('div'); finalBox.className='resultbadge'; finalBox.style.cssText='position:static;display:none;margin-top:10px;font-size:13px;font-weight:800;color:#15803d;background:#dcfce7;border:1px solid #bbf7d0;padding:8px 12px;border-radius:10px';
+    root.appendChild(finalBox);
+
+    btn.addEventListener('click', function(){
+      agents.querySelectorAll('.agent').forEach(function(d){ d.classList.remove('on','working'); });
+      log.innerHTML=''; finalBox.style.display='none';
+      var cards = agents.querySelectorAll('.agent');
+      cards.forEach(function(d, i){
+        setTimeout(function(){
+          d.classList.add('on','working');
+          log.innerHTML += '['+new Date().toLocaleTimeString('zh-CN',{hour12:false})+'] <b>'+esc(cfg.agents[i].name)+'</b> 执行：'+esc(cfg.agents[i].task)+'\n';
+          log.scrollTop = log.scrollHeight;
+          setTimeout(function(){ d.classList.remove('working'); }, 700);
+        }, 500*i);
+      });
+      setTimeout(function(){ finalBox.textContent = '✔ ' + cfg.final; finalBox.style.display='block'; }, 500*cfg.agents.length + 300);
+    });
+
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  },
+
+  ai4s: function(root, cfg){
+    var big = document.createElement('div'); big.className='big';
+    big.innerHTML = '<div id="bigNum">'+cfg.total.toLocaleString()+'</div><div class="sub">候选突变体</div>';
+    root.appendChild(big);
+
+    var funnel = document.createElement('div'); funnel.className='funnel';
+    var cur = cfg.total;
+    funnel.innerHTML = '<div class="frow2"><span class="fl">初始候选</span><div class="fbar"><div class="ffill" style="width:100%"></div></div><span class="fv">'+cfg.total.toLocaleString()+'</span></div>';
+    cfg.stages.forEach(function(st){
+      var r = document.createElement('div'); r.className='frow2';
+      r.innerHTML = '<span class="fl">'+esc(st.label)+'</span><div class="fbar"><div class="ffill" style="width:0%"></div></div><span class="fv">'+st.to.toLocaleString()+'</span>';
+      funnel.appendChild(r);
+    });
+    root.appendChild(funnel);
+
+    var btn = document.createElement('button'); btn.className='dbtn'; btn.style.marginTop='10px'; btn.textContent='🧬 开始AI筛选';
+    root.appendChild(btn);
+
+    var top3 = document.createElement('div'); top3.className='top3';
+    cfg.top3.forEach(function(t){ var d=document.createElement('div'); d.className='t3'; d.textContent=t; top3.appendChild(d); });
+    root.appendChild(top3);
+
+    btn.addEventListener('click', function(){
+      var nums = [cfg.total].concat(cfg.stages.map(function(s){return s.to;}));
+      var rows = funnel.querySelectorAll('.frow2');
+      nums.forEach(function(n, i){
+        var ratio = Math.max(3, Math.round(n/cfg.total*100));
+        setTimeout(function(){
+          big.querySelector('#bigNum').textContent = n.toLocaleString();
+          rows[i].querySelector('.ffill').style.width = ratio+'%';
+        }, 400*i);
+      });
+      top3.querySelectorAll('.t3').forEach(function(t, i){ setTimeout(function(){ t.classList.add('on'); }, 400*nums.length + 250*i); });
+      btn.textContent = '🔁 重新筛选';
+    });
+
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  },
+
+  doc: function(root, cfg){
+    var cols = document.createElement('div'); cols.className='doccols';
+    var left = document.createElement('div'); left.className='doccol';
+    left.innerHTML = '<div class="dname">'+esc(cfg.left.name)+'</div>';
+    cfg.left.lines.forEach(function(l){ var d=document.createElement('div'); d.className='docline'; d.textContent=l; left.appendChild(d); });
+    cols.appendChild(left);
+
+    var right = document.createElement('div'); right.className='doccol';
+    right.innerHTML = '<div class="dname">'+(cfg.right ? esc(cfg.right.name) : '生成结果')+'</div>';
+    var rlines = (cfg.right ? cfg.right.lines : []);
+    rlines.forEach(function(l){ var d=document.createElement('div'); d.className='docline'; d.textContent=l; right.appendChild(d); });
+    cols.appendChild(right);
+    root.appendChild(cols);
+
+    var btn = document.createElement('button'); btn.className='dbtn'; btn.style.marginTop='10px'; btn.textContent = (cfg.mode==='generate' ? '📄 生成检测卡' : '🔍 开始比对');
+    root.appendChild(btn);
+    var result = document.createElement('div'); result.className='resultbadge'; result.style.cssText='position:static;display:none;margin-top:10px;font-size:13px;font-weight:800;color:#15803d;background:#dcfce7;border:1px solid #bbf7d0;padding:8px 12px;border-radius:10px';
+    root.appendChild(result);
+
+    btn.addEventListener('click', function(){
+      if(cfg.mode==='generate'){
+        if(!right.querySelector('.cardout')){
+          var card = document.createElement('div'); card.className='cardout';
+          card.innerHTML = '<div class="ctitle">'+esc(cfg.card.name)+'</div>';
+          cfg.card.rows.forEach(function(r){ card.innerHTML += '<div class="crow">✔ '+esc(r)+'</div>'; });
+          right.appendChild(card);
+        }
+        result.textContent = '✔ ' + cfg.result; result.style.display='block';
+        btn.textContent='✅ 已生成';
+      } else {
+        var ll = left.querySelectorAll('.docline');
+        var rr = right.querySelectorAll('.docline');
+        ll.forEach(function(d, i){ var same = (rr[i] && rr[i].textContent===d.textContent); d.className = 'docline ' + (same ? 'match' : 'diff'); });
+        rr.forEach(function(d, i){ var same = (ll[i] && ll[i].textContent===d.textContent); d.className = 'docline ' + (same ? 'match' : 'diff'); });
+        result.textContent = '✔ ' + cfg.result; result.style.display='block';
+        btn.textContent='🔁 重新比对';
+      }
+    });
+
+    if(cfg.metrics){ var chips=document.createElement('div'); chips.className='dchips'; cfg.metrics.forEach(function(m){ var s=document.createElement('span'); s.className='dchip'; s.textContent=m; chips.appendChild(s); }); root.appendChild(chips); }
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  },
+
+  digitaltwin: function(root, cfg){
+    var metrics = document.createElement('div'); metrics.className='dmetrics';
+    var items = [];
+    cfg.metrics.forEach(function(m){
+      var d = document.createElement('div'); d.className='dmetric';
+      d.innerHTML = '<div class="dv">'+m.v+(m.unit?'<span style="font-size:12px"> '+m.unit+'</span>':'')+'</div><div class="dk">'+esc(m.k)+'</div>';
+      metrics.appendChild(d);
+      items.push({d:d, m:m});
+    });
+    root.appendChild(metrics);
+
+    if(cfg.flow){
+      var flow = document.createElement('div'); flow.className='dflow';
+      cfg.flow.forEach(function(f, i){
+        if(i>0){ var ar=document.createElement('span'); ar.className='farrow'; ar.textContent='→'; flow.appendChild(ar); }
+        var s=document.createElement('span'); s.className='fstep'; s.textContent=f; flow.appendChild(s);
+      });
+      root.appendChild(flow);
+      var fi=0;
+      setInterval(function(){
+        var steps=flow.querySelectorAll('.fstep');
+        steps.forEach(function(s){ s.classList.remove('on'); });
+        steps[fi%steps.length].classList.add('on');
+        fi++;
+      }, 900);
+    }
+
+    if(cfg.generateReport){
+      var btn = document.createElement('button'); btn.className='dbtn'; btn.style.marginTop='10px'; btn.textContent='📋 自动生成生产日报';
+      root.appendChild(btn);
+      var rep = document.createElement('div'); rep.className='report';
+      rep.innerHTML = '<div class="rtitle">'+esc(cfg.reportTitle)+'</div>';
+      cfg.reportRows.forEach(function(r){ rep.innerHTML += '<div class="rline">'+esc(r)+'</div>'; });
+      root.appendChild(rep);
+      btn.addEventListener('click', function(){ rep.classList.add('on'); btn.textContent='✅ 日报已生成'; });
+    }
+
+    var jitter = setInterval(function(){
+      items.forEach(function(it){
+        if(it.m.k.indexOf('合格')>=0 || it.m.k.indexOf('检测')>=0) return;
+        var base = it.m.v, amp = Math.max(1, Math.round(base*0.04));
+        it.d.querySelector('.dv').childNodes[0].nodeValue = Math.max(0, base + Math.round(Math.random()*2*amp - amp));
+      });
+    }, 1500);
+
+    if(cfg.note){ var n=document.createElement('div'); n.className='dnote'; n.textContent=cfg.note; root.appendChild(n); }
+  }
+};
+
+function renderDemo(c){
+  if(!c || !c.demo) return null;
+  var d = document.createElement('div'); d.className='demo';
+  var head = document.createElement('div'); head.className='dhead';
+  head.innerHTML = '<span class="dicon">🎮</span><span class="dtitle">交互演示 · '+esc(c.demo.title)+'</span>';
+  d.appendChild(head);
+  var body = document.createElement('div'); body.className='dbody';
+  var engine = DemoEngines[c.demo.type];
+  if(engine){ engine(body, c.demo, c); }
+  d.appendChild(body);
+  return d;
+}
+
 
   // ---------- Boot ----------
   function boot(){
