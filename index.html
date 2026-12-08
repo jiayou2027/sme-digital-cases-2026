@@ -568,6 +568,38 @@ body.dark .theme-toggle{background:rgba(255,255,255,.08);border-color:#26385a}
 @media(max-width:900px){.ckkpi{grid-template-columns:repeat(3,1fr)}.ckgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.ckkpi{grid-template-columns:repeat(2,1fr)}.ckgrid{grid-template-columns:1fr}.cktitle{font-size:15px}}
 
+
+/* ===== 深色主题可读性修正 ===== */
+body.dark{--ink:#eef3fc;--sub:#9fb3d3;--line:#263653}
+body.dark .prd p,body.dark .prdul,body.dark .msec .stxt,body.dark .card .summary,body.dark .stxt,body.dark .cardout .crow,body.dark .docline,body.dark .logline{color:#cbd7ec}
+body.dark .prd h3,body.dark .msec .st,body.dark .metric .mv,body.dark .pbox .pv,body.dark .big,body.dark .readout .val,body.dark .pval,body.dark .sysk .sv,body.dark .dmetric .dv,body.dark .barval,body.dark .rrow .rfill{color:#8fc2ff}
+body.dark .card .company b,body.dark .kv .item .v,body.dark .ar-title,body.dark .tstep .st,body.dark .plabel,body.dark .tracecode .code,body.dark .rrow .rname,body.dark .dl{color:#eef3fc}
+body.dark .alertrow{background:var(--card);border-color:var(--line)}
+body.dark .anpanel{background:var(--card);border-color:var(--line)}
+body.dark .doccol .dname{background:#1b2942;color:#b7c6e2;border-color:#263653}
+body.dark .tracecode{background:#0e1729;border-color:#263653}
+body.dark .top3 .t3{background:#0e1729;border-color:#263653;color:#cbd7ec}
+body.dark .asum{background:#1b2942;color:#cbd7ec;border-color:#2a3c60}
+body.dark .afbtn{background:#101b31;color:#cbd7ec;border-color:#263653}
+body.dark .afbtn.on{color:#fff}
+body.dark .prow{border-color:#1d2a42}
+body.dark .metric{background:linear-gradient(120deg,#162448,#102442);border-color:#263653}
+body.dark .metric .mk,body.dark .pbox .pk,body.dark .dmetric .dk,body.dark .sysk .sk,body.dark .big .sub,body.dark .gauge .gl,body.dark .barname,body.dark .phint,body.dark .ar-meta,body.dark .tstep .si,body.dark .rectitle,body.dark .dnote,body.dark .stnote,body.dark .chartlegend .lg,body.dark .presetbar,body.dark .resultline,body.dark .hint{color:#9fb3d3}
+body.dark .dchip{color:#9db8ff;background:#1b2942;border-color:#2a3c60}
+body.dark .svgroup{color:#9fb3d3}
+body.dark .svitem .svname{color:#cbd7ec}
+body.dark .svitem.on .svname{color:#fff}
+body.dark .svhead .sh2{color:rgba(255,255,255,.8)}
+body.dark .ckdmeta{color:rgba(255,255,255,.74)}
+body.dark .doccol .dname{border-color:#263653}
+body.dark .gauge .gv{color:#eef3fc}
+body.dark .readout .unit,body.dark .clock,body.dark .rrow .rscore,body.dark .docline{border-color:transparent}
+body.dark .mform label,body.dark .pinfo .plabel,body.dark .dl b,body.dark .cbval,body.dark .cbname{color:#eef3fc}
+body.dark .dl b{color:#eef3fc}
+body.dark .frow .flabel,body.dark .rrow .rscore,body.dark .tracecode .dicon,body.dark .pbox .pk{color:#9fb3d3}
+body.dark .mon-status .stnote{color:#9fb3d3}
+body.dark .prdmeta .pm{color:#9db8ff}
+
 /* ===== Footer ===== */
 footer{max-width:1240px;margin:0 auto;padding:0 22px 50px}
 footer .fbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:12px;color:var(--sub);line-height:1.8}
