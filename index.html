@@ -315,6 +315,81 @@ main{max-width:1240px;margin:0 auto;padding:26px 22px 80px}
 .rectable .bad{color:#b91c1c;font-weight:700}
 @media(max-width:680px){.syskpi{grid-template-columns:repeat(2,1fr)}}
 
+
+/* ===== 应用系统视图 ===== */
+.sysview{position:fixed;inset:0;z-index:97;background:var(--bg);display:none;flex-direction:column}
+.sysview.open{display:flex}
+.svtop{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.svback{font-size:13px;font-weight:700;color:var(--brand);background:#eef2ff;border:1px solid #dfe8ff;border-radius:9px;padding:8px 14px;cursor:pointer}
+.svtitle{font-weight:800;font-size:14.5px;flex:1}
+.svsearchwrap{position:relative;display:flex;align-items:center;gap:6px}
+.svsearchwrap .ic{position:absolute;left:10px;color:#94a3b8}
+.svsearch{padding:8px 10px 8px 30px;border:1px solid var(--line);border-radius:9px;font-size:13px;width:220px;outline:none}
+.svmenu{display:none;font-size:18px;background:none;border:none;cursor:pointer}
+.svbody{display:flex;flex:1;overflow:hidden}
+.svsidebar{width:280px;border-right:1px solid var(--line);overflow-y:auto;background:#fff;padding:8px 6px 20px}
+.svgroup{font-size:11.5px;font-weight:800;color:var(--sub);padding:10px 10px 4px;letter-spacing:.5px}
+.svitem{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:12.5px;color:#334155}
+.svitem:hover{background:#eef3ff}
+.svitem.on{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff}
+.svitem .svidx{font-size:10.5px;font-weight:800;background:rgba(0,0,0,.06);padding:1px 6px;border-radius:5px;flex-shrink:0}
+.svitem.on .svidx{background:rgba(255,255,255,.25)}
+.svitem .svname{line-height:1.35}
+.svempty{padding:20px;color:var(--sub);font-size:13px}
+.svmain{flex:1;overflow-y:auto;padding:16px}
+/* 应用系统本体 */
+.sysapp{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);max-width:1080px;margin:0 auto}
+.sysapp-head{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(120deg,#0b2a6b,#1d4ed8 60%,#2563eb);color:#fff;flex-wrap:wrap}
+.saicon{font-size:26px}
+.satitles{flex:1;min-width:160px}
+.saname{font-size:16px;font-weight:900}
+.sasub{font-size:11.5px;color:rgba(255,255,255,.8)}
+.sysapp-head .live{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff}
+.sysapp-head .clock{color:rgba(255,255,255,.85)}
+.sysapp-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);background:#fbfcfe;padding:0 10px;overflow-x:auto}
+.stab{font-size:13px;font-weight:700;color:var(--sub);background:none;border:none;padding:11px 14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.stab.on{color:var(--brand);border-bottom-color:var(--brand)}
+.sysapp-body{padding:18px}
+/* PRD */
+.prd h3{font-size:14px;font-weight:800;margin:16px 0 6px;color:var(--brand)}
+.prd p{font-size:13px;color:#334155;line-height:1.75}
+.prd-title{font-size:15px;font-weight:900;margin-bottom:10px}
+.prdmeta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.prdmeta .pm{font-size:11.5px;background:#eef2ff;color:#3450b8;border:1px solid #dfe8ff;padding:3px 9px;border-radius:7px}
+.prdtable{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+.prdtable th{background:#f4f6fb;color:#475569;text-align:left;padding:7px 9px;border:1px solid var(--line)}
+.prdtable td{padding:7px 9px;border:1px solid #eef1f8;color:#334155;line-height:1.55;vertical-align:top}
+.prdul{font-size:13px;color:#334155;line-height:1.8;padding-left:20px}
+/* 参数面板 */
+.params{display:flex;flex-direction:column;gap:4px;max-width:640px}
+.prow{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #f1f4fa}
+.pinfo{width:38%;min-width:130px}
+.plabel{font-size:13px;font-weight:700}
+.phint{font-size:11px;color:var(--sub);margin-top:2px}
+.pctl{flex:1;display:flex;align-items:center;gap:10px}
+.pslider{flex:1;accent-color:var(--brand)}
+.pval{font-size:12.5px;font-weight:800;color:var(--brand);min-width:60px;text-align:right}
+.pselect{padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#fff}
+/* 运行监控 */
+.mon-kpi{margin-top:0}
+.mon-status{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;flex-wrap:wrap}
+.mon-status.warn{background:#fefce8;border-color:#fde68a}
+.stnote{font-size:11.5px;color:var(--sub)}
+.tup{color:#16a34a;font-weight:900}
+.tdown{color:#e11d48;font-weight:900}
+/* 数据报表 */
+.reportpanel{margin-top:0}
+@media(max-width:760px){
+  .svsidebar{position:absolute;left:0;top:108px;bottom:0;width:260px;z-index:20;box-shadow:var(--shadow);display:none}
+  .svsidebar.open{display:block}
+  .svmenu{display:block}
+  .svsearch{width:140px}
+  .svmain{padding:10px}
+  .prow{flex-direction:column;align-items:flex-start;gap:6px}
+  .pinfo{width:100%}
+  .pctl{width:100%}
+}
+
 /* ===== Footer ===== */
 footer{max-width:1240px;margin:0 auto;padding:0 22px 50px}
 footer .fbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:12px;color:var(--sub);line-height:1.8}
@@ -343,6 +418,7 @@ footer .fbox b{color:var(--ink)}
 <nav class="topnav" id="topnav">
   <div class="brand"><span class="logo">数</span><span class="brandtxt">中小企业数智化转型 <em>案例库</em></span></div>
   <div class="navlinks" id="navlinks">
+    <a class="nlink sysnavlink" data-open="systems">📦 应用系统</a>
     <a href="#overview" class="nlink active">总览</a>
     <a href="#insights" class="nlink">数据洞察</a>
     <a href="#cases" class="nlink">案例库</a>
@@ -353,6 +429,7 @@ footer .fbox b{color:var(--ink)}
   <button class="hamburger" id="hamburger" aria-label="菜单">☰</button>
 </nav>
 <div class="mobilemenu" id="mobilemenu">
+  <a data-open="systems" class="sysnavlink">📦 应用系统</a>
   <a href="#overview">总览</a>
   <a href="#insights">数据洞察</a>
   <a href="#cases">案例库</a>
@@ -788,6 +865,11 @@ footer .fbox b{color:var(--ink)}
   var navAnchors = document.querySelectorAll(".nlink, .mobilemenu a");
   navAnchors.forEach(function(a){
     a.addEventListener("click", function(){
+      if(a.getAttribute("data-open") === "systems"){
+        if(mobilemenu) mobilemenu.classList.remove("open");
+        openSystemsView();
+        return;
+      }
       document.querySelectorAll(".nlink").forEach(function(x){ x.classList.remove("active"); });
       var key = a.getAttribute("href") || "";
       if(key){ var n = document.querySelector('.nlink[href="'+key+'"]'); if(n) n.classList.add("active"); }
@@ -1464,6 +1546,9 @@ function renderDemo(c){
 
   var head=document.createElement('div'); head.className='dhead';
   head.innerHTML='<span class="dicon">🖥️</span><span class="dtitle">'+esc(cfg.title)+'</span><span class="live"><span class="livedot"></span>LIVE</span><span class="clock">--:--:--</span>';
+  var sysb=document.createElement('button'); sysb.className='dbtn dmini'; sysb.textContent='📦 完整系统';
+  sysb.addEventListener('click', function(){ openSystemsView(c.id); });
+  head.appendChild(sysb);
   var fsb=document.createElement('button'); fsb.className='dbtn ghost dmini'; fsb.textContent='⛶ 全屏';
   head.appendChild(fsb);
   d.appendChild(head);
@@ -1502,7 +1587,422 @@ function renderDemo(c){
 }
 
 
-  // ---------- Boot ----------
+  
+/* ============ 应用系统 ============ */
+﻿/* ============ 应用系统定义（参数化仿真） ============ */
+function noiseSeries(n, center, amp, min, max){
+  var out=[];
+  for(var i=0;i<n;i++){
+    var v = center + (Math.random()*2-1)*amp;
+    if(min!=null && v<min) v=min;
+    if(max!=null && v>max) v=max;
+    out.push(+v.toFixed(1));
+  }
+  return out;
+}
+function settlingSeries(n, sp, dist, kp){
+  var out=[], cur=sp + dist*1.4;
+  for(var i=0;i<n;i++){
+    var target = sp + (Math.random()*2-1)*dist*0.4;
+    cur = cur + (target-cur)*Math.min(0.9, 0.15+kp*0.08);
+    out.push(+cur.toFixed(1));
+  }
+  return out;
+}
+var SYS_DEF = {
+vision:{name:"视觉缺陷检测系统", desc:"面向产线的高速视觉质检与质量追溯一体化系统",
+ roles:[["质检员","处理实时告警、复核缺陷"],["工艺工程师","调整检测参数与判定标准"],["产线班长","监控产线节拍与吞吐"],["质量经理","查看良率与缺陷趋势报表"]],
+ modules:[["图像采集","高速相机+光源实时采集产品表面图像"],["缺陷识别","AI模型自动识别缺陷类型、位置与置信度"],["实时告警","检出缺陷即时报警并联动剔除/分拣"],["质量追溯","缺陷数据与批次关联，全流程可追溯"],["统计分析","良率、缺陷类型与趋势报表"]],
+ params:[
+  {id:"th",label:"识别灵敏度阈值",type:"slider",min:0.5,max:0.99,step:0.01,unit:"",def:0.85,hint:"阈值越高，漏检越少、误检越多"},
+  {id:"speed",label:"检测节拍",type:"slider",min:1,max:10,step:1,unit:"件/秒",def:5,hint:"每秒检测产品数量"},
+  {id:"std",label:"缺陷判定标准",type:"select",options:["宽松","标准","严格"],def:"标准",hint:"影响检出率与误检率"}
+ ],
+ compute:function(p){
+  var std={宽松:0.02,标准:0,严格:-0.02}[p.std]||0;
+  var rec=Math.min(99.9, 95.5 + (p.th-0.85)*10 + std*100);
+  var fr=Math.max(0.2, 3.5 - (p.th-0.85)*18 - std*45);
+  var thru=p.speed*60;
+  return {metrics:[{k:"检出率",v:rec.toFixed(1)+"%",trend:"up"},{k:"误检率",v:fr.toFixed(1)+"%",trend:"down"},{k:"吞吐量",v:thru+" 件/分",trend:"up"},{k:"平均置信度",v:(90+p.th*8).toFixed(0)+"%",trend:"up"}], series:noiseSeries(24, rec, 0.7, 0, 100), status: fr>4?"预警":"运行正常"};
+ }
+},
+match:{name:"智能匹配系统", desc:"基于大模型与知识图谱的政策/需求精准匹配系统",
+ roles:[["企业用户","提交信息、查看匹配结果"],["政策专员","维护政策库与规则"],["管理人员","查看匹配效果与资金兑付"]],
+ modules:[["政策/需求解析","AI解析政策文本与需求描述"],["画像建模","构建企业/需求画像"],["智能匹配","规则引擎+大模型双引擎打分推荐"],["申报/兑付","在线申报与资金直达"],["效果分析","匹配精准度与触达率统计"]],
+ params:[
+  {id:"th",label:"匹配阈值",type:"slider",min:60,max:95,step:1,unit:"分",def:85,hint:"低于阈值的结果不展示"},
+  {id:"scope",label:"库范围",type:"select",options:["全市","全省","全国"],def:"全市",hint:"匹配的库规模"}
+ ],
+ compute:function(p){
+  var scope={全市:1,全省:2.6,全国:6}[p.scope]||1;
+  var hit=Math.round((120 - p.th)*scope*3.2);
+  var avg=Math.min(99, p.th + 6 + Math.random()*4);
+  var prec=Math.min(98, 78 + (p.th-60)*0.55);
+  return {metrics:[{k:"命中条数",v:hit+" 条",trend:"up"},{k:"平均匹配分",v:avg.toFixed(0)+" 分",trend:"up"},{k:"精准率",v:prec.toFixed(1)+"%",trend:"up"},{k:"覆盖政策库",v:(461*scope).toFixed(0)+" 条",trend:"up"}], series:noiseSeries(24, avg, 4, 0, 100), status: prec>85?"运行正常":"预警"};
+ }
+},
+chat:{name:"AI智能客服系统", desc:"基于大模型的7×24小时企业智能服务体",
+ roles:[["企业用户","提问、获取政策与申报指引"],["运营人员","维护知识库与话术"],["管理员","监控服务质量"]],
+ modules:[["智能问答","大模型理解意图并作答"],["知识库","政策条目与FAQ管理"],["数字画像","企业数据画像关联"],["多轮会话","上下文理解与追问"],["工单流转","疑难问题转人工"]],
+ params:[
+  {id:"kb",label:"知识库条目数",type:"slider",min:100,max:2000,step:100,unit:"条",def:461,hint:"知识库规模影响回答质量"},
+  {id:"conf",label:"回答置信度阈值",type:"slider",min:0.5,max:0.95,step:0.05,unit:"",def:0.8,hint:"低于阈值转人工"}
+ ],
+ compute:function(p){
+  var rt=Math.max(120, 900 - p.kb*0.18);
+  var sat=Math.min(99, 82 + (p.kb/50) + (p.conf-0.5)*30);
+  return {metrics:[{k:"平均响应",v:rt.toFixed(0)+" ms",trend:"down"},{k:"用户满意度",v:sat.toFixed(0)+"%",trend:"up"},{k:"自动解决率",v:(sat-6).toFixed(0)+"%",trend:"up"},{k:"服务时长",v:"7×24 小时",trend:"flat"}], series:noiseSeries(24, rt, 60, 0, 1200), status:"运行正常"};
+ }
+},
+process:{name:"工艺智能控制系统", desc:"关键工艺参数的实时监测与自适应控制",
+ roles:[["操作员","监控参数并处理异常"],["工艺工程师","设定工艺目标与调节参数"],["设备管理员","设备健康与报警管理"]],
+ modules:[["实时监测","多传感器数据实时采集"],["自适应控制","AI自动调节工艺参数"],["趋势预测","参数超调提前预警"],["报警管理","报警分级与根因分析"],["能耗优化","工艺参数寻优降耗"]],
+ params:[
+  {id:"sp",label:"目标设定值",type:"slider",min:0,max:100,step:1,unit:"%",def:56,hint:"期望的工艺目标值"},
+  {id:"kp",label:"调节增益 Kp",type:"slider",min:0.1,max:2,step:0.1,unit:"",def:0.8,hint:"增益越大收敛越快、越易震荡"},
+  {id:"dist",label:"扰动幅度",type:"slider",min:0,max:50,step:1,unit:"%",def:12,hint:"外部扰动大小"}
+ ],
+ compute:function(p){
+  var varR=Math.max(0.5, p.dist*0.4 + (2-p.kp)*2);
+  var over=Math.max(0, p.dist*0.5 - p.kp*8);
+  var settle=Math.max(1, Math.round(16 - p.kp*6));
+  var energy=Math.max(60, 100 - p.kp*10 - p.dist*0.2);
+  return {metrics:[{k:"波动范围",v:varR.toFixed(1)+"%",trend:"down"},{k:"超调量",v:over.toFixed(1)+"%",trend:"down"},{k:"稳定时间",v:settle+" 周期",trend:"down"},{k:"能效",v:energy.toFixed(0)+"%",trend:"up"}], series:settlingSeries(24, p.sp, p.dist, p.kp), status: over>15?"预警":"运行正常"};
+ }
+},
+forecast:{name:"智能预测预警系统", desc:"时序预测与风险事前预警系统",
+ roles:[["运营人员","查看预警并处置"],["计划员","基于预测调整计划"],["管理人员","风险全局把控"]],
+ modules:[["数据接入","业务指标时序数据接入"],["时序预测","AI模型预测未来趋势"],["风险预警","超阈值自动预警"],["根因分析","异常原因定位"],["预警处置","闭环跟踪与销项"]],
+ params:[
+  {id:"win",label:"预测窗口",type:"select",options:["7天","14天","30天"],def:"7天"},
+  {id:"th",label:"预警阈值",type:"slider",min:50,max:95,step:1,unit:"",def:70,hint:"超过阈值触发预警"},
+  {id:"sens",label:"预警灵敏度",type:"slider",min:0.5,max:1.5,step:0.1,unit:"",def:1,hint:"灵敏度越高预警越早越多"}
+ ],
+ compute:function(p){
+  var win={7:1,14:1.6,30:2.4}[p.win]||1;
+  var cnt=Math.max(1, Math.round((p.th-50)*0.15*win*p.sens));
+  var acc=Math.min(98, 80 + p.sens*8);
+  var lead=Math.round(win*2.5*p.sens);
+  return {metrics:[{k:"预计预警",v:cnt+" 次",trend:"flat"},{k:"预测准确率",v:acc.toFixed(0)+"%",trend:"up"},{k:"平均提前期",v:lead+" 天",trend:"up"},{k:"监控指标",v:win+" 个",trend:"flat"}], series:noiseSeries(24, p.th-6, 8, 0, 100), status: acc<80?"预警":"运行正常"};
+ }
+},
+schedule:{name:"智能排产系统", desc:"多约束条件下的智能排产与制造资源统筹",
+ roles:[["计划员","排产与插单调整"],["车间主任","监控执行进度"],["调度员","资源冲突协调"]],
+ modules:[["订单管理","订单与交期管理"],["智能排产","APS算法自动生成排程"],["插单重排","紧急插单动态重排"],["资源统筹","产能/设备/人员统筹"],["进度看板","执行进度实时可视"]],
+ params:[
+  {id:"lines",label:"产线数量",type:"slider",min:2,max:8,step:1,unit:"条",def:4,hint:"可用产线数"},
+  {id:"batch",label:"订单批量",type:"slider",min:10,max:100,step:10,unit:"件/批",def:40,hint:"平均每批订单量"},
+  {id:"switch",label:"换产时间",type:"slider",min:5,max:60,step:5,unit:"分",def:20,hint:"切换产品所需时间"}
+ ],
+ compute:function(p){
+  var util=Math.min(96, 55 + p.lines*4 + p.batch*0.2);
+  var due=Math.min(99.9, 70 + p.lines*2.5 + (60-p.switch)*0.3);
+  var lead=Math.max(1, Math.round(12 - p.lines*0.8 + p.switch*0.08));
+  return {metrics:[{k:"准时交付率",v:due.toFixed(1)+"%",trend:"up"},{k:"设备利用率",v:util.toFixed(0)+"%",trend:"up"},{k:"平均交期",v:lead+" 天",trend:"down"},{k:"并行订单",v:(p.batch*p.lines)+" 件",trend:"up"}], series:noiseSeries(24, util, 6, 0, 100), status: due>90?"运行正常":"预警"};
+ }
+},
+trace:{name:"质量追溯系统", desc:"产品全生命周期追溯与验真系统",
+ roles:[["质检员","扫码录入与追溯"],["消费者","扫码验真"],["管理人员","渠道与防伪管控"]],
+ modules:[["一物一码","产品唯一身份赋码"],["过程采集","生产工序数据关联"],["扫码验真","终端扫码验真"],["渠道管控","窜货与促销核销管控"],["追溯查询","全链路溯源查询"]],
+ params:[
+  {id:"gran",label:"追溯颗粒度",type:"select",options:["批次级","单件级","工序级"],def:"单件级"},
+  {id:"batch",label:"批次规模",type:"slider",min:100,max:10000,step:100,unit:"件",def:2000}
+ ],
+ compute:function(p){
+  var gran={批次级:88,单件级:99,工序级:99.9}[p.gran]||99;
+  var q=Math.max(0.1, 5 - Math.log10(p.batch)*0.6);
+  return {metrics:[{k:"追溯完整率",v:gran+"%",trend:"up"},{k:"查询耗时",v:q.toFixed(2)+" 秒",trend:"down"},{k:"覆盖节点",v:(p.gran==='工序级'?'全部工序':'全链路'),trend:"flat"},{k:"批次规模",v:p.batch+" 件",trend:"flat"}], series:noiseSeries(24, gran, 1.5, 0, 100), status:"运行正常"};
+ }
+},
+pricing:{name:"智能定价系统", desc:"基于供需与品级的实时动态定价系统",
+ roles:[["供应商","提交货源与查看报价"],["定价员","监控价格曲线"],["财务","结算与对账"]],
+ modules:[["行情采集","市场行情实时接入"],["品级评估","纯度/品级自动评估"],["动态定价","算法生成实时价格"],["结算管理","自动结算与付款"],["价格发布","价格多渠道发布"]],
+ params:[
+  {id:"f",label:"定价浮动系数",type:"slider",min:0.9,max:1.1,step:0.01,unit:"",def:1,hint:"相对基准价的浮动"},
+  {id:"cycle",label:"结算周期",type:"select",options:["T+0","T+1","T+3"],def:"T+1"}
+ ],
+ compute:function(p){
+  var base=68000;
+  var price=Math.round(base*p.f);
+  var vol=Math.round(120 + (1.1-p.f)*400 + (p.cycle==='T+0'?40:0));
+  var margin=Math.max(3, 12 - (p.f-0.9)*40);
+  return {metrics:[{k:"实时单价",v:"¥"+price.toLocaleString(),trend:"flat"},{k:"预计成交量",v:vol+" 吨",trend:"up"},{k:"毛利率",v:margin.toFixed(1)+"%",trend:"up"},{k:"结算周期",v:p.cycle,trend:"flat"}], series:noiseSeries(24, price, 400, 0, 100000), status:"运行正常"};
+ }
+},
+multiagent:{name:"多智能体协同系统", desc:"多智能体协同完成复杂业务任务的系统",
+ roles:[["业务人员","提交任务并查看结果"],["运维人员","监控智能体状态"],["管理员","配置智能体流程"]],
+ modules:[["任务解析","智能体解析任务意图"],["智能体编排","多智能体流程编排"],["协同执行","智能体并行/串行协同"],["结果汇总","多智能体输出汇总"],["过程日志","全流程可追踪日志"]],
+ params:[
+  {id:"n",label:"智能体数量",type:"slider",min:2,max:6,step:1,unit:"个",def:3},
+  {id:"conc",label:"并发度",type:"slider",min:1,max:10,step:1,unit:"",def:4}
+ ],
+ compute:function(p){
+  var t=Math.max(2, 30 - p.n*2 - p.conc*1.5);
+  var done=Math.min(99.5, 80 + p.conc*1.8);
+  var thru=Math.round(p.conc*8);
+  return {metrics:[{k:"平均处理时长",v:t.toFixed(1)+" 秒",trend:"down"},{k:"任务完成率",v:done.toFixed(1)+"%",trend:"up"},{k:"吞吐",v:thru+" 单/分",trend:"up"},{k:"在线智能体",v:p.n+" 个",trend:"flat"}], series:noiseSeries(24, t, 3, 0, 60), status:"运行正常"};
+ }
+},
+ai4s:{name:"AI研发设计系统", desc:"AI驱动的分子/酶设计与高通量筛选系统",
+ roles:[["研发人员","设定目标与查看候选"],["实验员","执行高通量验证"],["主管","评估研发效率"]],
+ modules:[["靶点/目标设定","定义设计与优化目标"],["AI虚拟筛选","AI预测活性与稳定性"],["排序推荐","候选优先级排序"],["高通量验证","实验数据回流"],["知识沉淀","结果入库与复用"]],
+ params:[
+  {id:"lib",label:"候选库规模",type:"select",options:["10万","100万","1000万"],def:"100万"},
+  {id:"round",label:"筛选轮数",type:"slider",min:1,max:4,step:1,unit:"轮",def:2}
+ ],
+ compute:function(p){
+  var lib={10:100000,100:1000000,1000:10000000}[p.lib.replace("万","")]||1000000;
+  var left=lib;
+  for(var i=0;i<p.round;i++){ left=Math.round(left*0.1); }
+  var rate=Math.min(99, 60 + p.round*10);
+  var cyc=Math.max(1, 30 - p.round*5);
+  return {metrics:[{k:"剩余候选",v:left.toLocaleString(),trend:"down"},{k:"有效突变检出",v:rate+"%",trend:"up"},{k:"单轮周期",v:cyc+" 天",trend:"down"},{k:"候选库",v:p.lib,trend:"flat"}], series:noiseSeries(24, rate, 5, 0, 100), status:"运行正常"};
+ }
+},
+doc:{name:"智能文档处理系统", desc:"文档条款比对与结构化文档自动生成系统",
+ roles:[["文档专员","上传文件并复核"],["工程师","复核比对结果"],["质量/审核","会签与归档"]],
+ modules:[["文档解析","多格式文档自动解析"],["条款比对","新旧版本差异比对"],["引用核验","引用表单有效性核验"],["结构化生成","检测卡/报告自动生成"],["会签流程","多部门在线会签"]],
+ params:[
+  {id:"sens",label:"比对敏感度",type:"slider",min:0.5,max:1,step:0.05,unit:"",def:0.8},
+  {id:"size",label:"文件规模",type:"slider",min:10,max:200,step:10,unit:"页",def:60}
+ ],
+ compute:function(p){
+  var t=Math.max(5, p.size*0.45);
+  var diff=Math.max(1, Math.round(p.size*0.06*p.sens));
+  var acc=Math.min(99.5, 88 + p.sens*12);
+  return {metrics:[{k:"比对耗时",v:t.toFixed(0)+" 秒",trend:"down"},{k:"检出差异",v:diff+" 处",trend:"flat"},{k:"比对准确率",v:acc.toFixed(1)+"%",trend:"up"},{k:"文件规模",v:p.size+" 页",trend:"flat"}], series:noiseSeries(24, acc, 2, 0, 100), status:"运行正常"};
+ }
+},
+digitaltwin:{name:"数字孪生系统", desc:"物理产线与数字模型的实时映射与仿真系统",
+ roles:[["工艺工程师","基于仿真优化工艺"],["设备管理员","监控设备健康"],["生产经理","全局可视化决策"]],
+ modules:[["数据采集","设备/工艺数据实时采集"],["模型构建","物理系统数字建模"],["实时映射","虚实状态实时同步"],["仿真推演","方案仿真与优化"],["告警联动","异常告警与联动"]],
+ params:[
+  {id:"step",label:"仿真步长",type:"slider",min:0.1,max:2,step:0.1,unit:"秒",def:0.5},
+  {id:"freq",label:"采集频率",type:"slider",min:1,max:50,step:1,unit:"Hz",def:10}
+ ],
+ compute:function(p){
+  var sync=Math.min(99.9, 85 + p.freq*0.25);
+  var lat=Math.max(1, 30 - p.freq*0.4);
+  var acc=Math.min(99, 90 + (2-p.step)*4);
+  return {metrics:[{k:"模型同步率",v:sync.toFixed(1)+"%",trend:"up"},{k:"映射延迟",v:lat.toFixed(0)+" ms",trend:"down"},{k:"仿真精度",v:acc.toFixed(1)+"%",trend:"up"},{k:"采集频率",v:p.freq+" Hz",trend:"flat"}], series:noiseSeries(24, sync, 2, 0, 100), status:"运行正常"};
+ }
+}
+};
+﻿
+/* ============ 需求文档（PRD） ============ */
+function renderPRD(c, cfg, def){
+  var box=document.createElement('div'); box.className='prd';
+  var meta='<div class="prdmeta"><span class="pm">📌 '+esc(c.name)+'</span><span class="pm">申报单位：'+esc(c.company)+'</span><span class="pm">行业：'+esc(c.industry)+'</span><span class="pm">区域：'+esc(c.region)+'</span><span class="pm">系统：'+esc(def.name)+'</span></div>';
+  var kpis='<div class="syskpi">'+(c.metrics||[]).map(function(m){ var p=parseMetric(m); return '<div class="sysk"><div class="sv">'+esc(p.v)+'</div><div class="sk">'+esc(p.k)+'</div></div>'; }).join('')+'</div>';
+  var roles='<table class="prdtable"><tr><th>角色</th><th>职责</th></tr>'+def.roles.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('')+'</table>';
+  var mods='<table class="prdtable"><tr><th style="width:28%">功能模块</th><th>功能说明</th></tr>'+def.modules.map(function(m){ return '<tr><td><b>'+esc(m[0])+'</b></td><td>'+esc(m[1])+'</td></tr>'; }).join('')+'</table>';
+  var params='<table class="prdtable"><tr><th>参数</th><th>类型</th><th>范围/选项</th><th>默认</th><th>说明</th></tr>'+def.params.map(function(p){
+    var range = p.type==='slider' ? (p.min+' ~ '+p.max+(p.unit?(' '+p.unit):'')) : p.options.join(' / ');
+    return '<tr><td><b>'+esc(p.label)+'</b></td><td>'+(p.type==='slider'?'滑动调节':'下拉选择')+'</td><td>'+esc(range)+'</td><td>'+esc(String(p.def))+(!p.def&&p.def!==0?'':p.unit?' '+p.unit:'')+'</td><td>'+esc(p.hint||'')+'</td></tr>';
+  }).join('')+'</table>';
+  var stack='<div class="dchips">'+(c.stack||[]).map(function(s){ return '<span class="dchip">'+esc(s)+'</span>'; }).join('')+'</div>';
+  var accept='<ul class="prdul"><li>核心指标达成：'+(c.metrics||[]).map(function(m){return esc(m);}).join('、')+'</li><li>支持 7×24 小时稳定运行，关键操作有日志可审计</li><li>关键参数可配置、可调、可回放</li><li>数据全链路可追溯，支持与 MES/ERP 等现有系统集成</li><li>提供异常告警与人工复核闭环流程</li></ul>';
+  box.innerHTML =
+    '<div class="prd-title">'+esc(def.name)+' · 产品需求文档（PRD）</div>' +
+    meta +
+    '<h3>一、建设背景与痛点</h3><p>'+esc(c.pain)+'</p>' +
+    '<h3>二、建设目标</h3><p>'+esc(c.benefit)+'</p>' + kpis +
+    '<h3>三、用户与角色</h3>'+roles +
+    '<h3>四、功能需求</h3>'+mods +
+    '<h3>五、关键可调参数</h3>'+params +
+    '<h3>六、技术方案要点</h3><p>'+esc(c.solution)+'</p>'+stack +
+    '<h3>七、验收标准</h3>'+accept;
+  return box;
+}
+
+/* ============ 参数配置面板 ============ */
+function buildParamPanel(def, pstate, onchange){
+  var box=document.createElement('div'); box.className='params';
+  def.params.forEach(function(p){
+    var row=document.createElement('div'); row.className='prow';
+    var info=document.createElement('div'); info.className='pinfo';
+    info.innerHTML='<div class="plabel">'+esc(p.label)+'</div><div class="phint">'+esc(p.hint||'')+'</div>';
+    row.appendChild(info);
+    var ctlWrap=document.createElement('div'); ctlWrap.className='pctl';
+    var valDisp;
+    if(p.type==='slider'){
+      var r=document.createElement('input'); r.type='range'; r.min=p.min; r.max=p.max; r.step=p.step; r.value=pstate[p.id]; r.className='pslider';
+      valDisp=document.createElement('span'); valDisp.className='pval'; valDisp.textContent=pstate[p.id]+(p.unit||'');
+      r.addEventListener('input', function(){ pstate[p.id]=parseFloat(r.value); valDisp.textContent=r.value+(p.unit||''); onchange(); });
+      ctlWrap.appendChild(r); ctlWrap.appendChild(valDisp);
+    } else {
+      var s=document.createElement('select'); s.className='pselect';
+      p.options.forEach(function(o){ var op=document.createElement('option'); op.textContent=o; op.value=o; if(o===p.def)op.selected=true; s.appendChild(op); });
+      s.addEventListener('change', function(){ pstate[p.id]=s.value; onchange(); });
+      ctlWrap.appendChild(s);
+    }
+    row.appendChild(ctlWrap);
+    box.appendChild(row);
+  });
+  return box;
+}
+
+/* ============ 运行监控面板 ============ */
+function buildMonitor(def, cfg){
+  var root=document.createElement('div'); root.className='monitor';
+  var kpi=document.createElement('div'); kpi.className='syskpi mon-kpi';
+  var chart=document.createElement('div'); chart.className='pchart';
+  var status=document.createElement('div'); status.className='mon-status';
+  root.appendChild(kpi); root.appendChild(chart); root.appendChild(status);
+  function update(ps){
+    var res=def.compute(ps);
+    kpi.innerHTML = res.metrics.map(function(m){
+      var arrow = m.trend==='up'?'<span class="tup">↑</span>':(m.trend==='down'?'<span class="tdown">↓</span>':'');
+      return '<div class="sysk"><div class="sv">'+esc(m.v)+' '+arrow+'</div><div class="sk">'+esc(m.k)+'</div></div>';
+    }).join('');
+    var min=Math.min.apply(null,res.series), max=Math.max.apply(null,res.series);
+    var pad=(max-min)*0.25||1;
+    chart.innerHTML = lineChart(res.series, {min:Math.max(0,min-pad), max:max+pad, h:120});
+    var warn = res.status==='预警';
+    status.innerHTML = '<span class="live"><span class="livedot"></span>'+(warn?'<span style="color:#b45309">⚠ '+esc(res.status)+'</span>':'<span style="color:#15803d">● '+esc(res.status)+'</span>')+'</span><span class="stnote">参数实时驱动仿真 · 调整左侧参数立即生效</span>';
+    status.className='mon-status '+(warn?'warn':'');
+  }
+  return {root:root, update:update};
+}
+
+/* ============ 数据报表面板 ============ */
+function buildReport(cfg, c, def){
+  var box=document.createElement('div'); box.className='reportpanel';
+  var head=document.createElement('div'); head.className='rectitle'; head.textContent='📊 运行数据报表（模拟）';
+  box.appendChild(head);
+  box.appendChild(buildRecords(cfg, c));
+  var sum=document.createElement('div'); sum.className='dnote'; sum.textContent='说明：以上为按当前参数实时生成的模拟报表，供演示参考。';
+  box.appendChild(sum);
+  return box;
+}
+
+/* ============ 应用系统（整机） ============ */
+function buildSystemApp(c){
+  var cfg=c.demo, def=SYS_DEF[cfg.type];
+  if(!def){ def=SYS_DEF.vision; }
+  var pstate={}; def.params.forEach(function(p){ pstate[p.id]=p.def; });
+
+  var app=document.createElement('div'); app.className='sysapp';
+  var head=document.createElement('div'); head.className='sysapp-head';
+  head.innerHTML='<span class="saicon">🖥️</span><div class="satitles"><div class="saname">'+esc(def.name)+'</div><div class="sasub">'+esc(c.name)+'</div></div><span class="live"><span class="livedot"></span>LIVE</span><span class="clock">--:--:--</span>';
+  app.appendChild(head);
+  var clk=head.querySelector('.clock');
+  function tick(){ clk.textContent=ts(); }
+  tick(); setInterval(tick,1000);
+
+  var tbar=document.createElement('div'); tbar.className='sysapp-tabs';
+  var defs=[['prd','📄 需求文档'],['param','🎛️ 参数配置'],['mon','📈 运行监控'],['rep','🗂️ 数据报表']];
+  var btns=[];
+  defs.forEach(function(d){
+    var b=document.createElement('button'); b.className='stab'; b.setAttribute('data-k',d[0]); b.innerHTML=d[1];
+    tbar.appendChild(b); btns.push(b);
+  });
+  app.appendChild(tbar);
+
+  var panels=[];
+  var pPRD=renderPRD(c,cfg,def);
+  var pParam=buildParamPanel(def,pstate,onParamChange);
+  var mon=buildMonitor(def,cfg);
+  var pRep=buildReport(cfg,c,def);
+  panels.push(pPRD); panels.push(pParam); panels.push(mon.root); panels.push(pRep);
+
+  var body=document.createElement('div'); body.className='sysapp-body';
+  panels.forEach(function(p,i){ var w=document.createElement('div'); w.className='spanel'; w.style.display=i===0?'block':'none'; w.appendChild(p); body.appendChild(w); });
+  app.appendChild(body);
+
+  function onParamChange(){ mon.update(pstate); }
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var k=b.getAttribute('data-k');
+      var idx={prd:0,param:1,mon:2,rep:3}[k];
+      panels.forEach(function(p,i){ body.children[i].style.display = i===idx?'block':'none'; });
+    });
+  });
+  btns[0].classList.add('on');
+  mon.update(pstate);
+  return app;
+}
+
+/* ============ 应用系统视图（独立导航栏） ============ */
+var SYSTEMS_VIEW = null;
+function openSystemsView(initialId){
+  if(!SYSTEMS_VIEW) SYSTEMS_VIEW = buildSystemsView();
+  SYSTEMS_VIEW.classList.add('open');
+  document.body.style.overflow='hidden';
+  if(initialId){ selectSystem(initialId); }
+  else { selectSystem(CASES[0].id); }
+}
+function closeSystemsView(){
+  if(SYSTEMS_VIEW) SYSTEMS_VIEW.classList.remove('open');
+  document.body.style.overflow='';
+}
+function selectSystem(id){
+  if(!SYSTEMS_VIEW) return;
+  var main=SYSTEMS_VIEW.querySelector('.svmain');
+  var items=SYSTEMS_VIEW.querySelectorAll('.svitem');
+  items.forEach(function(it){ it.classList.remove('on'); if(it.getAttribute('data-id')==String(id)) it.classList.add('on'); });
+  var c=null; CASES.forEach(function(x){ if(x.id===id) c=x; });
+  if(!c) return;
+  main.innerHTML='';
+  main.appendChild(buildSystemApp(c));
+  SYSTEMS_VIEW.querySelector('.svsearch').value='';
+  var sb=SYSTEMS_VIEW.querySelector('.svsidebar');
+  if(sb) sb.classList.remove('open');
+  main.scrollTop=0;
+}
+function buildSystemsView(){
+  var v=document.createElement('div'); v.className='sysview'; v.id='sysview';
+
+  // 顶部导航
+  var top=document.createElement('div'); top.className='svtop';
+  top.innerHTML='<button class="svback" id="svback">← 返回</button><div class="svtitle">📦 31 个应用系统 · 独立导航</div><div class="svsearchwrap"><span class="ic">🔍</span><input class="svsearch" id="svsearch" placeholder="搜索系统 / 企业…"><button class="svmenu" id="svmenu">☰</button></div>';
+  v.appendChild(top);
+
+  var body=document.createElement('div'); body.className='svbody';
+  var sidebar=document.createElement('div'); sidebar.className='svsidebar';
+  var main=document.createElement('div'); main.className='svmain';
+  body.appendChild(sidebar); body.appendChild(main);
+  v.appendChild(body);
+
+  // 侧边导航（按技术大类分组）
+  function buildSidebar(filter){
+    sidebar.innerHTML='';
+    var groups={};
+    CASES.forEach(function(c){
+      var g=c.category||'其他';
+      if(filter && (c.name+c.company+c.industry).toLowerCase().indexOf(filter)<0) return;
+      (groups[g]=groups[g]||[]).push(c);
+    });
+    Object.keys(groups).forEach(function(g){
+      var gh=document.createElement('div'); gh.className='svgroup'; gh.textContent=g+'（'+groups[g].length+'）';
+      sidebar.appendChild(gh);
+      groups[g].forEach(function(c){
+        var it=document.createElement('div'); it.className='svitem'; it.setAttribute('data-id',c.id);
+        it.innerHTML='<span class="svidx">'+String(c.id).padStart(2,'0')+'</span><span class="svname">'+esc(c.name)+'</span>';
+        it.addEventListener('click', function(){ selectSystem(c.id); });
+        sidebar.appendChild(it);
+      });
+    });
+    if(!Object.keys(groups).length){ sidebar.innerHTML='<div class="svempty">无匹配系统</div>'; }
+  }
+  buildSidebar('');
+
+  // 搜索
+  var search=top.querySelector('.svsearch');
+  search.addEventListener('input', function(){ buildSidebar(search.value.trim().toLowerCase()); });
+  // 返回/菜单
+  top.querySelector('.svback').addEventListener('click', closeSystemsView);
+  top.querySelector('.svmenu').addEventListener('click', function(){ sidebar.classList.toggle('open'); });
+
+  document.body.appendChild(v);
+  return v;
+}
+
+
+// ---------- Boot ----------
   function boot(){
     renderStats();
     renderRegionChart(); renderTechChart(); renderIndustryChart();
