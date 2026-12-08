@@ -390,6 +390,32 @@ main{max-width:1240px;margin:0 auto;padding:26px 22px 80px}
   .pctl{width:100%}
 }
 
+
+/* ===== 增强：仪表盘/告警流/预设/导出 ===== */
+.hstat{font-size:11px;color:rgba(255,255,255,.82);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.gauges{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0}
+.gauge{position:relative;text-align:center}
+.gauge .gv{font-size:20px;font-weight:900;color:var(--ink);margin-top:-8px}
+.gauge .gv .gu{font-size:11px;color:var(--sub);font-weight:600}
+.gauge .gl{font-size:11px;color:var(--sub);margin-top:2px}
+.chartlegend{display:flex;flex-wrap:wrap;gap:14px;margin:8px 2px 0}
+.chartlegend .lg{font-size:11.5px;color:var(--sub);display:inline-flex;align-items:center;gap:5px}
+.chartlegend .lg i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.monctl{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.alertlog{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcfe;margin-top:14px}
+.aloglist{max-height:220px;overflow-y:auto;margin-top:6px;font-size:12px}
+.logline{display:flex;gap:10px;padding:4px 6px;border-bottom:1px dashed #eef1f8;color:#334155}
+.logline .lt{color:var(--sub);font-family:Consolas,monospace;flex-shrink:0}
+.logline.ok{color:#15803d}
+.logline.warn{color:#b45309}
+.logline.info{color:#334155}
+.prdtoolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.prdinner{margin-top:4px}
+.presetbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:var(--sub)}
+.presetnote{font-size:12px;font-weight:700;color:var(--green)}
+.paramwrap{margin-top:0}
+.reptoolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+
 /* ===== Footer ===== */
 footer{max-width:1240px;margin:0 auto;padding:0 22px 50px}
 footer .fbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:12px;color:var(--sub);line-height:1.8}
@@ -1789,22 +1815,85 @@ digitaltwin:{name:"数字孪生系统", desc:"物理产线与数字模型的实�
 }
 };
 ﻿
-/* ============ 需求文档（PRD） ============ */
+
+﻿/* ============ 需求文档（PRD）· 增强 ============ */
+function parsePct(v){ if(typeof v!=='string') return null; var m=v.match(/(\d+(?:\.\d+)?)\s*%/); return m?parseFloat(m[1]):null; }
+function avgArr(a){ var s=0; for(var i=0;i<a.length;i++)s+=a[i]; return a.length? s/a.length : 0; }
+function movingAvg(a,w){ var out=[]; for(var i=0;i<a.length;i++){ var s=0,c=0; for(var j=Math.max(0,i-w+1);j<=i;j++){s+=a[j];c++;} out.push(+(s/c).toFixed(1)); } return out; }
+function gaugeSVG(pct,label,color){
+  var c=Math.max(0,Math.min(100,pct));
+  var L=Math.PI*45;
+  var col=color||(c>85?'#10b981':c>60?'#f59e0b':'#e11d48');
+  return '<div class="gauge"><svg viewBox="0 0 120 74" width="118" height="72">'+
+    '<path d="M 15 62 A 45 45 0 0 1 105 62" fill="none" stroke="#e8edf5" stroke-width="11" stroke-linecap="round"/>'+
+    '<path d="M 15 62 A 45 45 0 0 1 105 62" fill="none" stroke="'+col+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+(c/100*L).toFixed(1)+' '+L.toFixed(1)+'"/>'+
+    '</svg><div class="gv">'+Math.round(c)+'<span class="gu">%</span></div><div class="gl">'+label+'</div></div>';
+}
+function multiLineChart(seriesList,o){
+  o=o||{}; var h=o.h||150, w=o.w||300;
+  var all=[].concat.apply([],seriesList.map(function(s){return s.data;}));
+  var min=Math.min.apply(null,all), max=Math.max.apply(null,all);
+  var pad=(max-min)*0.16||1;
+  min=Math.max(0,min-pad); max=max+pad;
+  var inner='<line x1="0" y1="'+(h-5)+'" x2="300" y2="'+(h-5)+'" stroke="#eef1f8" stroke-width="1"/>';
+  seriesList.forEach(function(s){
+    var n=s.data.length;
+    var pts=s.data.map(function(v,i){ var x=5+(w-10)*(i/(n-1)); var y=h-5-(h-10)*(v-min)/(max-min); return x.toFixed(1)+','+y.toFixed(1); }).join(' ');
+    var dash=s.dash?' stroke-dasharray="6 5"':'';
+    inner+='<polyline points="'+pts+'" fill="none" stroke="'+s.color+'" stroke-width="2"'+dash+'/>';
+  });
+  return chartWrap(inner,h);
+}
+function downloadBlob(filename, content, mime){
+  var blob=new Blob(['\ufeff'+content],{type:mime||'application/octet-stream'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); },300);
+}
+function printHTML(title, html){
+  var ifr=document.createElement('iframe'); ifr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(ifr);
+  var doc=ifr.contentWindow.document;
+  doc.open(); doc.write('<html><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:PingFang SC,Microsoft YaHei,sans-serif;line-height:1.8;color:#1f2937;padding:24px}h1{font-size:20px}h2{font-size:16px;color:#1d4ed8;margin-top:18px}p{font-size:13px}table{border-collapse:collapse;width:100%;font-size:12px;margin:6px 0}th,td{border:1px solid #d8dee9;padding:6px 8px;text-align:left}th{background:#f4f6fb}</style></head><body>'+html+'</body></html>');
+  doc.close();
+  setTimeout(function(){ ifr.contentWindow.focus(); ifr.contentWindow.print(); setTimeout(function(){ document.body.removeChild(ifr); },1000); },300);
+}
+function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); }
+  else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+}
+function prdDocHTML(c,cfg,def){
+  var title=esc(def.name)+' · 产品需求文档（PRD）';
+  var meta='<p><b>'+esc(c.name)+'</b> ｜ 申报单位：'+esc(c.company)+' ｜ 行业：'+esc(c.industry)+' ｜ 区域：'+esc(c.region)+'</p>';
+  var roles='<table><tr><th>角色</th><th>职责</th></tr>'+def.roles.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>';
+  var mods='<table><tr><th>功能模块</th><th>功能说明</th></tr>'+def.modules.map(function(m){return '<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td></tr>';}).join('')+'</table>';
+  var params='<table><tr><th>参数</th><th>类型</th><th>范围</th><th>默认</th><th>说明</th></tr>'+def.params.map(function(p){var range=p.type==='slider'?(p.min+'~'+p.max+(p.unit?' '+p.unit:'')):p.options.join('/');return '<tr><td>'+esc(p.label)+'</td><td>'+(p.type==='slider'?'滑动':'下拉')+'</td><td>'+esc(range)+'</td><td>'+esc(String(p.def))+'</td><td>'+esc(p.hint||'')+'</td></tr>';}).join('')+'</table>';
+  return '<h1>'+esc(title)+'</h1>'+meta+
+    '<h2>一、建设背景与痛点</h2><p>'+esc(c.pain)+'</p>'+
+    '<h2>二、建设目标</h2><p>'+esc(c.benefit)+'</p>'+
+    '<h2>三、用户与角色</h2>'+roles+
+    '<h2>四、功能需求</h2>'+mods+
+    '<h2>五、关键可调参数</h2>'+params+
+    '<h2>六、技术方案要点</h2><p>'+esc(c.solution)+'</p>'+
+    '<h2>七、验收标准</h2><p>核心指标达成：'+(c.metrics||[]).map(function(m){return esc(m);}).join('、')+'；支持7×24稳定运行；关键参数可配置可调可回放；数据全链路可追溯；异常告警与人工复核闭环。</p>';
+}
 function renderPRD(c, cfg, def){
   var box=document.createElement('div'); box.className='prd';
+  var bar=document.createElement('div'); bar.className='prdtoolbar';
+  bar.innerHTML='<button class="dbtn dmini" data-prd="word">📄 导出 Word</button><button class="dbtn ghost dmini" data-prd="pdf">🖨️ 导出 PDF</button><button class="dbtn ghost dmini" data-prd="copy">📋 复制文本</button><span class="stnote">导出的 PRD 含全部章节</span>';
+  box.appendChild(bar);
+
   var meta='<div class="prdmeta"><span class="pm">📌 '+esc(c.name)+'</span><span class="pm">申报单位：'+esc(c.company)+'</span><span class="pm">行业：'+esc(c.industry)+'</span><span class="pm">区域：'+esc(c.region)+'</span><span class="pm">系统：'+esc(def.name)+'</span></div>';
   var kpis='<div class="syskpi">'+(c.metrics||[]).map(function(m){ var p=parseMetric(m); return '<div class="sysk"><div class="sv">'+esc(p.v)+'</div><div class="sk">'+esc(p.k)+'</div></div>'; }).join('')+'</div>';
   var roles='<table class="prdtable"><tr><th>角色</th><th>职责</th></tr>'+def.roles.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('')+'</table>';
   var mods='<table class="prdtable"><tr><th style="width:28%">功能模块</th><th>功能说明</th></tr>'+def.modules.map(function(m){ return '<tr><td><b>'+esc(m[0])+'</b></td><td>'+esc(m[1])+'</td></tr>'; }).join('')+'</table>';
   var params='<table class="prdtable"><tr><th>参数</th><th>类型</th><th>范围/选项</th><th>默认</th><th>说明</th></tr>'+def.params.map(function(p){
     var range = p.type==='slider' ? (p.min+' ~ '+p.max+(p.unit?(' '+p.unit):'')) : p.options.join(' / ');
-    return '<tr><td><b>'+esc(p.label)+'</b></td><td>'+(p.type==='slider'?'滑动调节':'下拉选择')+'</td><td>'+esc(range)+'</td><td>'+esc(String(p.def))+(!p.def&&p.def!==0?'':p.unit?' '+p.unit:'')+'</td><td>'+esc(p.hint||'')+'</td></tr>';
+    return '<tr><td><b>'+esc(p.label)+'</b></td><td>'+(p.type==='slider'?'滑动调节':'下拉选择')+'</td><td>'+esc(range)+'</td><td>'+esc(String(p.def))+'</td><td>'+esc(p.hint||'')+'</td></tr>';
   }).join('')+'</table>';
   var stack='<div class="dchips">'+(c.stack||[]).map(function(s){ return '<span class="dchip">'+esc(s)+'</span>'; }).join('')+'</div>';
   var accept='<ul class="prdul"><li>核心指标达成：'+(c.metrics||[]).map(function(m){return esc(m);}).join('、')+'</li><li>支持 7×24 小时稳定运行，关键操作有日志可审计</li><li>关键参数可配置、可调、可回放</li><li>数据全链路可追溯，支持与 MES/ERP 等现有系统集成</li><li>提供异常告警与人工复核闭环流程</li></ul>';
-  box.innerHTML =
-    '<div class="prd-title">'+esc(def.name)+' · 产品需求文档（PRD）</div>' +
-    meta +
+  var content='<div class="prd-title">'+esc(def.name)+' · 产品需求文档（PRD）</div>' + meta +
     '<h3>一、建设背景与痛点</h3><p>'+esc(c.pain)+'</p>' +
     '<h3>二、建设目标</h3><p>'+esc(c.benefit)+'</p>' + kpis +
     '<h3>三、用户与角色</h3>'+roles +
@@ -1812,67 +1901,195 @@ function renderPRD(c, cfg, def){
     '<h3>五、关键可调参数</h3>'+params +
     '<h3>六、技术方案要点</h3><p>'+esc(c.solution)+'</p>'+stack +
     '<h3>七、验收标准</h3>'+accept;
-  return box;
-}
+  var inner=document.createElement('div'); inner.className='prdinner'; inner.innerHTML=content;
+  box.appendChild(inner);
 
-/* ============ 参数配置面板 ============ */
-function buildParamPanel(def, pstate, onchange){
-  var box=document.createElement('div'); box.className='params';
-  def.params.forEach(function(p){
-    var row=document.createElement('div'); row.className='prow';
-    var info=document.createElement('div'); info.className='pinfo';
-    info.innerHTML='<div class="plabel">'+esc(p.label)+'</div><div class="phint">'+esc(p.hint||'')+'</div>';
-    row.appendChild(info);
-    var ctlWrap=document.createElement('div'); ctlWrap.className='pctl';
-    var valDisp;
-    if(p.type==='slider'){
-      var r=document.createElement('input'); r.type='range'; r.min=p.min; r.max=p.max; r.step=p.step; r.value=pstate[p.id]; r.className='pslider';
-      valDisp=document.createElement('span'); valDisp.className='pval'; valDisp.textContent=pstate[p.id]+(p.unit||'');
-      r.addEventListener('input', function(){ pstate[p.id]=parseFloat(r.value); valDisp.textContent=r.value+(p.unit||''); onchange(); });
-      ctlWrap.appendChild(r); ctlWrap.appendChild(valDisp);
-    } else {
-      var s=document.createElement('select'); s.className='pselect';
-      p.options.forEach(function(o){ var op=document.createElement('option'); op.textContent=o; op.value=o; if(o===p.def)op.selected=true; s.appendChild(op); });
-      s.addEventListener('change', function(){ pstate[p.id]=s.value; onchange(); });
-      ctlWrap.appendChild(s);
-    }
-    row.appendChild(ctlWrap);
-    box.appendChild(row);
+  bar.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k=b.getAttribute('data-prd');
+      if(k==='word'){ downloadBlob(c.id+'-'+def.name+'-PRD.doc', prdDocHTML(c,cfg,def), 'application/msword'); }
+      else if(k==='pdf'){ printHTML(def.name+'·PRD', prdDocHTML(c,cfg,def)); }
+      else if(k==='copy'){ copyText(inner.innerText); b.textContent='✅ 已复制'; setTimeout(function(){ b.textContent='📋 复制文本'; },1500); }
+    });
   });
   return box;
 }
 
-/* ============ 运行监控面板 ============ */
-function buildMonitor(def, cfg){
+/* ============ 预设方案 ============ */
+var PRESETS = {
+vision:[{name:"标准方案",values:{th:0.85,speed:5,std:"标准"}},{name:"高检出方案",values:{th:0.95,speed:6,std:"严格"}},{name:"高速方案",values:{th:0.72,speed:9,std:"宽松"}}],
+match:[{name:"标准方案",values:{th:85,scope:"全市"}},{name:"精准优先",values:{th:90,scope:"全市"}},{name:"广覆盖",values:{th:70,scope:"全国"}}],
+chat:[{name:"标准方案",values:{kb:461,conf:0.8}},{name:"高质量回答",values:{kb:2000,conf:0.9}},{name:"极速响应",values:{kb:300,conf:0.6}}],
+process:[{name:"标准方案",values:{sp:56,kp:0.8,dist:12}},{name:"快速收敛",values:{sp:56,kp:1.5,dist:12}},{name:"抗扰优先",values:{sp:56,kp:0.5,dist:30}}],
+forecast:[{name:"标准方案",values:{win:"7天",th:70,sens:1}},{name:"长期预测",values:{win:"30天",th:70,sens:1.2}},{name:"精准预警",values:{win:"7天",th:85,sens:0.8}}],
+schedule:[{name:"标准方案",values:{lines:4,batch:40,switch:20}},{name:"产能优先",values:{lines:8,batch:60,switch:10}},{name:"准时优先",values:{lines:4,batch:60,switch:5}}],
+trace:[{name:"标准方案",values:{gran:"单件级",batch:2000}},{name:"单件全程",values:{gran:"工序级",batch:1000}},{name:"批量高效",values:{gran:"批次级",batch:10000}}],
+pricing:[{name:"标准方案",values:{f:1,cycle:"T+1"}},{name:"稳健经营",values:{f:1,cycle:"T+3"}},{name:"激进冲量",values:{f:1.08,cycle:"T+0"}}],
+multiagent:[{name:"标准方案",values:{n:3,conc:4}},{name:"高并发",values:{n:5,conc:10}},{name:"精简模式",values:{n:2,conc:3}}],
+ai4s:[{name:"标准方案",values:{lib:"100万",round:2}},{name:"深度筛选",values:{lib:"1000万",round:4}},{name:"快速初筛",values:{lib:"10万",round:1}}],
+doc:[{name:"标准方案",values:{sens:0.8,size:60}},{name:"精细比对",values:{sens:1,size:100}},{name:"快速比对",values:{sens:0.7,size:60}}],
+digitaltwin:[{name:"标准方案",values:{step:0.5,freq:10}},{name:"高精度映射",values:{step:0.2,freq:50}},{name:"低负载",values:{step:1.5,freq:5}}]
+};
+
+/* ============ 参数配置面板 · 增强 ============ */
+function buildParamPanel(def, pstate, onchange, presetList){
+  var presets=presetList||[];
+  var root=document.createElement('div'); root.className='paramwrap';
+  var bar=document.createElement('div'); bar.className='presetbar';
+  var sel=document.createElement('select'); sel.className='pselect';
+  presets.forEach(function(p,i){ var o=document.createElement('option'); o.value=i; o.textContent=p.name; sel.appendChild(o); });
+  var imp=document.createElement('button'); imp.className='dbtn'; imp.textContent='⚡ 一键导入';
+  var rst=document.createElement('button'); rst.className='dbtn ghost'; rst.textContent='↺ 恢复默认';
+  var cp=document.createElement('button'); cp.className='dbtn ghost'; cp.textContent='📋 复制参数';
+  bar.innerHTML=''; bar.appendChild(document.createTextNode('预设方案：'));
+  bar.appendChild(sel); bar.appendChild(imp); bar.appendChild(rst); bar.appendChild(cp);
+  root.appendChild(bar);
+
+  var ctrls=document.createElement('div'); ctrls.className='params';
+  function buildControls(){
+    ctrls.innerHTML='';
+    def.params.forEach(function(p){
+      var row=document.createElement('div'); row.className='prow';
+      var info=document.createElement('div'); info.className='pinfo';
+      info.innerHTML='<div class="plabel">'+esc(p.label)+'</div><div class="phint">'+esc(p.hint||'')+'</div>';
+      row.appendChild(info);
+      var ctlWrap=document.createElement('div'); ctlWrap.className='pctl';
+      if(p.type==='slider'){
+        var r=document.createElement('input'); r.type='range'; r.min=p.min; r.max=p.max; r.step=p.step; r.value=pstate[p.id]; r.className='pslider';
+        var valDisp=document.createElement('span'); valDisp.className='pval'; valDisp.textContent=pstate[p.id]+(p.unit||'');
+        r.addEventListener('input', function(){ pstate[p.id]=parseFloat(r.value); valDisp.textContent=r.value+(p.unit||''); onchange(); });
+        ctlWrap.appendChild(r); ctlWrap.appendChild(valDisp);
+      } else {
+        var s=document.createElement('select'); s.className='pselect';
+        p.options.forEach(function(o){ var op=document.createElement('option'); op.textContent=o; op.value=o; if(o===pstate[p.id])op.selected=true; s.appendChild(op); });
+        s.addEventListener('change', function(){ pstate[p.id]=s.value; onchange(); });
+        ctlWrap.appendChild(s);
+      }
+      row.appendChild(ctlWrap);
+      ctrls.appendChild(row);
+    });
+  }
+  buildControls();
+  root.appendChild(ctrls);
+
+  imp.addEventListener('click', function(){
+    var p=presets[+sel.value]; if(!p) return;
+    Object.keys(p.values).forEach(function(k){ pstate[k]=p.values[k]; });
+    buildControls(); onchange();
+    var note=document.createElement('span'); note.className='presetnote'; note.textContent='✅ 已导入「'+p.name+'」';
+    bar.appendChild(note); setTimeout(function(){ if(note.parentNode) note.parentNode.removeChild(note); },2000);
+  });
+  rst.addEventListener('click', function(){ def.params.forEach(function(p){ pstate[p.id]=p.def; }); buildControls(); onchange(); });
+  cp.addEventListener('click', function(){ copyText(JSON.stringify(pstate,null,1)); cp.textContent='✅ 已复制'; setTimeout(function(){ cp.textContent='📋 复制参数'; },1500); });
+
+  return root;
+}
+
+﻿
+/* ============ 运行监控 · 增强（多指标 + 仪表盘 + 告警流） ============ */
+function stretch(a,n){
+  if(n<=1) return a.slice(0,1);
+  if(n===a.length) return a.slice();
+  var out=[];
+  for(var i=0;i<n;i++){
+    var x=(a.length-1)*i/(n-1);
+    var i0=Math.floor(x), i1=Math.min(a.length-1,i0+1), t=x-i0;
+    out.push(+(a[i0]+(a[i1]-a[i0])*t).toFixed(1));
+  }
+  return out;
+}
+function buildMonitor(def, cfg, getPs){
   var root=document.createElement('div'); root.className='monitor';
+
+  var ctl=document.createElement('div'); ctl.className='monctl';
+  ctl.innerHTML='<span class="stnote">时间范围</span>';
+  var rangeSel=document.createElement('select'); rangeSel.className='pselect';
+  [['1小时',24],['24小时',48],['7天',96]].forEach(function(r){ var o=document.createElement('option'); o.value=r[1]; o.textContent=r[0]; rangeSel.appendChild(o); });
+  var autoBtn=document.createElement('button'); autoBtn.className='dbtn ghost dmini'; autoBtn.textContent='⏸ 暂停刷新';
+  ctl.appendChild(rangeSel); ctl.appendChild(autoBtn);
+  root.appendChild(ctl);
+
   var kpi=document.createElement('div'); kpi.className='syskpi mon-kpi';
+  var gauges=document.createElement('div'); gauges.className='gauges';
   var chart=document.createElement('div'); chart.className='pchart';
-  var status=document.createElement('div'); status.className='mon-status';
-  root.appendChild(kpi); root.appendChild(chart); root.appendChild(status);
-  function update(ps){
+  var legend=document.createElement('div'); legend.className='chartlegend';
+  var logbox=document.createElement('div'); logbox.className='alertlog';
+  logbox.innerHTML='<div class="rectitle">📡 实时告警/事件流</div><div class="aloglist"></div>';
+  root.appendChild(kpi); root.appendChild(gauges); root.appendChild(chart); root.appendChild(legend); root.appendChild(logbox);
+
+  var rangeN=24, auto=true, autoTimer=null, logList=logbox.querySelector('.aloglist');
+
+  function update(){
+    var ps=getPs();
     var res=def.compute(ps);
     kpi.innerHTML = res.metrics.map(function(m){
       var arrow = m.trend==='up'?'<span class="tup">↑</span>':(m.trend==='down'?'<span class="tdown">↓</span>':'');
       return '<div class="sysk"><div class="sv">'+esc(m.v)+' '+arrow+'</div><div class="sk">'+esc(m.k)+'</div></div>';
     }).join('');
-    var min=Math.min.apply(null,res.series), max=Math.max.apply(null,res.series);
-    var pad=(max-min)*0.25||1;
-    chart.innerHTML = lineChart(res.series, {min:Math.max(0,min-pad), max:max+pad, h:120});
-    var warn = res.status==='预警';
-    status.innerHTML = '<span class="live"><span class="livedot"></span>'+(warn?'<span style="color:#b45309">⚠ '+esc(res.status)+'</span>':'<span style="color:#15803d">● '+esc(res.status)+'</span>')+'</span><span class="stnote">参数实时驱动仿真 · 调整左侧参数立即生效</span>';
-    status.className='mon-status '+(warn?'warn':'');
+
+    var pct=parsePct(res.metrics[0] && res.metrics[0].v);
+    var health = res.status==='预警' ? Math.round(78+Math.random()*8) : Math.round(93+Math.random()*6);
+    var load = Math.round(40 + (pct!=null? pct*0.25 : 30) + Math.random()*12);
+    gauges.innerHTML = gaugeSVG(health,'健康度') + gaugeSVG(load,'运行负荷') + gaugeSVG(pct!=null? pct : health,'核心指标');
+
+    var s=stretch(res.series, rangeN);
+    var ma=movingAvg(s, Math.max(2, Math.round(rangeN/12)));
+    var mean=avgArr(s);
+    var flat=s.map(function(){ return +mean.toFixed(1); });
+    chart.innerHTML = multiLineChart([
+      {name:'实时指标',color:'#1d4ed8',data:s},
+      {name:'趋势均值',color:'#7c3aed',data:ma},
+      {name:'目标基准',color:'#10b981',dash:true,data:flat}
+    ],{h:150});
+    legend.innerHTML='<span class="lg"><i style="background:#1d4ed8"></i>实时指标</span><span class="lg"><i style="background:#7c3aed"></i>趋势均值</span><span class="lg"><i style="background:#10b981"></i>目标基准</span>';
   }
+
+  function pushLog(){
+    var t=ts();
+    var pool=[
+      ['ok','任务执行完成，指标处于正常区间'],
+      ['info','参数调整已生效，系统稳定运行'],
+      ['warn','检测到参数轻微波动，已自动校正'],
+      ['info','运行数据已同步至数据中心']
+    ];
+    var pick=pool[Math.floor(Math.random()*pool.length)];
+    var line=document.createElement('div'); line.className='logline '+pick[0];
+    line.innerHTML='<span class="lt">'+t+'</span><span>'+esc(pick[1])+'</span>';
+    logList.insertBefore(line, logList.firstChild);
+    while(logList.children.length>18){ logList.removeChild(logList.lastChild); }
+  }
+
+  rangeSel.addEventListener('change', function(){ rangeN=+rangeSel.value; update(); });
+  autoBtn.addEventListener('click', function(){
+    auto=!auto;
+    if(auto){ autoTimer=setInterval(update,2000); autoBtn.textContent='⏸ 暂停刷新'; autoBtn.classList.remove('on'); }
+    else { clearInterval(autoTimer); autoBtn.textContent='▶ 开始刷新'; autoBtn.classList.add('on'); }
+  });
+  autoTimer=setInterval(update,2000);
+  var logTimer=setInterval(pushLog,3800);
+  pushLog();
+
   return {root:root, update:update};
 }
 
-/* ============ 数据报表面板 ============ */
+/* ============ 数据报表 · 增强（CSV 导出） ============ */
 function buildReport(cfg, c, def){
   var box=document.createElement('div'); box.className='reportpanel';
-  var head=document.createElement('div'); head.className='rectitle'; head.textContent='📊 运行数据报表（模拟）';
-  box.appendChild(head);
-  box.appendChild(buildRecords(cfg, c));
+  var row=document.createElement('div'); row.className='reptoolbar';
+  row.innerHTML='<span class="rectitle" style="margin:0">📊 运行数据报表（模拟）</span>';
+  var btn=document.createElement('button'); btn.className='dbtn dmini'; btn.textContent='⬇ 导出 CSV';
+  row.appendChild(btn);
+  box.appendChild(row);
+  var tableBox=buildRecords(cfg, c);
+  box.appendChild(tableBox);
   var sum=document.createElement('div'); sum.className='dnote'; sum.textContent='说明：以上为按当前参数实时生成的模拟报表，供演示参考。';
   box.appendChild(sum);
+  btn.addEventListener('click', function(){
+    var table=tableBox.querySelector('.rectable');
+    var rows=[];
+    table.querySelectorAll('tr').forEach(function(tr){ var cells=[]; tr.querySelectorAll('th,td').forEach(function(td){ cells.push('"'+td.textContent.replace(/"/g,'""')+'"'); }); rows.push(cells.join(',')); });
+    downloadBlob(c.id+'-'+cfg.title+'-报表.csv', rows.join('\n'), 'text/csv;charset=utf-8');
+  });
   return box;
 }
 
@@ -1884,7 +2101,7 @@ function buildSystemApp(c){
 
   var app=document.createElement('div'); app.className='sysapp';
   var head=document.createElement('div'); head.className='sysapp-head';
-  head.innerHTML='<span class="saicon">🖥️</span><div class="satitles"><div class="saname">'+esc(def.name)+'</div><div class="sasub">'+esc(c.name)+'</div></div><span class="live"><span class="livedot"></span>LIVE</span><span class="clock">--:--:--</span>';
+  head.innerHTML='<span class="saicon">🖥️</span><div class="satitles"><div class="saname">'+esc(def.name)+'</div><div class="sasub">'+esc(c.name)+'</div></div><span class="live"><span class="livedot"></span>LIVE</span><span class="hstat">在线率 99.9%</span><span class="hstat">v2.0</span><span class="clock">--:--:--</span>';
   app.appendChild(head);
   var clk=head.querySelector('.clock');
   function tick(){ clk.textContent=ts(); }
@@ -1899,18 +2116,17 @@ function buildSystemApp(c){
   });
   app.appendChild(tbar);
 
-  var panels=[];
   var pPRD=renderPRD(c,cfg,def);
-  var pParam=buildParamPanel(def,pstate,onParamChange);
-  var mon=buildMonitor(def,cfg);
+  var pParamWrap=document.createElement('div'); pParamWrap.appendChild(buildParamPanel(def,pstate,onParamChange,PRESETS[cfg.type]||[]));
+  var mon=buildMonitor(def,cfg,function(){ return pstate; });
   var pRep=buildReport(cfg,c,def);
-  panels.push(pPRD); panels.push(pParam); panels.push(mon.root); panels.push(pRep);
 
   var body=document.createElement('div'); body.className='sysapp-body';
+  var panels=[pPRD,pParamWrap,mon.root,pRep];
   panels.forEach(function(p,i){ var w=document.createElement('div'); w.className='spanel'; w.style.display=i===0?'block':'none'; w.appendChild(p); body.appendChild(w); });
   app.appendChild(body);
 
-  function onParamChange(){ mon.update(pstate); }
+  function onParamChange(){ mon.update(); }
 
   btns.forEach(function(b){
     b.addEventListener('click', function(){
@@ -1922,7 +2138,7 @@ function buildSystemApp(c){
     });
   });
   btns[0].classList.add('on');
-  mon.update(pstate);
+  mon.update();
   return app;
 }
 
@@ -1956,7 +2172,6 @@ function selectSystem(id){
 function buildSystemsView(){
   var v=document.createElement('div'); v.className='sysview'; v.id='sysview';
 
-  // 顶部导航
   var top=document.createElement('div'); top.className='svtop';
   top.innerHTML='<button class="svback" id="svback">← 返回</button><div class="svtitle">📦 31 个应用系统 · 独立导航</div><div class="svsearchwrap"><span class="ic">🔍</span><input class="svsearch" id="svsearch" placeholder="搜索系统 / 企业…"><button class="svmenu" id="svmenu">☰</button></div>';
   v.appendChild(top);
@@ -1967,7 +2182,6 @@ function buildSystemsView(){
   body.appendChild(sidebar); body.appendChild(main);
   v.appendChild(body);
 
-  // 侧边导航（按技术大类分组）
   function buildSidebar(filter){
     sidebar.innerHTML='';
     var groups={};
@@ -1990,10 +2204,8 @@ function buildSystemsView(){
   }
   buildSidebar('');
 
-  // 搜索
   var search=top.querySelector('.svsearch');
   search.addEventListener('input', function(){ buildSidebar(search.value.trim().toLowerCase()); });
-  // 返回/菜单
   top.querySelector('.svback').addEventListener('click', closeSystemsView);
   top.querySelector('.svmenu').addEventListener('click', function(){ sidebar.classList.toggle('open'); });
 
@@ -2002,7 +2214,7 @@ function buildSystemsView(){
 }
 
 
-// ---------- Boot ----------
+  // ---------- Boot ----------
   function boot(){
     renderStats();
     renderRegionChart(); renderTechChart(); renderIndustryChart();
