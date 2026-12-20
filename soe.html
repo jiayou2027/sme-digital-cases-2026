@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100项央企人工智能战略性高价值场景 · 全景场景库</title>
+<style>
+:root{
+  --bg:#f3f5fb; --card:#ffffff; --ink:#14213d; --sub:#64748b; --line:#e6e9f2;
+  --brand:#1d4ed8; --brand2:#0ea5e9; --violet:#7c3aed; --amber:#f59e0b; --green:#10b981;
+  --rose:#e11d48; --cyan:#0891b2; --shadow:0 8px 28px rgba(30,64,175,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#c7d0e4;border-radius:8px}
+
+/* ===== Top nav ===== */
+.topnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 22px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:.2px;white-space:nowrap}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--violet),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;box-shadow:var(--shadow)}
+.brandtxt em{font-style:normal;color:var(--brand2)}
+.navspacer{flex:1}
+.navlinks{display:flex;gap:4px;margin-left:10px}
+.nlink{font-size:13.5px;font-weight:600;color:#475569;padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.nlink:hover{background:#eef3ff;color:var(--brand)}
+.nlink.active{color:var(--brand);background:#e8efff}
+.portalbtn{font-size:13px;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand2));padding:8px 14px;border-radius:9px;white-space:nowrap}
+.portalbtn:hover{filter:brightness(1.08)}
+.theme-toggle{border:none;background:#eef2ff;color:var(--brand);font-size:16px;width:36px;height:36px;border-radius:9px;cursor:pointer}
+.hamburger{display:none;font-size:20px;background:none;border:none;cursor:pointer;color:var(--ink);padding:4px 8px}
+.mobilemenu{display:none}
+@media(max-width:860px){
+  .navlinks{display:none}
+  .hamburger{display:block}
+  .mobilemenu.open{display:flex;flex-direction:column;position:fixed;top:56px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;gap:2px;z-index:59;box-shadow:var(--shadow)}
+  .mobilemenu a{font-size:14px;padding:10px 8px;border-bottom:1px solid #f1f4fa;font-weight:600}
+  .mobilemenu a:last-child{border-bottom:none}
+}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 600px at 85% -10%,rgba(14,165,233,.5),transparent 55%),radial-gradient(900px 500px at 8% 0%,rgba(124,58,237,.55),transparent 50%),linear-gradient(120deg,#2a1063,#4c1d95 35%,#6d28d9 65%,#0ea5e9);padding:34px 22px 88px}
+.hero .wrap{max-width:1240px;margin:0 auto}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:12.5px;margin-bottom:16px}
+.hero h1{font-size:clamp(22px,3.2vw,36px);line-height:1.3;font-weight:900;letter-spacing:.5px;margin-bottom:12px}
+.hero h1 .hl{color:#fde68a}
+.hero p.sub{font-size:14.5px;color:rgba(255,255,255,.9);max-width:880px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{font-size:12.5px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:4px 10px;border-radius:8px}
+.hero .srclinks{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.srclink{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;transition:.15s}
+.srclink:hover{background:rgba(255,255,255,.28)}
+
+/* ===== Stats ===== */
+.stats{max-width:1240px;margin:-56px auto 0;padding:0 22px;position:relative;z-index:5}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.stat .num{font-size:30px;font-weight:900;background:linear-gradient(120deg,var(--violet),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{font-size:12.5px;color:var(--sub);margin-top:2px}
+@media(max-width:680px){.stats .grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== Main & sections ===== */
+main{max-width:1240px;margin:0 auto;padding:26px 22px 80px}
+.section{margin-top:26px}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:14px}
+.sec-title .bar{width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--violet),var(--brand2))}
+.sec-title .subhint{font-size:12px;color:var(--sub);font-weight:500}
+
+/* ===== Charts ===== */
+.charts{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.panel h3{font-size:13.5px;font-weight:800;margin-bottom:10px;color:var(--ink)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:7px 0;cursor:pointer;border-radius:8px;padding:3px 6px;transition:background .15s}
+.bar-row:hover{background:#eef3ff}
+.bar-row .bname{width:88px;font-size:12px;color:var(--ink);text-align:right;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .btrack{flex:1;height:16px;background:#edf1f8;border-radius:8px;overflow:hidden}
+.bar-row .bfill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--violet),var(--brand2))}
+.bar-row .bval{width:32px;font-size:12px;color:var(--sub);flex-shrink:0}
+.donut-wrap{display:flex;align-items:center;gap:14px}
+.donut-wrap .legend{flex:1;display:flex;flex-direction:column;gap:6px}
+.legend .li{display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;border-radius:8px;padding:3px 6px}
+.legend .li:hover{background:#eef3ff}
+.dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.legend .cnt{margin-left:auto;color:var(--sub);font-size:12px}
+.toplist{max-height:250px;overflow-y:auto}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+
+/* ===== Filters ===== */
+.filters{position:sticky;top:56px;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-top:26px}
+.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.frow:last-child{margin-bottom:0}
+.flabel{font-size:12.5px;font-weight:700;color:var(--sub);width:64px;flex-shrink:0}
+.searchbox{position:relative;flex:1;min-width:220px}
+.searchbox input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;outline:none;transition:border .15s;background:#fff;color:var(--ink)}
+.searchbox input:focus{border-color:var(--brand)}
+.searchbox .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.15s;white-space:nowrap}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:linear-gradient(120deg,var(--violet),var(--brand2));color:#fff;border-color:transparent;font-weight:700}
+.chip.count{margin-left:1px;opacity:.75;font-size:11px}
+.selectbox{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;background:#fff;color:var(--ink);outline:none;max-width:220px}
+.resetbtn{font-size:12.5px;color:var(--rose);cursor:pointer;border:none;background:none;font-weight:700;white-space:nowrap}
+.resultline{font-size:12.5px;color:var(--sub);margin:14px 2px 0}
+
+/* ===== Cards grid ===== */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;transition:transform .18s,box-shadow .18s;cursor:pointer;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(109,40,217,.16);border-color:#d8c9f7}
+.card .topline{display:flex;align-items:center;gap:8px}
+.card .idx{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--violet),var(--brand2));color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex-shrink:0}
+.card .batch{margin-left:auto;font-size:11px;color:#7c3aed;background:#f1e9ff;border:1px solid #e2d4ff;padding:2px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
+.card h4{font-size:14.5px;font-weight:800;line-height:1.45;color:var(--ink)}
+.card .company{font-size:12.5px;color:var(--sub)}
+.card .company b{color:#334155}
+.card .summary{font-size:12.5px;color:#475569;line-height:1.6}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-size:11px;padding:2.5px 8px;border-radius:6px;background:#f1f5ff;color:#3450b8;border:1px solid #dfe8ff;cursor:pointer}
+.tag:hover{background:var(--brand);color:#fff}
+.card .foot{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--brand);font-weight:700;margin-top:2px}
+.card .cat-badge{position:absolute;top:0;right:0;background:linear-gradient(120deg,var(--violet),var(--brand2));color:#fff;font-size:10.5px;padding:4px 10px;border-bottom-left-radius:10px;font-weight:700;letter-spacing:.3px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--sub);font-size:14px}
+.empty b{color:var(--ink)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+
+/* ===== Modal ===== */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:36px 16px;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:var(--card);border-radius:18px;max-width:900px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden;animation:pop .22s ease}
+@keyframes pop{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.modal .mhead{position:relative;color:#fff;background:radial-gradient(700px 300px at 90% -30%,rgba(14,165,233,.6),transparent 60%),linear-gradient(120deg,#2a1063,#4c1d95 55%,#6d28d9);padding:22px 26px 20px}
+.mhead .mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mhead .midx{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:900;font-size:16px}
+.mhead h2{font-size:19px;font-weight:900;line-height:1.4;flex:1;min-width:240px}
+.mclose{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:18px;cursor:pointer;line-height:1}
+.mclose:hover{background:rgba(255,255,255,.3)}
+.mhead .mmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mhead .mmeta .pill{font-size:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px;cursor:pointer}
+.mhead .mmeta .pill:hover{background:rgba(255,255,255,.3)}
+.mbody{padding:20px 26px 26px}
+.msec{margin-top:16px}
+.msec:first-child{margin-top:0}
+.msec .st{font-size:13px;font-weight:800;color:var(--brand);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.msec .st .dot2{width:8px;height:8px;border-radius:2px;background:linear-gradient(120deg,var(--violet),var(--brand2))}
+.msec .stxt{font-size:14px;color:#334155;line-height:1.75}
+.msec .stxt b{color:var(--ink)}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kv .item{font-size:13px}
+.kv .item .k{color:var(--sub);font-size:12px}
+.kv .item .v{font-weight:700;color:var(--ink);font-size:13.5px;word-break:break-all}
+.kv .v a{color:var(--brand);font-weight:800;text-decoration:none;border-bottom:1px dashed rgba(29,78,216,.45)}
+.metrics{display:flex;flex-wrap:wrap;gap:10px}
+.metric{background:linear-gradient(120deg,#f3eefe,#e8fbff);border:1px solid #e1d5ff;border-radius:12px;padding:10px 16px;text-align:center;min-width:120px}
+.metric .mv{font-size:19px;font-weight:900;color:var(--violet)}
+.metric .mk{font-size:11.5px;color:var(--sub)}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack .tag{font-size:12px;padding:4px 10px;cursor:pointer}
+.sitebtn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand2));border-radius:12px;padding:12px 22px;box-shadow:var(--shadow);transition:filter .15s}
+.sitebtn:hover{filter:brightness(1.07)}
+.sitebtn .sname{font-size:11.5px;font-weight:600;opacity:.9}
+.relgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.relcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.15s}
+.relcard:hover{border-color:var(--brand);background:#f5f8ff}
+.relcard .rt{font-size:13px;font-weight:700;line-height:1.4}
+.relcard .rc{font-size:11.5px;color:var(--sub);margin-top:3px}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.mfoot .src{font-size:11.5px;color:var(--sub);max-width:660px}
+.mfoot .closebtn{font-size:13px;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--violet),var(--brand2));border:none;border-radius:10px;padding:9px 20px;cursor:pointer}
+@media(max-width:680px){.relgrid{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+
+/* ===== 交互演示 ===== */
+.demo{display:flex;flex-direction:column;margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.demo .dhead{display:flex;align-items:center;gap:8px;padding:11px 14px;background:linear-gradient(120deg,#f3eefe,#e6fbff);border-bottom:1px solid var(--line)}
+.demo .dicon{font-size:16px}
+.demo .dtitle{font-size:13px;font-weight:800;color:var(--violet)}
+.demo .dbody{padding:14px}
+.demoparams{display:flex;flex-direction:column;gap:4px;max-width:640px}
+.prow{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #f1f4fa}
+.pinfo{width:42%;min-width:130px}
+.plabel{font-size:13px;font-weight:700}
+.phint{font-size:11px;color:var(--sub);margin-top:2px}
+.pctl{flex:1;display:flex;align-items:center;gap:10px}
+.pslider{flex:1;accent-color:var(--violet)}
+.pval{font-size:12.5px;font-weight:800;color:var(--violet);min-width:56px;text-align:right}
+.pselect{padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#fff;color:var(--ink)}
+.demokpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.dmetric{background:linear-gradient(120deg,#f3eefe,#e8fbff);border:1px solid #e1d5ff;border-radius:10px;padding:9px 10px;text-align:center}
+.dmetric .dv{font-size:20px;font-weight:900;color:var(--violet)}
+.dmetric .dk{font-size:10.5px;color:var(--sub);margin-top:2px}
+.demochart{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.demochart canvas{width:100%;height:200px;display:block}
+.demobtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.dbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--violet),var(--brand2));border:none;border-radius:10px;padding:9px 16px;cursor:pointer}
+.dbtn:active{transform:scale(.97)}
+.dbtn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.dnote{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6;background:#f8fafd;border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:680px){.prow{flex-direction:column;align-items:flex-start;gap:6px}.pinfo{width:100%}.pctl{width:100%}.demokpis{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== Footer ===== */
+footer{margin-top:30px}
+.fbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:13px;color:#475569;line-height:1.8;box-shadow:var(--shadow)}
+.fbox b{color:var(--ink)}
+
+/* ===== Dark mode ===== */
+body.dark{--bg:#0a1120;--card:#121b2e;--ink:#e7eefb;--sub:#8fa2c0;--line:#233250;--shadow:0 10px 30px rgba(0,0,0,.5)}
+body.dark .topnav{background:rgba(10,17,32,.85)}
+body.dark .mobilemenu,body.dark .mobilemenu.open{background:#101a2e;border-color:var(--line)}
+body.dark .mobilemenu a{border-color:#1d2a42;color:var(--ink)}
+body.dark .hero{background:radial-gradient(1200px 600px at 85% -10%,rgba(14,165,233,.4),transparent 55%),radial-gradient(900px 500px at 8% 0%,rgba(124,58,237,.45),transparent 50%),linear-gradient(120deg,#0a0618,#2a1063 55%,#4c1d95)}
+body.dark .chip,body.dark .selectbox,body.dark .pselect{background:#0f1a2e;color:var(--ink);border-color:var(--line)}
+body.dark .searchbox input{background:#0f1a2e;color:var(--ink);border-color:var(--line)}
+body.dark .chip:hover{border-color:var(--brand);color:var(--brand)}
+body.dark .tag{background:#1b2942;color:#9db8ff;border-color:#2a3c60}
+body.dark .kv{background:#0e1729;border-color:var(--line)}
+body.dark .metric{background:linear-gradient(120deg,#1b1440,#0f2440);border-color:#2a2454}
+body.dark .dmetric{background:linear-gradient(120deg,#1b1440,#0f2440);border-color:#2a2454}
+body.dark .demo,body.dark .panel,body.dark .modal,body.dark .stat,body.dark .card,body.dark .filters{background:var(--card)}
+body.dark .dhead{background:linear-gradient(120deg,#171238,#1b2b56);border-color:var(--line)}
+body.dark .dnote{background:#0e1729;border-color:#26385a}
+body.dark .demochart{background:#0e1729;border-color:#26385a}
+body.dark .prow{border-color:#1d2a42}
+body.dark .bar-row:hover,body.dark .legend .li:hover,body.dark .relcard:hover{background:#1a2742}
+body.dark .card .batch{background:#241c48;border-color:#3a2f70;color:#c4b5fd}
+body.dark .msec .stxt,body.dark .card .summary,body.dark .fbox{color:#c4d1e6}
+body.dark .card .company b,body.dark .fbox b{color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="topnav" id="topnav">
+  <div class="brand"><span class="logo">央</span><span class="brandtxt">央企人工智能 <em>高价值场景库</em></span></div>
+  <div class="navlinks" id="navlinks">
+    <a class="portalbtn" href="index.html">🏠 门户首页</a>
+    <a href="#overview" class="nlink active">总览</a>
+    <a href="#insights" class="nlink">数据洞察</a>
+    <a href="#cases" class="nlink">场景库</a>
+    <a href="#about" class="nlink">关于</a>
+  </div>
+  <div class="navspacer"></div>
+  <button class="theme-toggle" id="themeToggle" title="切换深色/浅色">🌙</button>
+  <button class="hamburger" id="hamburger" aria-label="菜单">☰</button>
+</nav>
+<div class="mobilemenu" id="mobilemenu">
+  <a href="index.html">🏠 门户首页</a>
+  <a href="#overview">总览</a>
+  <a href="#insights">数据洞察</a>
+  <a href="#cases">场景库</a>
+  <a href="#about">关于</a>
+  <a id="themeToggleM">🌙 切换深色模式</a>
+</div>
+
+<header class="hero" id="overview">
+  <div class="wrap">
+    <div class="eyebrow">国务院国资委 · 规划局 · 央企人工智能战略性高价值场景</div>
+    <h1>100项央企人工智能<br><span class="hl">战略性高价值场景 · 全景拆解</span></h1>
+    <p class="sub">覆盖工业制造、智慧能源、冶金与新材料、医疗卫生、交通物流、信息通信、智能建造、农业农村等重点领域，汇聚62家中央企业，分两批发布（首批40项 · 第二批60项）。支持搜索、按批次/行业/央企多维筛选、图表联动钻取、场景详情与交互演示。</p>
+    <div class="meta">
+      <span>首批 40 项 · 2025-08-05 发布</span>
+      <span>第二批 60 项 · 2026-07-27 发布</span>
+      <span>涉及央企 62 家</span>
+      <span>行业方向 9 类</span>
+    </div>
+    <div class="srclinks">
+      <a class="srclink" target="_blank" rel="noopener" href="http://www.sasac.gov.cn/n2588020/n2588072/n2590902/n2590904/c34139994/content.html">📄 首批官方公告 ↗</a>
+      <a class="srclink" target="_blank" rel="noopener" href="http://ysp.net.sasac.gov.cn/n2588020/n2588072/n2590902/n2590904/c35690985/content.html">📄 第二批官方公告 ↗</a>
+    </div>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="grid" id="statGrid"></div>
+</section>
+
+<main>
+  <div class="section" id="insights">
+    <div class="sec-title"><span class="bar"></span>多维全景透视 <span class="subhint">（点击图表可联动筛选）</span></div>
+    <div class="charts">
+      <div class="panel"><h3>按行业方向分布</h3><div id="chartCat"></div></div>
+      <div class="panel"><h3>按发布批次</h3><div id="chartBatch"></div></div>
+      <div class="panel"><h3>按央企 TOP15</h3><div id="chartCompany" class="toplist"></div></div>
+    </div>
+  </div>
+
+  <div class="filters" id="filters">
+    <div class="frow">
+      <span class="flabel">🔍 搜索</span>
+      <div class="searchbox"><span class="ic">🔍</span><input id="searchInput" type="text" placeholder="搜索场景名称 / 央企 / 关键词 / 技术…"></div>
+      <span class="flabel" style="width:auto">结果 <b id="resultCount" style="color:var(--violet)">100</b> 个</span>
+      <button class="resetbtn" id="resetBtn">↺ 重置全部</button>
+    </div>
+    <div class="frow">
+      <span class="flabel">批次</span>
+      <div class="chips" id="batchChips"></div>
+    </div>
+    <div class="frow">
+      <span class="flabel">行业</span>
+      <div class="chips" id="catChips"></div>
+    </div>
+    <div class="frow">
+      <span class="flabel">央企</span>
+      <select class="selectbox" id="companySelect"></select>
+      <span class="flabel" style="width:auto;font-weight:500;color:var(--sub)">共62家央企</span>
+    </div>
+  </div>
+
+  <div class="resultline" id="resultLine"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer id="about">
+  <div class="fbox">
+    <b>关于本场景库</b>：本场景库依据国务院国资委“规划局”发布的两批《央企人工智能战略性高价值场景》官方名单整理——<b>首批40项（2025-08-05）</b>与<b>第二批60项（2026-07-27）</b>，共100项、涉及62家中央企业。<br>
+    每个场景的<b>场景概述、痛点、解决方案、核心技术与预期价值</b>，依据场景名称所揭示的技术特征与行业公开信息综合整理；关键指标以官方发布为准，本库内容仅供学习研究与参考。央企官网链接用于点击访问各企业官方网站。
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+<script>window.SOE=
+[{"id":1,"batch":1,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"航空工业集团","site":"https://www.avic.com","name":"机器视觉C919全机疲劳试验损伤检测","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“机器视觉C919全机疲劳试验损伤检测”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“机器视觉C919全机疲劳试验损伤检测”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["机器视觉C919全机疲劳试验损伤检测","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【航空工业集团】机器视觉C919全机疲劳试验损伤检测：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":2,"batch":1,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"中国船舶","site":"https://www.cssc.net.cn","name":"数据模型双驱动船舶结构应力场智能预报","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“数据模型双驱动船舶结构应力场智能预报”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“数据模型双驱动船舶结构应力场智能预报”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["数据模型双驱动船舶结构应力场智能预报","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【中国船舶】数据模型双驱动船舶结构应力场智能预报：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":3,"batch":1,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"中国商飞","site":"https://www.comac.cc","name":"AI复合材料性能智能预测","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“AI复合材料性能智能预测”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“AI复合材料性能智能预测”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["AI复合材料性能智能预测","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【中国商飞】AI复合材料性能智能预测：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":4,"batch":1,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中核集团","site":"https://www.cnnc.com.cn","name":"核聚变诊断数据生成式融合补全与质量监测","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“核聚变诊断数据生成式融合补全与质量监测”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“核聚变诊断数据生成式融合补全与质量监测”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["核聚变诊断数据生成式融合补全与质量监测","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中核集团】核聚变诊断数据生成式融合补全与质量监测：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":5,"batch":1,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中国海油","site":"https://www.cnooc.com.cn","name":"海洋溢油应急及台风智能预警","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“海洋溢油应急及台风智能预警”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“海洋溢油应急及台风智能预警”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["海洋溢油应急及台风智能预警","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中国海油】海洋溢油应急及台风智能预警：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":6,"batch":1,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"国家管网集团","site":"https://www.pipechina.com.cn","name":"全国天然气管网供销运预测与资源优化","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“全国天然气管网供销运预测与资源优化”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“全国天然气管网供销运预测与资源优化”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["全国天然气管网供销运预测与资源优化","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【国家管网集团】全国天然气管网供销运预测与资源优化：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":7,"batch":1,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"国家电网","site":"https://www.sgcc.com.cn","name":"电力输变配电设备智能巡检与作业处置","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“电力输变配电设备智能巡检与作业处置”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“电力输变配电设备智能巡检与作业处置”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["电力输变配电设备智能巡检与作业处置","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【国家电网】电力输变配电设备智能巡检与作业处置：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":8,"batch":1,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"南方电网","site":"https://www.csg.cn","name":"大电网运行方式智能推演与调控关键技术应用","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“大电网运行方式智能推演与调控关键技术应用”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“大电网运行方式智能推演与调控关键技术应用”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["大电网运行方式智能推演与调控关键技术应用","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【南方电网】大电网运行方式智能推演与调控关键技术应用：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":9,"batch":1,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中国华电","site":"https://www.chd.com.cn","name":"乌江水风光一体化智慧调度决策运营","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“乌江水风光一体化智慧调度决策运营”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“乌江水风光一体化智慧调度决策运营”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["乌江水风光一体化智慧调度决策运营","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中国华电】乌江水风光一体化智慧调度决策运营：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":10,"batch":1,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"国家能源集团","site":"https://www.chnenergy.com.cn","name":"智能煤质快速检测技术应用煤炭全产业链场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“智能煤质快速检测技术应用煤炭全产业链场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“智能煤质快速检测技术应用煤炭全产业链场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["智能煤质快速检测技术应用煤炭全产业链场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【国家能源集团】智能煤质快速检测技术应用煤炭全产业链场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":11,"batch":1,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"国投","site":"https://www.sdic.com.cn","name":"高海拔大型光伏电站全生命周期智能管控","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“高海拔大型光伏电站全生命周期智能管控”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“高海拔大型光伏电站全生命周期智能管控”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["高海拔大型光伏电站全生命周期智能管控","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【国投】高海拔大型光伏电站全生命周期智能管控：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":12,"batch":1,"cat":"冶金与新材料","icon":"🧪","color":"#7c3aed","company":"中国宝武","site":"https://www.baowugroup.com","name":"高炉冶炼精准预测和智能控制","tech":"工艺大模型 · 智能排程 · 材料研发 · 精准控制","scenario":"面向“高炉冶炼精准预测和智能控制”场景，将AI应用于冶金流程与新材料研发，实现冶炼精准控制、工艺智能排程与材料性能预测。","pain":"冶金过程高温高压、多相耦合、强非线性，关键参数难以实时测量，工艺决策依赖老师傅经验；新材料研发周期长、试错成本高。","solution":"围绕“高炉冶炼精准预测和智能控制”，以工艺大模型、机器学习与多物理场仿真相结合，融合过程数据与冶金机理，实现冶炼终点智能判断、工艺参数寻优、排程优化与材料性能预测。","stack":["工艺大模型","智能排程","材料基因","精准冶炼"],"benefit":"稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，推动冶金与新材料行业向精准化、绿色化升级。","metrics":[{"k":"技术主线","v":"工艺大模型+仿真"},{"k":"应用目标","v":"精准冶炼/加速研发"}],"keywords":["高炉冶炼精准预测和智能控制","冶金工艺","智能排程","材料研发","精准控制"],"summary":"【中国宝武】高炉冶炼精准预测和智能控制：工艺大模型 · 智能排程 · 材料研发 · 精准控制驱动的“冶金与新材料”方向高价值场景，稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，。"},{"id":13,"batch":1,"cat":"冶金与新材料","icon":"🧪","color":"#7c3aed","company":"中铝集团","site":"https://www.chalco.com.cn","name":"“铜冶智炼”铜冶炼智能终点判断系统","tech":"工艺大模型 · 智能排程 · 材料研发 · 精准控制","scenario":"面向““铜冶智炼”铜冶炼智能终点判断系统”场景，将AI应用于冶金流程与新材料研发，实现冶炼精准控制、工艺智能排程与材料性能预测。","pain":"冶金过程高温高压、多相耦合、强非线性，关键参数难以实时测量，工艺决策依赖老师傅经验；新材料研发周期长、试错成本高。","solution":"围绕““铜冶智炼”铜冶炼智能终点判断系统”，以工艺大模型、机器学习与多物理场仿真相结合，融合过程数据与冶金机理，实现冶炼终点智能判断、工艺参数寻优、排程优化与材料性能预测。","stack":["工艺大模型","智能排程","材料基因","精准冶炼"],"benefit":"稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，推动冶金与新材料行业向精准化、绿色化升级。","metrics":[{"k":"技术主线","v":"工艺大模型+仿真"},{"k":"应用目标","v":"精准冶炼/加速研发"}],"keywords":["“铜冶智炼”铜冶炼智能终点判断系统","冶金工艺","智能排程","材料研发","精准控制"],"summary":"【中铝集团】“铜冶智炼”铜冶炼智能终点判断系统：工艺大模型 · 智能排程 · 材料研发 · 精准控制驱动的“冶金与新材料”方向高价值场景，稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，。"},{"id":14,"batch":1,"cat":"冶金与新材料","icon":"🧪","color":"#7c3aed","company":"中国钢研","site":"https://www.cisri.com","name":"基于冶金流程优化大模型的热轧智能排程","tech":"工艺大模型 · 智能排程 · 材料研发 · 精准控制","scenario":"面向“基于冶金流程优化大模型的热轧智能排程”场景，将AI应用于冶金流程与新材料研发，实现冶炼精准控制、工艺智能排程与材料性能预测。","pain":"冶金过程高温高压、多相耦合、强非线性，关键参数难以实时测量，工艺决策依赖老师傅经验；新材料研发周期长、试错成本高。","solution":"围绕“基于冶金流程优化大模型的热轧智能排程”，以工艺大模型、机器学习与多物理场仿真相结合，融合过程数据与冶金机理，实现冶炼终点智能判断、工艺参数寻优、排程优化与材料性能预测。","stack":["工艺大模型","智能排程","材料基因","精准冶炼"],"benefit":"稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，推动冶金与新材料行业向精准化、绿色化升级。","metrics":[{"k":"技术主线","v":"工艺大模型+仿真"},{"k":"应用目标","v":"精准冶炼/加速研发"}],"keywords":["基于冶金流程优化大模型的热轧智能排程","冶金工艺","智能排程","材料研发","精准控制"],"summary":"【中国钢研】基于冶金流程优化大模型的热轧智能排程：工艺大模型 · 智能排程 · 材料研发 · 精准控制驱动的“冶金与新材料”方向高价值场景，稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，。"},{"id":15,"batch":1,"cat":"冶金与新材料","icon":"🧪","color":"#7c3aed","company":"中国有色","site":"https://www.cnmc.com.cn","name":"矿产智能勘探与找矿预测","tech":"工艺大模型 · 智能排程 · 材料研发 · 精准控制","scenario":"面向“矿产智能勘探与找矿预测”场景，将AI应用于冶金流程与新材料研发，实现冶炼精准控制、工艺智能排程与材料性能预测。","pain":"冶金过程高温高压、多相耦合、强非线性，关键参数难以实时测量，工艺决策依赖老师傅经验；新材料研发周期长、试错成本高。","solution":"围绕“矿产智能勘探与找矿预测”，以工艺大模型、机器学习与多物理场仿真相结合，融合过程数据与冶金机理，实现冶炼终点智能判断、工艺参数寻优、排程优化与材料性能预测。","stack":["工艺大模型","智能排程","材料基因","精准冶炼"],"benefit":"稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，推动冶金与新材料行业向精准化、绿色化升级。","metrics":[{"k":"技术主线","v":"工艺大模型+仿真"},{"k":"应用目标","v":"精准冶炼/加速研发"}],"keywords":["矿产智能勘探与找矿预测","冶金工艺","智能排程","材料研发","精准控制"],"summary":"【中国有色】矿产智能勘探与找矿预测：工艺大模型 · 智能排程 · 材料研发 · 精准控制驱动的“冶金与新材料”方向高价值场景，稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，。"},{"id":16,"batch":1,"cat":"冶金与新材料","icon":"🧪","color":"#7c3aed","company":"中国石油","site":"https://www.cnpc.com.cn","name":"高性能合成橡胶材料研发","tech":"工艺大模型 · 智能排程 · 材料研发 · 精准控制","scenario":"面向“高性能合成橡胶材料研发”场景，将AI应用于冶金流程与新材料研发，实现冶炼精准控制、工艺智能排程与材料性能预测。","pain":"冶金过程高温高压、多相耦合、强非线性，关键参数难以实时测量，工艺决策依赖老师傅经验；新材料研发周期长、试错成本高。","solution":"围绕“高性能合成橡胶材料研发”，以工艺大模型、机器学习与多物理场仿真相结合，融合过程数据与冶金机理，实现冶炼终点智能判断、工艺参数寻优、排程优化与材料性能预测。","stack":["工艺大模型","智能排程","材料基因","精准冶炼"],"benefit":"稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，推动冶金与新材料行业向精准化、绿色化升级。","metrics":[{"k":"技术主线","v":"工艺大模型+仿真"},{"k":"应用目标","v":"精准冶炼/加速研发"}],"keywords":["高性能合成橡胶材料研发","冶金工艺","智能排程","材料研发","精准控制"],"summary":"【中国石油】高性能合成橡胶材料研发：工艺大模型 · 智能排程 · 材料研发 · 精准控制驱动的“冶金与新材料”方向高价值场景，稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，。"},{"id":17,"batch":1,"cat":"冶金与新材料","icon":"🧪","color":"#7c3aed","company":"中国石化","site":"http://www.sinopecgroup.com","name":"AI辅助聚酰亚胺气体分离材料开发","tech":"工艺大模型 · 智能排程 · 材料研发 · 精准控制","scenario":"面向“AI辅助聚酰亚胺气体分离材料开发”场景，将AI应用于冶金流程与新材料研发，实现冶炼精准控制、工艺智能排程与材料性能预测。","pain":"冶金过程高温高压、多相耦合、强非线性，关键参数难以实时测量，工艺决策依赖老师傅经验；新材料研发周期长、试错成本高。","solution":"围绕“AI辅助聚酰亚胺气体分离材料开发”，以工艺大模型、机器学习与多物理场仿真相结合，融合过程数据与冶金机理，实现冶炼终点智能判断、工艺参数寻优、排程优化与材料性能预测。","stack":["工艺大模型","智能排程","材料基因","精准冶炼"],"benefit":"稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，推动冶金与新材料行业向精准化、绿色化升级。","metrics":[{"k":"技术主线","v":"工艺大模型+仿真"},{"k":"应用目标","v":"精准冶炼/加速研发"}],"keywords":["AI辅助聚酰亚胺气体分离材料开发","冶金工艺","智能排程","材料研发","精准控制"],"summary":"【中国石化】AI辅助聚酰亚胺气体分离材料开发：工艺大模型 · 智能排程 · 材料研发 · 精准控制驱动的“冶金与新材料”方向高价值场景，稳定关键工艺指标、提高成材率与炉次命中率，缩短材料研发周期，。"},{"id":18,"batch":1,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中国煤炭科工","site":"https://www.ccteg.cn","name":"AI+多层级矿山透明地质","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“AI+多层级矿山透明地质”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“AI+多层级矿山透明地质”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["AI+多层级矿山透明地质","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中国煤炭科工】AI+多层级矿山透明地质：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":19,"batch":1,"cat":"医疗卫生","icon":"🩺","color":"#10b981","company":"中国电科","site":"https://www.cetc.com.cn","name":"“智灵”医疗服务、健康管理及医药研发","tech":"医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控","scenario":"面向““智灵”医疗服务、健康管理及医药研发”场景，将AI应用于医疗服务、健康管理、医药研发与质量管控，构建临床与研发协同的智能医疗应用。","pain":"优质医疗资源分布不均，影像/检验人工质控压力大，药物研发周期长、成功率低，临床决策对医生经验依赖度高。","solution":"围绕““智灵”医疗服务、健康管理及医药研发”，以医疗大模型、多模态分析与AI4S为核心，融合影像、检验、病历与药理数据，实现智能辅助诊疗、智能质控、药物设计与临床评估加速。","stack":["医疗大模型","辅助诊疗","新药研发","智能质控"],"benefit":"提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研发成本，推动医疗健康服务提质扩容。","metrics":[{"k":"技术主线","v":"医疗大模型+AI4S"},{"k":"应用目标","v":"辅助诊疗/加速研发"}],"keywords":["“智灵”医疗服务","健康管理及医药研发","医疗AI","辅助诊疗","药物研发","智能质控"],"summary":"【中国电科】“智灵”医疗服务、健康管理及医药研发：医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控驱动的“医疗卫生”方向高价值场景，提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研。"},{"id":20,"batch":1,"cat":"医疗卫生","icon":"🩺","color":"#10b981","company":"中国联通","site":"https://www.chinaunicom.com.cn","name":"医疗影像与检验报告智能质控辅助诊疗","tech":"医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控","scenario":"面向“医疗影像与检验报告智能质控辅助诊疗”场景，将AI应用于医疗服务、健康管理、医药研发与质量管控，构建临床与研发协同的智能医疗应用。","pain":"优质医疗资源分布不均，影像/检验人工质控压力大，药物研发周期长、成功率低，临床决策对医生经验依赖度高。","solution":"围绕“医疗影像与检验报告智能质控辅助诊疗”，以医疗大模型、多模态分析与AI4S为核心，融合影像、检验、病历与药理数据，实现智能辅助诊疗、智能质控、药物设计与临床评估加速。","stack":["医疗大模型","辅助诊疗","新药研发","智能质控"],"benefit":"提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研发成本，推动医疗健康服务提质扩容。","metrics":[{"k":"技术主线","v":"医疗大模型+AI4S"},{"k":"应用目标","v":"辅助诊疗/加速研发"}],"keywords":["医疗影像与检验报告智能质控辅助诊疗","医疗AI","辅助诊疗","药物研发","智能质控"],"summary":"【中国联通】医疗影像与检验报告智能质控辅助诊疗：医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控驱动的“医疗卫生”方向高价值场景，提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研。"},{"id":21,"batch":1,"cat":"医疗卫生","icon":"🩺","color":"#10b981","company":"通用技术集团","site":"https://www.gt.cn","name":"心脑血管卒中临床评估与诊断","tech":"医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控","scenario":"面向“心脑血管卒中临床评估与诊断”场景，将AI应用于医疗服务、健康管理、医药研发与质量管控，构建临床与研发协同的智能医疗应用。","pain":"优质医疗资源分布不均，影像/检验人工质控压力大，药物研发周期长、成功率低，临床决策对医生经验依赖度高。","solution":"围绕“心脑血管卒中临床评估与诊断”，以医疗大模型、多模态分析与AI4S为核心，融合影像、检验、病历与药理数据，实现智能辅助诊疗、智能质控、药物设计与临床评估加速。","stack":["医疗大模型","辅助诊疗","新药研发","智能质控"],"benefit":"提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研发成本，推动医疗健康服务提质扩容。","metrics":[{"k":"技术主线","v":"医疗大模型+AI4S"},{"k":"应用目标","v":"辅助诊疗/加速研发"}],"keywords":["心脑血管卒中临床评估与诊断","医疗AI","辅助诊疗","药物研发","智能质控"],"summary":"【通用技术集团】心脑血管卒中临床评估与诊断：医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控驱动的“医疗卫生”方向高价值场景，提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研。"},{"id":22,"batch":1,"cat":"医疗卫生","icon":"🩺","color":"#10b981","company":"招商局集团","site":"https://www.cmhk.com","name":"动物-人体数据转化AI模型加速新药评价","tech":"医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控","scenario":"面向“动物-人体数据转化AI模型加速新药评价”场景，将AI应用于医疗服务、健康管理、医药研发与质量管控，构建临床与研发协同的智能医疗应用。","pain":"优质医疗资源分布不均，影像/检验人工质控压力大，药物研发周期长、成功率低，临床决策对医生经验依赖度高。","solution":"围绕“动物-人体数据转化AI模型加速新药评价”，以医疗大模型、多模态分析与AI4S为核心，融合影像、检验、病历与药理数据，实现智能辅助诊疗、智能质控、药物设计与临床评估加速。","stack":["医疗大模型","辅助诊疗","新药研发","智能质控"],"benefit":"提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研发成本，推动医疗健康服务提质扩容。","metrics":[{"k":"技术主线","v":"医疗大模型+AI4S"},{"k":"应用目标","v":"辅助诊疗/加速研发"}],"keywords":["动物","人体数据转化AI模型加速新药评价","医疗AI","辅助诊疗","药物研发","智能质控"],"summary":"【招商局集团】动物-人体数据转化AI模型加速新药评价：医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控驱动的“医疗卫生”方向高价值场景，提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研。"},{"id":23,"batch":1,"cat":"医疗卫生","icon":"🩺","color":"#10b981","company":"华润集团","site":"https://www.crc.com.hk","name":"生物医药创新抗体药物研发","tech":"医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控","scenario":"面向“生物医药创新抗体药物研发”场景，将AI应用于医疗服务、健康管理、医药研发与质量管控，构建临床与研发协同的智能医疗应用。","pain":"优质医疗资源分布不均，影像/检验人工质控压力大，药物研发周期长、成功率低，临床决策对医生经验依赖度高。","solution":"围绕“生物医药创新抗体药物研发”，以医疗大模型、多模态分析与AI4S为核心，融合影像、检验、病历与药理数据，实现智能辅助诊疗、智能质控、药物设计与临床评估加速。","stack":["医疗大模型","辅助诊疗","新药研发","智能质控"],"benefit":"提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研发成本，推动医疗健康服务提质扩容。","metrics":[{"k":"技术主线","v":"医疗大模型+AI4S"},{"k":"应用目标","v":"辅助诊疗/加速研发"}],"keywords":["生物医药创新抗体药物研发","医疗AI","辅助诊疗","药物研发","智能质控"],"summary":"【华润集团】生物医药创新抗体药物研发：医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控驱动的“医疗卫生”方向高价值场景，提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研。"},{"id":24,"batch":1,"cat":"医疗卫生","icon":"🩺","color":"#10b981","company":"国药集团","site":"https://www.sinopharm.com","name":"mRNA创新药物研发设计","tech":"医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控","scenario":"面向“mRNA创新药物研发设计”场景，将AI应用于医疗服务、健康管理、医药研发与质量管控，构建临床与研发协同的智能医疗应用。","pain":"优质医疗资源分布不均，影像/检验人工质控压力大，药物研发周期长、成功率低，临床决策对医生经验依赖度高。","solution":"围绕“mRNA创新药物研发设计”，以医疗大模型、多模态分析与AI4S为核心，融合影像、检验、病历与药理数据，实现智能辅助诊疗、智能质控、药物设计与临床评估加速。","stack":["医疗大模型","辅助诊疗","新药研发","智能质控"],"benefit":"提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研发成本，推动医疗健康服务提质扩容。","metrics":[{"k":"技术主线","v":"医疗大模型+AI4S"},{"k":"应用目标","v":"辅助诊疗/加速研发"}],"keywords":["mRNA创新药物研发设计","医疗AI","辅助诊疗","药物研发","智能质控"],"summary":"【国药集团】mRNA创新药物研发设计：医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控驱动的“医疗卫生”方向高价值场景，提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研。"},{"id":25,"batch":1,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国一汽","site":"https://www.faw.com.cn","name":"基于端云协同与数据闭环的高阶智能驾驶系统","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“基于端云协同与数据闭环的高阶智能驾驶系统”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“基于端云协同与数据闭环的高阶智能驾驶系统”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["基于端云协同与数据闭环的高阶智能驾驶系统","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国一汽】基于端云协同与数据闭环的高阶智能驾驶系统：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":26,"batch":1,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国远洋海运","site":"https://www.coscoshipping.com","name":"智慧港口L4级自动驾驶应用","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“智慧港口L4级自动驾驶应用”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“智慧港口L4级自动驾驶应用”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["智慧港口L4级自动驾驶应用","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国远洋海运】智慧港口L4级自动驾驶应用：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":27,"batch":1,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中交集团","site":"https://www.cccc.com.cn","name":"绞吸挖泥船智能疏浚系统","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“绞吸挖泥船智能疏浚系统”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“绞吸挖泥船智能疏浚系统”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["绞吸挖泥船智能疏浚系统","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中交集团】绞吸挖泥船智能疏浚系统：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":28,"batch":1,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国物流","site":"https://www.chinalogisticsgroup.com.cn","name":"智慧多式联运及智能组网场景","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“智慧多式联运及智能组网场景”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“智慧多式联运及智能组网场景”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["智慧多式联运及智能组网场景","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国物流】智慧多式联运及智能组网场景：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":29,"batch":1,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国中车集团","site":"https://www.crrcgc.cc","name":"高速动车组空气动力学智能化仿真","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“高速动车组空气动力学智能化仿真”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“高速动车组空气动力学智能化仿真”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["高速动车组空气动力学智能化仿真","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国中车集团】高速动车组空气动力学智能化仿真：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":30,"batch":1,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国航信","site":"https://www.travelsky.net","name":"智慧民航数智化新型应用","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“智慧民航数智化新型应用”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“智慧民航数智化新型应用”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["智慧民航数智化新型应用","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国航信】智慧民航数智化新型应用：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":31,"batch":1,"cat":"信息通信","icon":"📡","color":"#e11d48","company":"中国电信","site":"https://www.chinatelecom.com.cn","name":"全级次智能穿透式监管体系","tech":"通信大模型 · 云网智能 · 智能监管 · 数智治理","scenario":"面向“全级次智能穿透式监管体系”场景，将AI应用于通信网络、云平台、安全防护与数字化治理，构建云网协同的智能应用。","pain":"云网规模巨大、业务复杂、安全威胁多变，传统运维与监管依赖人工经验，海量数据难以实时洞察，合规与治理成本高。","solution":"围绕“全级次智能穿透式监管体系”，以通信大模型、知识图谱与智能体协同为核心，打通云网数据，实现智能监测、自动处置、穿透式监管与数智化治理。","stack":["通信大模型","云网智能","智能监管","数智治理"],"benefit":"提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推动信息通信基础设施智能化升级。","metrics":[{"k":"技术主线","v":"通信大模型+智能体"},{"k":"应用目标","v":"智能运维/穿透监管"}],"keywords":["全级次智能穿透式监管体系","云网智能","智能运维","穿透监管","数智治理"],"summary":"【中国电信】全级次智能穿透式监管体系：通信大模型 · 云网智能 · 智能监管 · 数智治理驱动的“信息通信”方向高价值场景，提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推。"},{"id":32,"batch":1,"cat":"信息通信","icon":"📡","color":"#e11d48","company":"中国移动","site":"https://www.chinamobile.com","name":"公有云全流程AI+处置亿级云端威胁","tech":"通信大模型 · 云网智能 · 智能监管 · 数智治理","scenario":"面向“公有云全流程AI+处置亿级云端威胁”场景，将AI应用于通信网络、云平台、安全防护与数字化治理，构建云网协同的智能应用。","pain":"云网规模巨大、业务复杂、安全威胁多变，传统运维与监管依赖人工经验，海量数据难以实时洞察，合规与治理成本高。","solution":"围绕“公有云全流程AI+处置亿级云端威胁”，以通信大模型、知识图谱与智能体协同为核心，打通云网数据，实现智能监测、自动处置、穿透式监管与数智化治理。","stack":["通信大模型","云网智能","智能监管","数智治理"],"benefit":"提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推动信息通信基础设施智能化升级。","metrics":[{"k":"技术主线","v":"通信大模型+智能体"},{"k":"应用目标","v":"智能运维/穿透监管"}],"keywords":["公有云全流程AI+处置亿级云端威胁","云网智能","智能运维","穿透监管","数智治理"],"summary":"【中国移动】公有云全流程AI+处置亿级云端威胁：通信大模型 · 云网智能 · 智能监管 · 数智治理驱动的“信息通信”方向高价值场景，提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推。"},{"id":33,"batch":1,"cat":"信息通信","icon":"📡","color":"#e11d48","company":"中国铁塔","site":"https://www.china-tower.com","name":"“山水林田湖草沙”空间数智化治理","tech":"通信大模型 · 云网智能 · 智能监管 · 数智治理","scenario":"面向““山水林田湖草沙”空间数智化治理”场景，将AI应用于通信网络、云平台、安全防护与数字化治理，构建云网协同的智能应用。","pain":"云网规模巨大、业务复杂、安全威胁多变，传统运维与监管依赖人工经验，海量数据难以实时洞察，合规与治理成本高。","solution":"围绕““山水林田湖草沙”空间数智化治理”，以通信大模型、知识图谱与智能体协同为核心，打通云网数据，实现智能监测、自动处置、穿透式监管与数智化治理。","stack":["通信大模型","云网智能","智能监管","数智治理"],"benefit":"提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推动信息通信基础设施智能化升级。","metrics":[{"k":"技术主线","v":"通信大模型+智能体"},{"k":"应用目标","v":"智能运维/穿透监管"}],"keywords":["“山水林田湖草沙”空间数智化治理","云网智能","智能运维","穿透监管","数智治理"],"summary":"【中国铁塔】“山水林田湖草沙”空间数智化治理：通信大模型 · 云网智能 · 智能监管 · 数智治理驱动的“信息通信”方向高价值场景，提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推。"},{"id":34,"batch":1,"cat":"智能建造","icon":"🏗️","color":"#0ea5e9","company":"中国建筑","site":"https://www.cscec.com","name":"生成式AI建筑结构智能化设计","tech":"生成式设计 · 智能施工 · 数字孪生 · 工程大模型","scenario":"面向“生成式AI建筑结构智能化设计”场景，将AI应用于建筑/基础设施的设计、施工与运维，构建智能建造全链条应用。","pain":"工程建设条件复杂、安全风险高、质量管控难，传统设计依赖人工反复试算，施工组织与设备控制智能化水平不足。","solution":"围绕“生成式AI建筑结构智能化设计”，以生成式AI设计、工程大模型与数字孪生为核心，实现结构智能设计、施工过程智能管控、装备自主作业与全生命周期数字化管理。","stack":["生成式设计","智能施工","数字孪生","工程大模型"],"benefit":"缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推动建造方式向工业化、数字化、智能化转型。","metrics":[{"k":"技术主线","v":"生成式设计+数字孪生"},{"k":"应用目标","v":"智能设计/安全施工"}],"keywords":["生成式AI建筑结构智能化设计","智能建造","生成式设计","数字孪生","工程大模型"],"summary":"【中国建筑】生成式AI建筑结构智能化设计：生成式设计 · 智能施工 · 数字孪生 · 工程大模型驱动的“智能建造”方向高价值场景，缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推。"},{"id":35,"batch":1,"cat":"智能建造","icon":"🏗️","color":"#0ea5e9","company":"中国铁建","site":"https://www.crcc.cn","name":"大盾构隧道智能建造管理","tech":"生成式设计 · 智能施工 · 数字孪生 · 工程大模型","scenario":"面向“大盾构隧道智能建造管理”场景，将AI应用于建筑/基础设施的设计、施工与运维，构建智能建造全链条应用。","pain":"工程建设条件复杂、安全风险高、质量管控难，传统设计依赖人工反复试算，施工组织与设备控制智能化水平不足。","solution":"围绕“大盾构隧道智能建造管理”，以生成式AI设计、工程大模型与数字孪生为核心，实现结构智能设计、施工过程智能管控、装备自主作业与全生命周期数字化管理。","stack":["生成式设计","智能施工","数字孪生","工程大模型"],"benefit":"缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推动建造方式向工业化、数字化、智能化转型。","metrics":[{"k":"技术主线","v":"生成式设计+数字孪生"},{"k":"应用目标","v":"智能设计/安全施工"}],"keywords":["大盾构隧道智能建造管理","智能建造","生成式设计","数字孪生","工程大模型"],"summary":"【中国铁建】大盾构隧道智能建造管理：生成式设计 · 智能施工 · 数字孪生 · 工程大模型驱动的“智能建造”方向高价值场景，缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推。"},{"id":36,"batch":1,"cat":"农业农村","icon":"🌾","color":"#22c55e","company":"中国中化","site":"https://www.sinochem.com","name":"粮食作物智慧化生产种植管理决策","tech":"智慧种植 · 智能检验 · 生物育种 · 商情研判","scenario":"面向“粮食作物智慧化生产种植管理决策”场景，将AI应用于粮食种植、收储、检验与育种，构建全链条智慧农业应用。","pain":"农业生产受气候、土壤等多因素影响，传统种植依赖经验、检验依赖人工，育种周期长，市场研判滞后，稳产保供压力大。","solution":"围绕“粮食作物智慧化生产种植管理决策”，以遥感、图像识别、农业大模型与智能决策为核心，实现种植管理智能决策、质量智能检验、育种研发加速与商情预警研判。","stack":["智慧农业","智能检验","生物育种","商情研判"],"benefit":"提升粮食产量与质量水平，降低人工与损耗，增强稳产保供与市场研判能力，保障粮食安全。","metrics":[{"k":"技术主线","v":"农业大模型+智能检验"},{"k":"应用目标","v":"稳产保供/提质增效"}],"keywords":["粮食作物智慧化生产种植管理决策","智慧农业","智能检验","生物育种","粮食安全"],"summary":"【中国中化】粮食作物智慧化生产种植管理决策：智慧种植 · 智能检验 · 生物育种 · 商情研判驱动的“农业农村”方向高价值场景，提升粮食产量与质量水平，降低人工与损耗，增强稳产保供与市场研。"},{"id":37,"batch":1,"cat":"农业农村","icon":"🌾","color":"#22c55e","company":"中粮集团","site":"https://www.cofco.com","name":"玉米质量智能检验应用","tech":"智慧种植 · 智能检验 · 生物育种 · 商情研判","scenario":"面向“玉米质量智能检验应用”场景，将AI应用于粮食种植、收储、检验与育种，构建全链条智慧农业应用。","pain":"农业生产受气候、土壤等多因素影响，传统种植依赖经验、检验依赖人工，育种周期长，市场研判滞后，稳产保供压力大。","solution":"围绕“玉米质量智能检验应用”，以遥感、图像识别、农业大模型与智能决策为核心，实现种植管理智能决策、质量智能检验、育种研发加速与商情预警研判。","stack":["智慧农业","智能检验","生物育种","商情研判"],"benefit":"提升粮食产量与质量水平，降低人工与损耗，增强稳产保供与市场研判能力，保障粮食安全。","metrics":[{"k":"技术主线","v":"农业大模型+智能检验"},{"k":"应用目标","v":"稳产保供/提质增效"}],"keywords":["玉米质量智能检验应用","智慧农业","智能检验","生物育种","粮食安全"],"summary":"【中粮集团】玉米质量智能检验应用：智慧种植 · 智能检验 · 生物育种 · 商情研判驱动的“农业农村”方向高价值场景，提升粮食产量与质量水平，降低人工与损耗，增强稳产保供与市场研。"},{"id":38,"batch":1,"cat":"其他行业","icon":"🌐","color":"#64748b","company":"中国电子","site":"https://www.cec.com.cn","name":"金融AI模型智策中枢","tech":"大模型 · 智能体 · 多模态 · 行业知识库","scenario":"面向“金融AI模型智策中枢”场景，将AI与金融、环保、人力、遥感、合规、文旅、教育等业务深度融合，构建行业智能化应用。","pain":"业务知识密集、流程复杂，传统模式依赖人工经验，信息获取与分析效率低，合规与风险管理成本高。","solution":"围绕“金融AI模型智策中枢”，以行业大模型、智能体与多模态分析为核心，沉淀行业知识库，实现智能决策、自动执行与风险合规闭环。","stack":["行业大模型","智能体","多模态","知识库"],"benefit":"提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国计民生重点领域的应用场景。","metrics":[{"k":"技术主线","v":"行业大模型+智能体"},{"k":"应用目标","v":"降本增效/风险防控"}],"keywords":["金融AI模型智策中枢","行业大模型","智能体","知识库","数智赋能"],"summary":"【中国电子】金融AI模型智策中枢：大模型 · 智能体 · 多模态 · 行业知识库驱动的“其他行业”方向高价值场景，提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国。"},{"id":39,"batch":1,"cat":"其他行业","icon":"🌐","color":"#64748b","company":"中国节能","site":"https://www.cecep.cn","name":"以绿色账户助力减污降碳协同增效","tech":"大模型 · 智能体 · 多模态 · 行业知识库","scenario":"面向“以绿色账户助力减污降碳协同增效”场景，将AI与金融、环保、人力、遥感、合规、文旅、教育等业务深度融合，构建行业智能化应用。","pain":"业务知识密集、流程复杂，传统模式依赖人工经验，信息获取与分析效率低，合规与风险管理成本高。","solution":"围绕“以绿色账户助力减污降碳协同增效”，以行业大模型、智能体与多模态分析为核心，沉淀行业知识库，实现智能决策、自动执行与风险合规闭环。","stack":["行业大模型","智能体","多模态","知识库"],"benefit":"提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国计民生重点领域的应用场景。","metrics":[{"k":"技术主线","v":"行业大模型+智能体"},{"k":"应用目标","v":"降本增效/风险防控"}],"keywords":["以绿色账户助力减污降碳协同增效","行业大模型","智能体","知识库","数智赋能"],"summary":"【中国节能】以绿色账户助力减污降碳协同增效：大模型 · 智能体 · 多模态 · 行业知识库驱动的“其他行业”方向高价值场景，提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国。"},{"id":40,"batch":1,"cat":"其他行业","icon":"🌐","color":"#64748b","company":"中智集团","site":"https://www.ciic.com.cn","name":"AI数字人智能招聘面试","tech":"大模型 · 智能体 · 多模态 · 行业知识库","scenario":"面向“AI数字人智能招聘面试”场景，将AI与金融、环保、人力、遥感、合规、文旅、教育等业务深度融合，构建行业智能化应用。","pain":"业务知识密集、流程复杂，传统模式依赖人工经验，信息获取与分析效率低，合规与风险管理成本高。","solution":"围绕“AI数字人智能招聘面试”，以行业大模型、智能体与多模态分析为核心，沉淀行业知识库，实现智能决策、自动执行与风险合规闭环。","stack":["行业大模型","智能体","多模态","知识库"],"benefit":"提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国计民生重点领域的应用场景。","metrics":[{"k":"技术主线","v":"行业大模型+智能体"},{"k":"应用目标","v":"降本增效/风险防控"}],"keywords":["AI数字人智能招聘面试","行业大模型","智能体","知识库","数智赋能"],"summary":"【中智集团】AI数字人智能招聘面试：大模型 · 智能体 · 多模态 · 行业知识库驱动的“其他行业”方向高价值场景，提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国。"},{"id":41,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"航天科技","site":"https://www.spacechina.com","name":"飞行器地面试验场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“飞行器地面试验场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“飞行器地面试验场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["飞行器地面试验场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【航天科技】飞行器地面试验场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":42,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"航天科工","site":"https://www.casic.com","name":"热处理工艺智能生成场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“热处理工艺智能生成场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“热处理工艺智能生成场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["热处理工艺智能生成场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【航天科工】热处理工艺智能生成场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":43,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"航空工业集团","site":"https://www.avic.com","name":"电路图智能审查场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“电路图智能审查场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“电路图智能审查场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["电路图智能审查场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【航空工业集团】电路图智能审查场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":44,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"中国移动","site":"https://www.chinamobile.com","name":"AI赋能汽车智能制造场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“AI赋能汽车智能制造场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“AI赋能汽车智能制造场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["AI赋能汽车智能制造场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【中国移动】AI赋能汽车智能制造场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":45,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"东风公司","site":"https://www.dfmc.com.cn","name":"基于AI大模型的天元智驾量产平台","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“基于AI大模型的天元智驾量产平台”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“基于AI大模型的天元智驾量产平台”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["基于AI大模型的天元智驾量产平台","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【东风公司】基于AI大模型的天元智驾量产平台：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":46,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"国机集团","site":"https://www.sinomach.com.cn","name":"AI驱动的自适应柔性打磨生产线场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“AI驱动的自适应柔性打磨生产线场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“AI驱动的自适应柔性打磨生产线场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["AI驱动的自适应柔性打磨生产线场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【国机集团】AI驱动的自适应柔性打磨生产线场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":47,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"东方电气集团","site":"https://www.dongfang.com","name":"高端能源装备制造智能设计和工艺场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“高端能源装备制造智能设计和工艺场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“高端能源装备制造智能设计和工艺场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["高端能源装备制造智能设计和工艺场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【东方电气集团】高端能源装备制造智能设计和工艺场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":48,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"中国宝武","site":"https://www.baowugroup.com","name":"炼钢转炉冶炼“AI炉长”场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“炼钢转炉冶炼“AI炉长”场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“炼钢转炉冶炼“AI炉长”场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["炼钢转炉冶炼“AI炉长”场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【中国宝武】炼钢转炉冶炼“AI炉长”场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":49,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"中国宝武","site":"https://www.baowugroup.com","name":"冶金冷轧连续退火“AI主操”场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“冶金冷轧连续退火“AI主操”场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“冶金冷轧连续退火“AI主操”场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["冶金冷轧连续退火“AI主操”场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【中国宝武】冶金冷轧连续退火“AI主操”场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":50,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"中国商飞","site":"https://www.comac.cc","name":"民机智能运维和故障排查操作场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“民机智能运维和故障排查操作场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“民机智能运维和故障排查操作场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["民机智能运维和故障排查操作场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【中国商飞】民机智能运维和故障排查操作场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":51,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"中煤集团","site":"https://www.chinacoal.com","name":"制造业智能焊接新工艺场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“制造业智能焊接新工艺场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“制造业智能焊接新工艺场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["制造业智能焊接新工艺场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【中煤集团】制造业智能焊接新工艺场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":52,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"中国钢研","site":"https://www.cisri.com","name":"钢铁行业钢管力学性能预测场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“钢铁行业钢管力学性能预测场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“钢铁行业钢管力学性能预测场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["钢铁行业钢管力学性能预测场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【中国钢研】钢铁行业钢管力学性能预测场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":53,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"中国有色集团","site":"https://www.cnmc.com.cn","name":"AI+智能磨矿场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向“AI+智能磨矿场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕“AI+智能磨矿场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["AI+智能磨矿场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【中国有色集团】AI+智能磨矿场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":54,"batch":2,"cat":"工业制造","icon":"🏭","color":"#1d4ed8","company":"中国中车集团","site":"https://www.crrcgc.cc","name":"“新轮·九章”轨道交通车辆智能健康管理场景","tech":"机器视觉 · 工业大模型 · 数字孪生 · 智能控制","scenario":"面向““新轮·九章”轨道交通车辆智能健康管理场景”场景，将人工智能深度嵌入研发设计、工艺优化、生产制造与质量管控全流程，构建数据驱动的智能制造应用。","pain":"传统制造高度依赖人工经验与抽样检验，工艺参数波动大、质量缺陷难以及时发现，跨工序数据割裂导致优化滞后、试错成本高。","solution":"围绕““新轮·九章”轨道交通车辆智能健康管理场景”，以工业大模型与机器视觉为核心，贯通设备实时数据、工艺知识与历史样本，实现关键环节自动检测、智能预测、参数寻优与闭环控制，推动生产从“经验驱动”走向“数据+模型驱动”。","stack":["工业大模型","机器视觉","数字孪生","智能制造"],"benefit":"提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试错周期，形成可复制、可推广的行业级AI解决方案。","metrics":[{"k":"技术主线","v":"工业大模型+机器视觉"},{"k":"应用目标","v":"提质降本增效"}],"keywords":["“新轮","九章”轨道交通车辆智能健康管理场景","智能制造","工艺优化","质量检测","预测性维护"],"summary":"【中国中车集团】“新轮·九章”轨道交通车辆智能健康管理场景：机器视觉 · 工业大模型 · 数字孪生 · 智能控制驱动的“工业制造”方向高价值场景，提升质量一致性与生产效率，降低人工依赖与能耗成本，缩短研发试。"},{"id":55,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中国石油","site":"https://www.cnpc.com.cn","name":"页岩油气储层改造智能化场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“页岩油气储层改造智能化场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“页岩油气储层改造智能化场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["页岩油气储层改造智能化场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中国石油】页岩油气储层改造智能化场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":56,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中国石化","site":"http://www.sinopecgroup.com","name":"AI辅助润滑油脂产品研发场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“AI辅助润滑油脂产品研发场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“AI辅助润滑油脂产品研发场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["AI辅助润滑油脂产品研发场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中国石化】AI辅助润滑油脂产品研发场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":57,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中国海油","site":"https://www.cnooc.com.cn","name":"海上油田生产智能注采场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“海上油田生产智能注采场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“海上油田生产智能注采场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["海上油田生产智能注采场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中国海油】海上油田生产智能注采场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":58,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"国家管网集团","site":"https://www.pipechina.com.cn","name":"油气管网动设备智能运维场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“油气管网动设备智能运维场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“油气管网动设备智能运维场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["油气管网动设备智能运维场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【国家管网集团】油气管网动设备智能运维场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":59,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"国家电网","site":"https://www.sgcc.com.cn","name":"分布式光伏智能巡控场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“分布式光伏智能巡控场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“分布式光伏智能巡控场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["分布式光伏智能巡控场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【国家电网】分布式光伏智能巡控场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":60,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"国家电网","site":"https://www.sgcc.com.cn","name":"新型电力系统下虚拟电厂智能聚合调控场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“新型电力系统下虚拟电厂智能聚合调控场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“新型电力系统下虚拟电厂智能聚合调控场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["新型电力系统下虚拟电厂智能聚合调控场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【国家电网】新型电力系统下虚拟电厂智能聚合调控场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":61,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"南方电网","site":"https://www.csg.cn","name":"“大瓦特·天象”电力气象大模型应用场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向““大瓦特·天象”电力气象大模型应用场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕““大瓦特·天象”电力气象大模型应用场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["“大瓦特","天象”电力气象大模型应用场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【南方电网】“大瓦特·天象”电力气象大模型应用场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":62,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"南方电网","site":"https://www.csg.cn","name":"基于车桩路网互动智能体的能源交通融合场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“基于车桩路网互动智能体的能源交通融合场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“基于车桩路网互动智能体的能源交通融合场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["基于车桩路网互动智能体的能源交通融合场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【南方电网】基于车桩路网互动智能体的能源交通融合场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":63,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中国华能","site":"https://www.chng.com.cn","name":"规模化风电机组故障智能预警与检修决策场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“规模化风电机组故障智能预警与检修决策场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“规模化风电机组故障智能预警与检修决策场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["规模化风电机组故障智能预警与检修决策场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中国华能】规模化风电机组故障智能预警与检修决策场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":64,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中国华电","site":"https://www.chd.com.cn","name":"水电智能调度运行智能体应用场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“水电智能调度运行智能体应用场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“水电智能调度运行智能体应用场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["水电智能调度运行智能体应用场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中国华电】水电智能调度运行智能体应用场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":65,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"国家电投","site":"https://www.spic.com.cn","name":"跨等级火电机组设备智能故障预警诊断场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“跨等级火电机组设备智能故障预警诊断场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“跨等级火电机组设备智能故障预警诊断场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["跨等级火电机组设备智能故障预警诊断场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【国家电投】跨等级火电机组设备智能故障预警诊断场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":66,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"国家能源集团","site":"https://www.chnenergy.com.cn","name":"风电智能感知与生产运营场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“风电智能感知与生产运营场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“风电智能感知与生产运营场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["风电智能感知与生产运营场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【国家能源集团】风电智能感知与生产运营场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":67,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"国家能源集团","site":"https://www.chnenergy.com.cn","name":"井工煤矿综采工作面智能截割规划场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“井工煤矿综采工作面智能截割规划场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“井工煤矿综采工作面智能截割规划场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["井工煤矿综采工作面智能截割规划场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【国家能源集团】井工煤矿综采工作面智能截割规划场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":68,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中国南水北调","site":"https://www.csnwd.com.cn","name":"调水工程智慧运行管理场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“调水工程智慧运行管理场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“调水工程智慧运行管理场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["调水工程智慧运行管理场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中国南水北调】调水工程智慧运行管理场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":69,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中广核","site":"https://www.cgnpc.com.cn","name":"海上风电机组智慧运维感知预测决策一体化场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“海上风电机组智慧运维感知预测决策一体化场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“海上风电机组智慧运维感知预测决策一体化场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["海上风电机组智慧运维感知预测决策一体化场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中广核】海上风电机组智慧运维感知预测决策一体化场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":70,"batch":2,"cat":"智慧能源","icon":"⚡","color":"#f59e0b","company":"中国绿发","site":"https://www.cgdg.com","name":"新能源全生命周期数智化运营场景","tech":"大模型 · 智能预测 · 调度优化 · 智能巡检","scenario":"面向“新能源全生命周期数智化运营场景”场景，围绕能源生产、输配、调度与运维全链条，构建预测、推演、优化与处置一体化的智慧能源应用。","pain":"能源系统规模庞大、工况复杂多变，传统方法在预测精度、调度效率与风险预警方面存在瓶颈，极端天气与波动工况下人工决策压力大。","solution":"围绕“新能源全生命周期数智化运营场景”，以能源大模型与机理模型融合为基础，接入多源实时数据，实现发电/负荷/资源的高精度预测、运行方式智能推演、调度策略自动寻优与设备智能巡检处置。","stack":["能源大模型","智能预测","调度优化","智能巡检"],"benefit":"提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行风险与人工处置成本，支撑新型能源体系安全高效运行。","metrics":[{"k":"技术主线","v":"大模型+机理融合"},{"k":"应用目标","v":"预测更准/调度更优"}],"keywords":["新能源全生命周期数智化运营场景","能源大模型","智能预测","调度优化","设备巡检"],"summary":"【中国绿发】新能源全生命周期数智化运营场景：大模型 · 智能预测 · 调度优化 · 智能巡检驱动的“智慧能源”方向高价值场景，提升能源系统预测精度与调度效率，增强电网/管网韧性，降低运行。"},{"id":71,"batch":2,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国华能","site":"https://www.chng.com.cn","name":"露天矿山无人电动矿卡智能绿色融合运输场景","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“露天矿山无人电动矿卡智能绿色融合运输场景”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“露天矿山无人电动矿卡智能绿色融合运输场景”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["露天矿山无人电动矿卡智能绿色融合运输场景","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国华能】露天矿山无人电动矿卡智能绿色融合运输场景：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":72,"batch":2,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国电信","site":"https://www.chinatelecom.com.cn","name":"基于5G-A与AI的全域低空智联网场景","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“基于5G-A与AI的全域低空智联网场景”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“基于5G-A与AI的全域低空智联网场景”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["基于5G","A与AI的全域低空智联网场景","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国电信】基于5G-A与AI的全域低空智联网场景：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":73,"batch":2,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国一汽","site":"https://www.faw.com.cn","name":"红旗智能驾驶感知大模型赋能场景","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“红旗智能驾驶感知大模型赋能场景”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“红旗智能驾驶感知大模型赋能场景”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["红旗智能驾驶感知大模型赋能场景","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国一汽】红旗智能驾驶感知大模型赋能场景：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":74,"batch":2,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国远洋海运","site":"https://www.coscoshipping.com","name":"以海运为核心的汽车供应链全链智能场景","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“以海运为核心的汽车供应链全链智能场景”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“以海运为核心的汽车供应链全链智能场景”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["以海运为核心的汽车供应链全链智能场景","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国远洋海运】以海运为核心的汽车供应链全链智能场景：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":75,"batch":2,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国通号","site":"https://www.crsc.cn","name":"低空政务一网统飞运营服务场景","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“低空政务一网统飞运营服务场景”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“低空政务一网统飞运营服务场景”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["低空政务一网统飞运营服务场景","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国通号】低空政务一网统飞运营服务场景：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":76,"batch":2,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国中铁","site":"https://www.crec.cn","name":"铁路线路规划与智能选线场景","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“铁路线路规划与智能选线场景”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“铁路线路规划与智能选线场景”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["铁路线路规划与智能选线场景","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国中铁】铁路线路规划与智能选线场景：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":77,"batch":2,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国铁建","site":"https://www.crcc.cn","name":"陆路交通总体方案智能设计场景","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“陆路交通总体方案智能设计场景”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“陆路交通总体方案智能设计场景”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["陆路交通总体方案智能设计场景","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国铁建】陆路交通总体方案智能设计场景：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":78,"batch":2,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国航信","site":"https://www.travelsky.net","name":"民航运价智能中枢与自主决策场景","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“民航运价智能中枢与自主决策场景”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“民航运价智能中枢与自主决策场景”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["民航运价智能中枢与自主决策场景","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国航信】民航运价智能中枢与自主决策场景：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":79,"batch":2,"cat":"交通物流","icon":"🚢","color":"#0891b2","company":"中国数联物流","site":"https://www.chinaunidata.com","name":"物流基础设施全域网格化智能管控场景","tech":"自动驾驶 · 智能调度 · 数字孪生 · 大模型","scenario":"面向“物流基础设施全域网格化智能管控场景”场景，将AI应用于车辆、船舶、轨交、民航与物流网络，构建智能驾驶、智能运营与智能组网应用。","pain":"交通物流场景开放、动态、强安全约束，传统调度依赖人工经验，运行效率与安全水平受制于复杂环境感知与协同决策能力不足。","solution":"围绕“物流基础设施全域网格化智能管控场景”，以多源感知、端云协同、决策大模型与数字孪生为核心，实现环境智能感知、路径/工况智能规划、运力智能组网与全流程数字化运营。","stack":["自动驾驶","智能调度","数字孪生","多式联运"],"benefit":"提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主决策能力，支撑智慧交通与多式联运发展。","metrics":[{"k":"技术主线","v":"感知+决策大模型"},{"k":"应用目标","v":"安全增效/智能组网"}],"keywords":["物流基础设施全域网格化智能管控场景","智能驾驶","智能调度","数字孪生","智慧物流"],"summary":"【中国数联物流】物流基础设施全域网格化智能管控场景：自动驾驶 · 智能调度 · 数字孪生 · 大模型驱动的“交通物流”方向高价值场景，提升运输效率与安全性，降低能耗与运营成本，增强复杂环境下自主。"},{"id":80,"batch":2,"cat":"信息通信","icon":"📡","color":"#e11d48","company":"中国电信","site":"https://www.chinatelecom.com.cn","name":"网络大模型赋能云网智慧营销场景","tech":"通信大模型 · 云网智能 · 智能监管 · 数智治理","scenario":"面向“网络大模型赋能云网智慧营销场景”场景，将AI应用于通信网络、云平台、安全防护与数字化治理，构建云网协同的智能应用。","pain":"云网规模巨大、业务复杂、安全威胁多变，传统运维与监管依赖人工经验，海量数据难以实时洞察，合规与治理成本高。","solution":"围绕“网络大模型赋能云网智慧营销场景”，以通信大模型、知识图谱与智能体协同为核心，打通云网数据，实现智能监测、自动处置、穿透式监管与数智化治理。","stack":["通信大模型","云网智能","智能监管","数智治理"],"benefit":"提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推动信息通信基础设施智能化升级。","metrics":[{"k":"技术主线","v":"通信大模型+智能体"},{"k":"应用目标","v":"智能运维/穿透监管"}],"keywords":["网络大模型赋能云网智慧营销场景","云网智能","智能运维","穿透监管","数智治理"],"summary":"【中国电信】网络大模型赋能云网智慧营销场景：通信大模型 · 云网智能 · 智能监管 · 数智治理驱动的“信息通信”方向高价值场景，提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推。"},{"id":81,"batch":2,"cat":"信息通信","icon":"📡","color":"#e11d48","company":"中国电子","site":"https://www.cec.com.cn","name":"智能软件工厂驱动软件生产技改场景","tech":"通信大模型 · 云网智能 · 智能监管 · 数智治理","scenario":"面向“智能软件工厂驱动软件生产技改场景”场景，将AI应用于通信网络、云平台、安全防护与数字化治理，构建云网协同的智能应用。","pain":"云网规模巨大、业务复杂、安全威胁多变，传统运维与监管依赖人工经验，海量数据难以实时洞察，合规与治理成本高。","solution":"围绕“智能软件工厂驱动软件生产技改场景”，以通信大模型、知识图谱与智能体协同为核心，打通云网数据，实现智能监测、自动处置、穿透式监管与数智化治理。","stack":["通信大模型","云网智能","智能监管","数智治理"],"benefit":"提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推动信息通信基础设施智能化升级。","metrics":[{"k":"技术主线","v":"通信大模型+智能体"},{"k":"应用目标","v":"智能运维/穿透监管"}],"keywords":["智能软件工厂驱动软件生产技改场景","云网智能","智能运维","穿透监管","数智治理"],"summary":"【中国电子】智能软件工厂驱动软件生产技改场景：通信大模型 · 云网智能 · 智能监管 · 数智治理驱动的“信息通信”方向高价值场景，提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推。"},{"id":82,"batch":2,"cat":"信息通信","icon":"📡","color":"#e11d48","company":"中咨公司","site":"https://www.ciecc.com.cn","name":"智能咨询评估系统赋能工程项目应用场景","tech":"通信大模型 · 云网智能 · 智能监管 · 数智治理","scenario":"面向“智能咨询评估系统赋能工程项目应用场景”场景，将AI应用于通信网络、云平台、安全防护与数字化治理，构建云网协同的智能应用。","pain":"云网规模巨大、业务复杂、安全威胁多变，传统运维与监管依赖人工经验，海量数据难以实时洞察，合规与治理成本高。","solution":"围绕“智能咨询评估系统赋能工程项目应用场景”，以通信大模型、知识图谱与智能体协同为核心，打通云网数据，实现智能监测、自动处置、穿透式监管与数智化治理。","stack":["通信大模型","云网智能","智能监管","数智治理"],"benefit":"提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推动信息通信基础设施智能化升级。","metrics":[{"k":"技术主线","v":"通信大模型+智能体"},{"k":"应用目标","v":"智能运维/穿透监管"}],"keywords":["智能咨询评估系统赋能工程项目应用场景","云网智能","智能运维","穿透监管","数智治理"],"summary":"【中咨公司】智能咨询评估系统赋能工程项目应用场景：通信大模型 · 云网智能 · 智能监管 · 数智治理驱动的“信息通信”方向高价值场景，提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推。"},{"id":83,"batch":2,"cat":"信息通信","icon":"📡","color":"#e11d48","company":"中智公司","site":"https://www.ciic.com.cn","name":"智能数字员工驱动的人才就业服务平台","tech":"通信大模型 · 云网智能 · 智能监管 · 数智治理","scenario":"面向“智能数字员工驱动的人才就业服务平台”场景，将AI应用于通信网络、云平台、安全防护与数字化治理，构建云网协同的智能应用。","pain":"云网规模巨大、业务复杂、安全威胁多变，传统运维与监管依赖人工经验，海量数据难以实时洞察，合规与治理成本高。","solution":"围绕“智能数字员工驱动的人才就业服务平台”，以通信大模型、知识图谱与智能体协同为核心，打通云网数据，实现智能监测、自动处置、穿透式监管与数智化治理。","stack":["通信大模型","云网智能","智能监管","数智治理"],"benefit":"提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推动信息通信基础设施智能化升级。","metrics":[{"k":"技术主线","v":"通信大模型+智能体"},{"k":"应用目标","v":"智能运维/穿透监管"}],"keywords":["智能数字员工驱动的人才就业服务平台","云网智能","智能运维","穿透监管","数智治理"],"summary":"【中智公司】智能数字员工驱动的人才就业服务平台：通信大模型 · 云网智能 · 智能监管 · 数智治理驱动的“信息通信”方向高价值场景，提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推。"},{"id":84,"batch":2,"cat":"信息通信","icon":"📡","color":"#e11d48","company":"中国铁塔","site":"https://www.china-tower.com","name":"数智物联综合治理场景","tech":"通信大模型 · 云网智能 · 智能监管 · 数智治理","scenario":"面向“数智物联综合治理场景”场景，将AI应用于通信网络、云平台、安全防护与数字化治理，构建云网协同的智能应用。","pain":"云网规模巨大、业务复杂、安全威胁多变，传统运维与监管依赖人工经验，海量数据难以实时洞察，合规与治理成本高。","solution":"围绕“数智物联综合治理场景”，以通信大模型、知识图谱与智能体协同为核心，打通云网数据，实现智能监测、自动处置、穿透式监管与数智化治理。","stack":["通信大模型","云网智能","智能监管","数智治理"],"benefit":"提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推动信息通信基础设施智能化升级。","metrics":[{"k":"技术主线","v":"通信大模型+智能体"},{"k":"应用目标","v":"智能运维/穿透监管"}],"keywords":["数智物联综合治理场景","云网智能","智能运维","穿透监管","数智治理"],"summary":"【中国铁塔】数智物联综合治理场景：通信大模型 · 云网智能 · 智能监管 · 数智治理驱动的“信息通信”方向高价值场景，提升云网运营效率与安全防护能力，增强监管穿透力与合规水平，推。"},{"id":85,"batch":2,"cat":"医疗卫生","icon":"🩺","color":"#10b981","company":"中国联通","site":"https://www.chinaunicom.com.cn","name":"儿科医生精准辅助诊疗场景","tech":"医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控","scenario":"面向“儿科医生精准辅助诊疗场景”场景，将AI应用于医疗服务、健康管理、医药研发与质量管控，构建临床与研发协同的智能医疗应用。","pain":"优质医疗资源分布不均，影像/检验人工质控压力大，药物研发周期长、成功率低，临床决策对医生经验依赖度高。","solution":"围绕“儿科医生精准辅助诊疗场景”，以医疗大模型、多模态分析与AI4S为核心，融合影像、检验、病历与药理数据，实现智能辅助诊疗、智能质控、药物设计与临床评估加速。","stack":["医疗大模型","辅助诊疗","新药研发","智能质控"],"benefit":"提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研发成本，推动医疗健康服务提质扩容。","metrics":[{"k":"技术主线","v":"医疗大模型+AI4S"},{"k":"应用目标","v":"辅助诊疗/加速研发"}],"keywords":["儿科医生精准辅助诊疗场景","医疗AI","辅助诊疗","药物研发","智能质控"],"summary":"【中国联通】儿科医生精准辅助诊疗场景：医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控驱动的“医疗卫生”方向高价值场景，提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研。"},{"id":86,"batch":2,"cat":"医疗卫生","icon":"🩺","color":"#10b981","company":"招商局集团","site":"https://www.cmhk.com","name":"肺癌/肺结节微无创一体化手术机器人","tech":"医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控","scenario":"面向“肺癌/肺结节微无创一体化手术机器人”场景，将AI应用于医疗服务、健康管理、医药研发与质量管控，构建临床与研发协同的智能医疗应用。","pain":"优质医疗资源分布不均，影像/检验人工质控压力大，药物研发周期长、成功率低，临床决策对医生经验依赖度高。","solution":"围绕“肺癌/肺结节微无创一体化手术机器人”，以医疗大模型、多模态分析与AI4S为核心，融合影像、检验、病历与药理数据，实现智能辅助诊疗、智能质控、药物设计与临床评估加速。","stack":["医疗大模型","辅助诊疗","新药研发","智能质控"],"benefit":"提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研发成本，推动医疗健康服务提质扩容。","metrics":[{"k":"技术主线","v":"医疗大模型+AI4S"},{"k":"应用目标","v":"辅助诊疗/加速研发"}],"keywords":["肺癌","肺结节微无创一体化手术机器人","医疗AI","辅助诊疗","药物研发","智能质控"],"summary":"【招商局集团】肺癌/肺结节微无创一体化手术机器人：医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控驱动的“医疗卫生”方向高价值场景，提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研。"},{"id":87,"batch":2,"cat":"医疗卫生","icon":"🩺","color":"#10b981","company":"华润集团","site":"https://www.crc.com.hk","name":"面向制药生产的AI质量在线精准检测场景","tech":"医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控","scenario":"面向“面向制药生产的AI质量在线精准检测场景”场景，将AI应用于医疗服务、健康管理、医药研发与质量管控，构建临床与研发协同的智能医疗应用。","pain":"优质医疗资源分布不均，影像/检验人工质控压力大，药物研发周期长、成功率低，临床决策对医生经验依赖度高。","solution":"围绕“面向制药生产的AI质量在线精准检测场景”，以医疗大模型、多模态分析与AI4S为核心，融合影像、检验、病历与药理数据，实现智能辅助诊疗、智能质控、药物设计与临床评估加速。","stack":["医疗大模型","辅助诊疗","新药研发","智能质控"],"benefit":"提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研发成本，推动医疗健康服务提质扩容。","metrics":[{"k":"技术主线","v":"医疗大模型+AI4S"},{"k":"应用目标","v":"辅助诊疗/加速研发"}],"keywords":["面向制药生产的AI质量在线精准检测场景","医疗AI","辅助诊疗","药物研发","智能质控"],"summary":"【华润集团】面向制药生产的AI质量在线精准检测场景：医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控驱动的“医疗卫生”方向高价值场景，提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研。"},{"id":88,"batch":2,"cat":"医疗卫生","icon":"🩺","color":"#10b981","company":"国药集团","site":"https://www.sinopharm.com","name":"AI辅助智能审方护航零售终端医保基金安全场景","tech":"医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控","scenario":"面向“AI辅助智能审方护航零售终端医保基金安全场景”场景，将AI应用于医疗服务、健康管理、医药研发与质量管控，构建临床与研发协同的智能医疗应用。","pain":"优质医疗资源分布不均，影像/检验人工质控压力大，药物研发周期长、成功率低，临床决策对医生经验依赖度高。","solution":"围绕“AI辅助智能审方护航零售终端医保基金安全场景”，以医疗大模型、多模态分析与AI4S为核心，融合影像、检验、病历与药理数据，实现智能辅助诊疗、智能质控、药物设计与临床评估加速。","stack":["医疗大模型","辅助诊疗","新药研发","智能质控"],"benefit":"提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研发成本，推动医疗健康服务提质扩容。","metrics":[{"k":"技术主线","v":"医疗大模型+AI4S"},{"k":"应用目标","v":"辅助诊疗/加速研发"}],"keywords":["AI辅助智能审方护航零售终端医保基金安全场景","医疗AI","辅助诊疗","药物研发","智能质控"],"summary":"【国药集团】AI辅助智能审方护航零售终端医保基金安全场景：医疗大模型 · 辅助诊疗 · 药物研发 · 智能质控驱动的“医疗卫生”方向高价值场景，提升诊疗同质化水平与质控效率，缩短新药研发与评价周期，降低研。"},{"id":89,"batch":2,"cat":"农业农村","icon":"🌾","color":"#22c55e","company":"中国中化","site":"https://www.sinochem.com","name":"AI赋能生物育种研发全链条场景","tech":"智慧种植 · 智能检验 · 生物育种 · 商情研判","scenario":"面向“AI赋能生物育种研发全链条场景”场景，将AI应用于粮食种植、收储、检验与育种，构建全链条智慧农业应用。","pain":"农业生产受气候、土壤等多因素影响，传统种植依赖经验、检验依赖人工，育种周期长，市场研判滞后，稳产保供压力大。","solution":"围绕“AI赋能生物育种研发全链条场景”，以遥感、图像识别、农业大模型与智能决策为核心，实现种植管理智能决策、质量智能检验、育种研发加速与商情预警研判。","stack":["智慧农业","智能检验","生物育种","商情研判"],"benefit":"提升粮食产量与质量水平，降低人工与损耗，增强稳产保供与市场研判能力，保障粮食安全。","metrics":[{"k":"技术主线","v":"农业大模型+智能检验"},{"k":"应用目标","v":"稳产保供/提质增效"}],"keywords":["AI赋能生物育种研发全链条场景","智慧农业","智能检验","生物育种","粮食安全"],"summary":"【中国中化】AI赋能生物育种研发全链条场景：智慧种植 · 智能检验 · 生物育种 · 商情研判驱动的“农业农村”方向高价值场景，提升粮食产量与质量水平，降低人工与损耗，增强稳产保供与市场研。"},{"id":90,"batch":2,"cat":"农业农村","icon":"🌾","color":"#22c55e","company":"中粮集团","site":"https://www.cofco.com","name":"农粮商品智慧商情研判预警决策场景","tech":"智慧种植 · 智能检验 · 生物育种 · 商情研判","scenario":"面向“农粮商品智慧商情研判预警决策场景”场景，将AI应用于粮食种植、收储、检验与育种，构建全链条智慧农业应用。","pain":"农业生产受气候、土壤等多因素影响，传统种植依赖经验、检验依赖人工，育种周期长，市场研判滞后，稳产保供压力大。","solution":"围绕“农粮商品智慧商情研判预警决策场景”，以遥感、图像识别、农业大模型与智能决策为核心，实现种植管理智能决策、质量智能检验、育种研发加速与商情预警研判。","stack":["智慧农业","智能检验","生物育种","商情研判"],"benefit":"提升粮食产量与质量水平，降低人工与损耗，增强稳产保供与市场研判能力，保障粮食安全。","metrics":[{"k":"技术主线","v":"农业大模型+智能检验"},{"k":"应用目标","v":"稳产保供/提质增效"}],"keywords":["农粮商品智慧商情研判预警决策场景","智慧农业","智能检验","生物育种","粮食安全"],"summary":"【中粮集团】农粮商品智慧商情研判预警决策场景：智慧种植 · 智能检验 · 生物育种 · 商情研判驱动的“农业农村”方向高价值场景，提升粮食产量与质量水平，降低人工与损耗，增强稳产保供与市场研。"},{"id":91,"batch":2,"cat":"农业农村","icon":"🌾","color":"#22c55e","company":"中储粮集团","site":"https://www.sinograin.com.cn","name":"数智化粮库场景","tech":"智慧种植 · 智能检验 · 生物育种 · 商情研判","scenario":"面向“数智化粮库场景”场景，将AI应用于粮食种植、收储、检验与育种，构建全链条智慧农业应用。","pain":"农业生产受气候、土壤等多因素影响，传统种植依赖经验、检验依赖人工，育种周期长，市场研判滞后，稳产保供压力大。","solution":"围绕“数智化粮库场景”，以遥感、图像识别、农业大模型与智能决策为核心，实现种植管理智能决策、质量智能检验、育种研发加速与商情预警研判。","stack":["智慧农业","智能检验","生物育种","商情研判"],"benefit":"提升粮食产量与质量水平，降低人工与损耗，增强稳产保供与市场研判能力，保障粮食安全。","metrics":[{"k":"技术主线","v":"农业大模型+智能检验"},{"k":"应用目标","v":"稳产保供/提质增效"}],"keywords":["数智化粮库场景","智慧农业","智能检验","生物育种","粮食安全"],"summary":"【中储粮集团】数智化粮库场景：智慧种植 · 智能检验 · 生物育种 · 商情研判驱动的“农业农村”方向高价值场景，提升粮食产量与质量水平，降低人工与损耗，增强稳产保供与市场研。"},{"id":92,"batch":2,"cat":"智能建造","icon":"🏗️","color":"#0ea5e9","company":"中国移动","site":"https://www.chinamobile.com","name":"AI大模型赋能数字孪生水利建设场景","tech":"生成式设计 · 智能施工 · 数字孪生 · 工程大模型","scenario":"面向“AI大模型赋能数字孪生水利建设场景”场景，将AI应用于建筑/基础设施的设计、施工与运维，构建智能建造全链条应用。","pain":"工程建设条件复杂、安全风险高、质量管控难，传统设计依赖人工反复试算，施工组织与设备控制智能化水平不足。","solution":"围绕“AI大模型赋能数字孪生水利建设场景”，以生成式AI设计、工程大模型与数字孪生为核心，实现结构智能设计、施工过程智能管控、装备自主作业与全生命周期数字化管理。","stack":["生成式设计","智能施工","数字孪生","工程大模型"],"benefit":"缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推动建造方式向工业化、数字化、智能化转型。","metrics":[{"k":"技术主线","v":"生成式设计+数字孪生"},{"k":"应用目标","v":"智能设计/安全施工"}],"keywords":["AI大模型赋能数字孪生水利建设场景","智能建造","生成式设计","数字孪生","工程大模型"],"summary":"【中国移动】AI大模型赋能数字孪生水利建设场景：生成式设计 · 智能施工 · 数字孪生 · 工程大模型驱动的“智能建造”方向高价值场景，缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推。"},{"id":93,"batch":2,"cat":"智能建造","icon":"🏗️","color":"#0ea5e9","company":"中国建筑","site":"https://www.cscec.com","name":"钢结构智能制造全链条一体化场景","tech":"生成式设计 · 智能施工 · 数字孪生 · 工程大模型","scenario":"面向“钢结构智能制造全链条一体化场景”场景，将AI应用于建筑/基础设施的设计、施工与运维，构建智能建造全链条应用。","pain":"工程建设条件复杂、安全风险高、质量管控难，传统设计依赖人工反复试算，施工组织与设备控制智能化水平不足。","solution":"围绕“钢结构智能制造全链条一体化场景”，以生成式AI设计、工程大模型与数字孪生为核心，实现结构智能设计、施工过程智能管控、装备自主作业与全生命周期数字化管理。","stack":["生成式设计","智能施工","数字孪生","工程大模型"],"benefit":"缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推动建造方式向工业化、数字化、智能化转型。","metrics":[{"k":"技术主线","v":"生成式设计+数字孪生"},{"k":"应用目标","v":"智能设计/安全施工"}],"keywords":["钢结构智能制造全链条一体化场景","智能建造","生成式设计","数字孪生","工程大模型"],"summary":"【中国建筑】钢结构智能制造全链条一体化场景：生成式设计 · 智能施工 · 数字孪生 · 工程大模型驱动的“智能建造”方向高价值场景，缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推。"},{"id":94,"batch":2,"cat":"智能建造","icon":"🏗️","color":"#0ea5e9","company":"中国建研院","site":"https://www.cabr.com.cn","name":"建筑智能结构设计场景","tech":"生成式设计 · 智能施工 · 数字孪生 · 工程大模型","scenario":"面向“建筑智能结构设计场景”场景，将AI应用于建筑/基础设施的设计、施工与运维，构建智能建造全链条应用。","pain":"工程建设条件复杂、安全风险高、质量管控难，传统设计依赖人工反复试算，施工组织与设备控制智能化水平不足。","solution":"围绕“建筑智能结构设计场景”，以生成式AI设计、工程大模型与数字孪生为核心，实现结构智能设计、施工过程智能管控、装备自主作业与全生命周期数字化管理。","stack":["生成式设计","智能施工","数字孪生","工程大模型"],"benefit":"缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推动建造方式向工业化、数字化、智能化转型。","metrics":[{"k":"技术主线","v":"生成式设计+数字孪生"},{"k":"应用目标","v":"智能设计/安全施工"}],"keywords":["建筑智能结构设计场景","智能建造","生成式设计","数字孪生","工程大模型"],"summary":"【中国建研院】建筑智能结构设计场景：生成式设计 · 智能施工 · 数字孪生 · 工程大模型驱动的“智能建造”方向高价值场景，缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推。"},{"id":95,"batch":2,"cat":"智能建造","icon":"🏗️","color":"#0ea5e9","company":"中交集团","site":"https://www.cccc.com.cn","name":"“交融·潜龙”盾构智能决策与知识引擎场景","tech":"生成式设计 · 智能施工 · 数字孪生 · 工程大模型","scenario":"面向““交融·潜龙”盾构智能决策与知识引擎场景”场景，将AI应用于建筑/基础设施的设计、施工与运维，构建智能建造全链条应用。","pain":"工程建设条件复杂、安全风险高、质量管控难，传统设计依赖人工反复试算，施工组织与设备控制智能化水平不足。","solution":"围绕““交融·潜龙”盾构智能决策与知识引擎场景”，以生成式AI设计、工程大模型与数字孪生为核心，实现结构智能设计、施工过程智能管控、装备自主作业与全生命周期数字化管理。","stack":["生成式设计","智能施工","数字孪生","工程大模型"],"benefit":"缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推动建造方式向工业化、数字化、智能化转型。","metrics":[{"k":"技术主线","v":"生成式设计+数字孪生"},{"k":"应用目标","v":"智能设计/安全施工"}],"keywords":["“交融","潜龙”盾构智能决策与知识引擎场景","智能建造","生成式设计","数字孪生","工程大模型"],"summary":"【中交集团】“交融·潜龙”盾构智能决策与知识引擎场景：生成式设计 · 智能施工 · 数字孪生 · 工程大模型驱动的“智能建造”方向高价值场景，缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推。"},{"id":96,"batch":2,"cat":"智能建造","icon":"🏗️","color":"#0ea5e9","company":"中国电建","site":"https://www.powerchina.cn","name":"大型复杂地下洞室群智能建造场景","tech":"生成式设计 · 智能施工 · 数字孪生 · 工程大模型","scenario":"面向“大型复杂地下洞室群智能建造场景”场景，将AI应用于建筑/基础设施的设计、施工与运维，构建智能建造全链条应用。","pain":"工程建设条件复杂、安全风险高、质量管控难，传统设计依赖人工反复试算，施工组织与设备控制智能化水平不足。","solution":"围绕“大型复杂地下洞室群智能建造场景”，以生成式AI设计、工程大模型与数字孪生为核心，实现结构智能设计、施工过程智能管控、装备自主作业与全生命周期数字化管理。","stack":["生成式设计","智能施工","数字孪生","工程大模型"],"benefit":"缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推动建造方式向工业化、数字化、智能化转型。","metrics":[{"k":"技术主线","v":"生成式设计+数字孪生"},{"k":"应用目标","v":"智能设计/安全施工"}],"keywords":["大型复杂地下洞室群智能建造场景","智能建造","生成式设计","数字孪生","工程大模型"],"summary":"【中国电建】大型复杂地下洞室群智能建造场景：生成式设计 · 智能施工 · 数字孪生 · 工程大模型驱动的“智能建造”方向高价值场景，缩短设计周期、提升施工质量与安全水平，降低工程风险与成本，推。"},{"id":97,"batch":2,"cat":"其他行业","icon":"🌐","color":"#64748b","company":"航天科技","site":"https://www.spacechina.com","name":"遥感星座场景","tech":"大模型 · 智能体 · 多模态 · 行业知识库","scenario":"面向“遥感星座场景”场景，将AI与金融、环保、人力、遥感、合规、文旅、教育等业务深度融合，构建行业智能化应用。","pain":"业务知识密集、流程复杂，传统模式依赖人工经验，信息获取与分析效率低，合规与风险管理成本高。","solution":"围绕“遥感星座场景”，以行业大模型、智能体与多模态分析为核心，沉淀行业知识库，实现智能决策、自动执行与风险合规闭环。","stack":["行业大模型","智能体","多模态","知识库"],"benefit":"提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国计民生重点领域的应用场景。","metrics":[{"k":"技术主线","v":"行业大模型+智能体"},{"k":"应用目标","v":"降本增效/风险防控"}],"keywords":["遥感星座场景","行业大模型","智能体","知识库","数智赋能"],"summary":"【航天科技】遥感星座场景：大模型 · 智能体 · 多模态 · 行业知识库驱动的“其他行业”方向高价值场景，提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国。"},{"id":98,"batch":2,"cat":"其他行业","icon":"🌐","color":"#64748b","company":"中国电科","site":"https://www.cetc.com.cn","name":"“星法”合规大模型筑牢企业大风控防线场景","tech":"大模型 · 智能体 · 多模态 · 行业知识库","scenario":"面向““星法”合规大模型筑牢企业大风控防线场景”场景，将AI与金融、环保、人力、遥感、合规、文旅、教育等业务深度融合，构建行业智能化应用。","pain":"业务知识密集、流程复杂，传统模式依赖人工经验，信息获取与分析效率低，合规与风险管理成本高。","solution":"围绕““星法”合规大模型筑牢企业大风控防线场景”，以行业大模型、智能体与多模态分析为核心，沉淀行业知识库，实现智能决策、自动执行与风险合规闭环。","stack":["行业大模型","智能体","多模态","知识库"],"benefit":"提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国计民生重点领域的应用场景。","metrics":[{"k":"技术主线","v":"行业大模型+智能体"},{"k":"应用目标","v":"降本增效/风险防控"}],"keywords":["“星法”合规大模型筑牢企业大风控防线场景","行业大模型","智能体","知识库","数智赋能"],"summary":"【中国电科】“星法”合规大模型筑牢企业大风控防线场景：大模型 · 智能体 · 多模态 · 行业知识库驱动的“其他行业”方向高价值场景，提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国。"},{"id":99,"batch":2,"cat":"其他行业","icon":"🌐","color":"#64748b","company":"中国旅游集团","site":"https://www.ctg.cn","name":"面向文旅行业的旅游服务多场景应用","tech":"大模型 · 智能体 · 多模态 · 行业知识库","scenario":"面向“面向文旅行业的旅游服务多场景应用”场景，将AI与金融、环保、人力、遥感、合规、文旅、教育等业务深度融合，构建行业智能化应用。","pain":"业务知识密集、流程复杂，传统模式依赖人工经验，信息获取与分析效率低，合规与风险管理成本高。","solution":"围绕“面向文旅行业的旅游服务多场景应用”，以行业大模型、智能体与多模态分析为核心，沉淀行业知识库，实现智能决策、自动执行与风险合规闭环。","stack":["行业大模型","智能体","多模态","知识库"],"benefit":"提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国计民生重点领域的应用场景。","metrics":[{"k":"技术主线","v":"行业大模型+智能体"},{"k":"应用目标","v":"降本增效/风险防控"}],"keywords":["面向文旅行业的旅游服务多场景应用","行业大模型","智能体","知识库","数智赋能"],"summary":"【中国旅游集团】面向文旅行业的旅游服务多场景应用：大模型 · 智能体 · 多模态 · 行业知识库驱动的“其他行业”方向高价值场景，提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国。"},{"id":100,"batch":2,"cat":"其他行业","icon":"🌐","color":"#64748b","company":"中国国新","site":"https://www.crhc.cn","name":"AI课堂循证与智慧督导巡课场景","tech":"大模型 · 智能体 · 多模态 · 行业知识库","scenario":"面向“AI课堂循证与智慧督导巡课场景”场景，将AI与金融、环保、人力、遥感、合规、文旅、教育等业务深度融合，构建行业智能化应用。","pain":"业务知识密集、流程复杂，传统模式依赖人工经验，信息获取与分析效率低，合规与风险管理成本高。","solution":"围绕“AI课堂循证与智慧督导巡课场景”，以行业大模型、智能体与多模态分析为核心，沉淀行业知识库，实现智能决策、自动执行与风险合规闭环。","stack":["行业大模型","智能体","多模态","知识库"],"benefit":"提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国计民生重点领域的应用场景。","metrics":[{"k":"技术主线","v":"行业大模型+智能体"},{"k":"应用目标","v":"降本增效/风险防控"}],"keywords":["AI课堂循证与智慧督导巡课场景","行业大模型","智能体","知识库","数智赋能"],"summary":"【中国国新】AI课堂循证与智慧督导巡课场景：大模型 · 智能体 · 多模态 · 行业知识库驱动的“其他行业”方向高价值场景，提升业务处理效率与决策质量，降低合规与运营风险，拓展AI在国。"}];
+/* ==================== 100项央企AI场景库 交互引擎 ==================== */
+(function(){
+  var DATA = window.SOE;
+  var state = { q:"", batch:0, cat:"", company:"" };
+  var CATS = ["工业制造","智慧能源","冶金与新材料","医疗卫生","交通物流","信息通信","智能建造","农业农村","其他行业"];
+  var CATCOLOR = { "工业制造":"#1d4ed8","智慧能源":"#f59e0b","冶金与新材料":"#7c3aed","医疗卫生":"#10b981","交通物流":"#0891b2","信息通信":"#e11d48","智能建造":"#0ea5e9","农业农村":"#22c55e","其他行业":"#64748b" };
+
+  /* ---------- 工具 ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function countBy(fn){ var m={}; DATA.forEach(function(d){ var k=fn(d); m[k]=(m[k]||0)+1; }); return m; }
+
+  /* ---------- 主题 ---------- */
+  function applyTheme(dark){
+    document.body.classList.toggle("dark", dark);
+    var t = $("themeToggle"), tm = $("themeToggleM");
+    if(t) t.textContent = dark ? "☀️" : "🌙";
+    if(tm) tm.textContent = dark ? "☀️ 切换浅色模式" : "🌙 切换深色模式";
+    try{ localStorage.setItem("soe-theme", dark?"dark":"light"); }catch(e){}
+  }
+  var savedTheme = null;
+  try{ savedTheme = localStorage.getItem("soe-theme"); }catch(e){}
+  applyTheme(savedTheme === "dark");
+  if($("themeToggle")) $("themeToggle").addEventListener("click", function(){ applyTheme(!document.body.classList.contains("dark")); });
+  if($("themeToggleM")) $("themeToggleM").addEventListener("click", function(){ applyTheme(!document.body.classList.contains("dark")); if($("mobilemenu")) $("mobilemenu").classList.remove("open"); });
+
+  /* ---------- 导航 ---------- */
+  if($("hamburger") && $("mobilemenu")){
+    $("hamburger").addEventListener("click", function(){ $("mobilemenu").classList.toggle("open"); });
+    $("mobilemenu").addEventListener("click", function(){ $("mobilemenu").classList.remove("open"); });
+  }
+  window.addEventListener("scroll", function(){
+    var secs = ["overview","insights","cases","about"];
+    var y = window.scrollY + 90;
+    var cur = "";
+    secs.forEach(function(id){ var el = $(id); if(el && el.offsetTop <= y) cur = id; });
+    document.querySelectorAll(".nlink").forEach(function(x){ x.classList.toggle("active", x.getAttribute("href") === "#"+cur); });
+  });
+
+  /* ---------- 统计卡 ---------- */
+  function renderStats(){
+    var b1 = DATA.filter(function(d){ return d.batch===1; }).length;
+    var b2 = DATA.filter(function(d){ return d.batch===2; }).length;
+    var cos = new Set(DATA.map(function(d){ return d.company; })).size;
+    var cards = [
+      { num: DATA.length, lbl: "战略性高价值场景（项）" },
+      { num: cos, lbl: "涉及中央企业（家）" },
+      { num: b1, lbl: "首批 · 2025-08-05 发布（项）" },
+      { num: b2, lbl: "第二批 · 2026-07-27 发布（项）" }
+    ];
+    $("statGrid").innerHTML = cards.map(function(c){
+      return '<div class="stat"><div class="num">'+c.num+'</div><div class="lbl">'+c.lbl+'</div></div>';
+    }).join("");
+  }
+
+  /* ---------- 图表 ---------- */
+  function renderCharts(){
+    // 行业分布
+    var cm = countBy(function(d){ return d.cat; });
+    var catArr = CATS.filter(function(c){ return cm[c]; });
+    var maxC = Math.max.apply(null, catArr.map(function(c){ return cm[c]; }));
+    $("chartCat").innerHTML = catArr.map(function(c){
+      var w = Math.round(cm[c]/maxC*100);
+      return '<div class="bar-row" data-cat="'+esc(c)+'"><span class="bname">'+esc(c)+'</span><span class="btrack"><span class="bfill" style="width:'+w+'%;background:'+CATCOLOR[c]+'"></span></span><span class="bval">'+cm[c]+'</span></div>';
+    }).join("");
+    // 批次 donut
+    var b1 = DATA.filter(function(d){ return d.batch===1; }).length;
+    var b2 = DATA.filter(function(d){ return d.batch===2; }).length;
+    var total = b1+b2;
+    var p1 = Math.round(b1/total*100), p2 = 100-p1;
+    $("chartBatch").innerHTML = '<div class="donut-wrap">' +
+      '<svg width="120" height="120" viewBox="0 0 42 42" style="flex-shrink:0">' +
+      '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#e6e9f2" stroke-width="6"></circle>' +
+      '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#7c3aed" stroke-width="6" stroke-dasharray="'+p1+' '+(100-p1)+'" stroke-dashoffset="25" stroke-linecap="round"></circle>' +
+      '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#0ea5e9" stroke-width="6" stroke-dasharray="'+p2+' '+p1+'" stroke-dashoffset="'+(25-p1)+'" stroke-linecap="round"></circle>' +
+      '<text x="21" y="20" text-anchor="middle" font-size="8" font-weight="900" fill="#14213d">'+total+'</text>' +
+      '<text x="21" y="29" text-anchor="middle" font-size="4.5" fill="#64748b">项</text></svg>' +
+      '<div class="legend"><div class="li" data-batch="1"><span class="dot" style="background:#7c3aed"></span>首批（2025-08-05）<span class="cnt">'+b1+'</span></div>' +
+      '<div class="li" data-batch="2"><span class="dot" style="background:#0ea5e9"></span>第二批（2026-07-27）<span class="cnt">'+b2+'</span></div></div></div>';
+    // 央企 TOP15
+    var com = countBy(function(d){ return d.company; });
+    var comps = Object.keys(com).sort(function(a,b){ return com[b]-com[a] || (a<b?-1:1); }).slice(0,15);
+    var maxCo = com[comps[0]];
+    $("chartCompany").innerHTML = comps.map(function(c){
+      var w = Math.round(com[c]/maxCo*100);
+      return '<div class="bar-row" data-company="'+esc(c)+'"><span class="bname" title="'+esc(c)+'">'+esc(c)+'</span><span class="btrack"><span class="bfill" style="width:'+w+'%;background:linear-gradient(90deg,#7c3aed,#0ea5e9)"></span></span><span class="bval">'+com[c]+'</span></div>';
+    }).join("");
+  }
+
+  /* ---------- 筛选 ---------- */
+  function renderFilters(){
+    // 批次
+    $("batchChips").innerHTML = ['<span class="chip active" data-batch="0">全部批次 <span class="count">100</span></span>',
+      '<span class="chip" data-batch="1">首批 <span class="count">'+DATA.filter(function(d){return d.batch===1;}).length+'</span></span>',
+      '<span class="chip" data-batch="2">第二批 <span class="count">'+DATA.filter(function(d){return d.batch===2;}).length+'</span></span>'].join("");
+    // 行业
+    var cm = countBy(function(d){ return d.cat; });
+    var html = '<span class="chip active" data-cat="">全部行业 <span class="count">100</span></span>';
+    CATS.filter(function(c){ return cm[c]; }).forEach(function(c){
+      html += '<span class="chip" data-cat="'+esc(c)+'">'+esc(c)+' <span class="count">'+cm[c]+'</span></span>';
+    });
+    $("catChips").innerHTML = html;
+    // 央企
+    var com = countBy(function(d){ return d.company; });
+    var comps = Object.keys(com).sort(function(a,b){ return a.localeCompare(b,"zh"); });
+    var o = '<option value="">全部央企（62家）</option>';
+    comps.forEach(function(c){ o += '<option value="'+esc(c)+'">'+esc(c)+'（'+com[c]+'项）</option>'; });
+    $("companySelect").innerHTML = o;
+  }
+
+  function filtered(){
+    var q = state.q.trim().toLowerCase();
+    return DATA.filter(function(d){
+      if(state.batch && d.batch !== state.batch) return false;
+      if(state.cat && d.cat !== state.cat) return false;
+      if(state.company && d.company !== state.company) return false;
+      if(q){
+        var hay = (d.name + " " + d.company + " " + d.cat + " " + (d.keywords||[]).join(" ") + " " + (d.stack||[]).join(" ") + " " + d.tech).toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function cardHTML(d, i){
+    var tags = (d.keywords||[]).slice(0,3).map(function(t){ return '<span class="tag" data-kw="'+esc(t)+'">'+esc(t)+'</span>'; }).join("");
+    return '<div class="card" data-id="'+d.id+'" style="animation:pop .3s ease">' +
+      '<span class="cat-badge">'+esc(d.cat)+'</span>' +
+      '<div class="topline"><span class="idx">'+(i+1)+'</span><span class="batch">'+(d.batch===1?"首批":"第二批")+'</span></div>' +
+      '<h4>'+esc(d.icon)+' '+esc(d.name)+'</h4>' +
+      '<div class="company">所属央企：<b>'+esc(d.company)+'</b></div>' +
+      '<div class="summary">'+esc(d.summary)+'</div>' +
+      '<div class="tags">'+tags+'</div>' +
+      '<div class="foot">查看场景拆解与交互演示 →</div>' +
+    '</div>';
+  }
+
+  function renderGrid(){
+    var list = filtered();
+    $("resultCount").textContent = list.length;
+    $("resultLine").textContent = "当前筛选结果：" + list.length + " 项场景" +
+      (state.batch ? " · "+ (state.batch===1?"首批":"第二批") : "") +
+      (state.cat ? " · "+state.cat : "") +
+      (state.company ? " · "+state.company : "") +
+      (state.q ? " · 搜索“"+state.q+"”" : "");
+    if(!list.length){
+      $("grid").innerHTML = '<div class="empty">未找到匹配场景，试试<b>重置筛选</b>或换个关键词。</div>';
+      return;
+    }
+    $("grid").innerHTML = list.map(cardHTML).join("");
+    // 绑定卡片
+    $("grid").querySelectorAll(".card").forEach(function(card){
+      card.addEventListener("click", function(){ openModal(Number(card.getAttribute("data-id"))); });
+    });
+    $("grid").querySelectorAll(".tag").forEach(function(tag){
+      tag.addEventListener("click", function(e){ e.stopPropagation(); state.q = tag.getAttribute("data-kw"); $("searchInput").value = state.q; renderGrid(); });
+    });
+  }
+
+  function resetFilters(){
+    state = { q:"", batch:0, cat:"", company:"" };
+    $("searchInput").value = "";
+    $("companySelect").value = "";
+    renderFilters(); renderGrid();
+  }
+
+  /* ---------- 弹窗 ---------- */
+  function openModal(id){
+    var d = DATA.find(function(x){ return x.id===id; });
+    if(!d) return;
+    var rel = DATA.filter(function(x){ return x.cat===d.cat && x.id!==d.id; }).slice(0,6);
+    var relHTML = rel.map(function(r){
+      return '<div class="relcard" data-rel="'+r.id+'"><div class="rt">'+esc(r.icon)+' '+esc(r.name)+'</div><div class="rc">'+esc(r.company)+' · '+(r.batch===1?"首批":"第二批")+'</div></div>';
+    }).join("");
+    var site = d.site ? '<a class="sitebtn" target="_blank" rel="noopener" href="'+esc(d.site)+'">🌐 访问 '+esc(d.company)+' 官网 <span class="sname">↗ 官网直达</span></a>' : '<span class="sitebtn" style="opacity:.6">'+esc(d.company)+'（暂无官网链接）</span>';
+    var html = '<div class="mhead">' +
+      '<button class="mclose" id="mclose">✕</button>' +
+      '<div class="mrow"><span class="midx">'+esc(d.icon)+'</span><h2>'+esc(d.name)+'</h2></div>' +
+      '<div class="mmeta">' +
+        '<span class="pill" data-batch="'+d.batch+'">'+(d.batch===1?"首批 · 2025-08-05":"第二批 · 2026-07-27")+'</span>' +
+        '<span class="pill" data-cat="'+esc(d.cat)+'">'+esc(d.cat)+'</span>' +
+        '<span class="pill" data-company="'+esc(d.company)+'">🏢 '+esc(d.company)+'</span>' +
+      '</div></div>' +
+      '<div class="mbody">' +
+        '<div class="kv"><div class="item"><div class="k">场景编号</div><div class="v">#SCN-'+String(d.id).padStart(3,"0")+'</div></div>' +
+        '<div class="item"><div class="k">所属央企</div><div class="v"><a target="_blank" rel="noopener" href="'+esc(d.site||"#")+'">'+esc(d.company)+' ↗</a></div></div>' +
+        '<div class="item"><div class="k">行业方向</div><div class="v">'+esc(d.cat)+'</div></div>' +
+        '<div class="item"><div class="k">技术主线</div><div class="v">'+esc(d.tech)+'</div></div></div>' +
+        '<div class="msec"><div class="st"><span class="dot2"></span>场景概述</div><div class="stxt">'+esc(d.scenario)+'</div></div>' +
+        '<div class="msec"><div class="st"><span class="dot2"></span>行业痛点</div><div class="stxt">'+esc(d.pain)+'</div></div>' +
+        '<div class="msec"><div class="st"><span class="dot2"></span>建设内容与解决方案</div><div class="stxt">'+esc(d.solution)+'</div></div>' +
+        '<div class="msec"><div class="st"><span class="dot2"></span>核心技术与能力</div><div class="stack">'+d.stack.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+'</div></div>' +
+        '<div class="msec"><div class="st"><span class="dot2"></span>预期价值</div><div class="stxt">'+esc(d.benefit)+'</div>' +
+          '<div class="metrics" style="margin-top:10px">'+d.metrics.map(function(m){return '<div class="metric"><div class="mv">'+esc(m.v)+'</div><div class="mk">'+esc(m.k)+'</div></div>';}).join("")+'</div></div>' +
+        '<div class="msec"><div class="st"><span class="dot2"></span>关键词</div><div class="stack">'+d.keywords.map(function(t){return '<span class="tag" data-kw="'+esc(t)+'">'+esc(t)+'</span>';}).join("")+'</div></div>' +
+        '<div class="msec"><div class="st"><span class="dot2"></span>交互演示 · '+esc(d.cat)+'</div><div id="demoBox"></div></div>' +
+        '<div class="msec"><div class="st"><span class="dot2"></span>所属央企官网</div><div class="sitelinks">'+site+'</div></div>' +
+        '<div class="msec"><div class="st"><span class="dot2"></span>相关场景（'+esc(d.cat)+'）</div><div class="relgrid">'+relHTML+'</div></div>' +
+      '</div>' +
+      '<div class="mfoot"><span class="src">说明：本场景内容依据官方名单与场景名称技术特征整理，关键数据以国务院国资委官方发布为准，仅供研究参考。</span><button class="closebtn" id="mclose2">关闭</button></div>';
+    $("modal").innerHTML = html;
+    $("overlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+    initDemo(d.cat);
+    // 关闭
+    function close(){ $("overlay").classList.remove("open"); document.body.style.overflow = ""; }
+    var mc = $("mclose"), mc2 = $("mclose2");
+    if(mc) mc.addEventListener("click", close);
+    if(mc2) mc2.addEventListener("click", close);
+    // 相关场景
+    $("modal").querySelectorAll(".relcard").forEach(function(rc){
+      rc.addEventListener("click", function(){ openModal(Number(rc.getAttribute("data-rel"))); });
+    });
+    // 关键词点击 → 关闭弹窗并搜索
+    $("modal").querySelectorAll(".tag[data-kw]").forEach(function(t){
+      t.addEventListener("click", function(){ var kw=t.getAttribute("data-kw"); close(); state.q=kw; $("searchInput").value=kw; renderGrid(); document.getElementById("cases").scrollIntoView({behavior:"smooth"}); });
+    });
+    // 头部 pill 点击 → 筛选
+    $("modal").querySelectorAll(".pill[data-batch],.pill[data-cat],.pill[data-company]").forEach(function(p){
+      p.addEventListener("click", function(){
+        close();
+        if(p.hasAttribute("data-batch")) state.batch = Number(p.getAttribute("data-batch"));
+        if(p.hasAttribute("data-cat")) state.cat = p.getAttribute("data-cat");
+        if(p.hasAttribute("data-company")){ state.company = p.getAttribute("data-company"); $("companySelect").value = state.company; }
+        renderFilters(); renderGrid();
+        document.getElementById("cases").scrollIntoView({behavior:"smooth"});
+      });
+    });
+  }
+  $("overlay").addEventListener("click", function(e){ if(e.target === this){ this.classList.remove("open"); document.body.style.overflow=""; } });
+
+  /* ---------- 交互演示引擎 ---------- */
+  var DEMO_CFG = {
+    "工业制造": { title:"智能质检 · 良品率仿真", params:[["视觉检测精度","%",92,99.9,96],["产线节拍","件/分",10,100,52],["工艺波动抑制","%",50,99,78]], kpis:["良品率 %","误检率 %","综合能效 %"], seed:[96.2,2.1,84] },
+    "智慧能源": { title:"能源调度 · 预测精度仿真", params:[["负荷预测精度","%",85,99,93],["新能源接入占比","%",10,60,32],["调度响应时延","s",1,30,8]], kpis:["调度平衡率 %","弃风弃光率 %","预测偏差 %"], seed:[95.4,4.2,3.8] },
+    "冶金与新材料": { title:"冶炼终点 · 命中率仿真", params:[["模型命中率","%",85,99.5,94],["炉温控制精度","℃",1,20,6],["原料成分波动","%",1,15,5]], kpis:["终点命中率 %","成材率 %","能耗强度 %"], seed:[93.8,95.1,6.4] },
+    "医疗卫生": { title:"辅助诊疗 · 质控仿真", params:[["影像识别敏感度","%",88,99.5,95],["质控覆盖比例","%",40,100,82],["数据标准化率","%",60,100,90]], kpis:["诊断一致率 %","漏检率 %","质控合格率 %"], seed:[94.6,3.2,91] },
+    "交通物流": { title:"智能调度 · 运力匹配仿真", params:[["环境感知准确率","%",85,99.8,94],["路径规划响应","s",0.2,5,1.2],["运力匹配率","%",60,99,86]], kpis:["准点率 %","单位能耗 %","平均等待 min"], seed:[95.2,88,6.5] },
+    "信息通信": { title:"云网智能运维仿真", params:[["威胁检出率","%",90,99.9,97],["自动处置率","%",50,99,83],["告警收敛率","%",50,98,79]], kpis:["故障自愈率 %","平均修复 min","误报率 %"], seed:[91,9.8,4.5] },
+    "智能建造": { title:"智能建造 · 管控仿真", params:[["设计生成轮次","轮",1,20,6],["施工监测覆盖率","%",40,100,84],["设备自主作业率","%",30,95,71]], kpis:["设计周期缩短 %","安全事件率 %","质量合格率 %"], seed:[38,2.4,96.5] },
+    "农业农村": { title:"智慧种植 · 粮储仿真", params:[["遥感识别精度","%",80,99,91],["智能检验覆盖率","%",50,100,86],["库存预警灵敏度","%",60,99,83]], kpis:["产量预测偏差 %","检验效率 %","损耗率 %"], seed:[5.2,93,2.8] },
+    "其他行业": { title:"行业智能体 · 决策仿真", params:[["知识库覆盖率","%",60,100,88],["智能体准确率","%",80,99.5,92],["流程自动化率","%",30,95,70]], kpis:["处理效率 %","合规风险 %","人工介入率 %"], seed:[92,3.1,18] }
+  };
+  var demoState = null;
+  function initDemo(cat){
+    var box = $("demoBox");
+    if(!box) return;
+    var cfg = DEMO_CFG[cat] || DEMO_CFG["其他行业"];
+    demoState = { cfg:cfg, vals:cfg.params.map(function(p){ return p[3]; }), history:[], timer:null };
+    var html = '<div class="demo"><div class="dhead"><span class="dicon">🕹️</span><span class="dtitle">'+esc(cfg.title)+' · 参数可调 · 实时反馈</span></div><div class="dbody">' +
+      '<div class="demoparams">' + cfg.params.map(function(p,i){
+        return '<div class="prow"><div class="pinfo"><div class="plabel">'+esc(p[0])+'</div><div class="phint">'+p[2]+' ~ '+p[4]+' '+p[1]+'</div></div>' +
+          '<div class="pctl"><input class="pslider" type="range" min="'+p[2]+'" max="'+p[4]+'" step="'+((p[4]-p[2])/100).toFixed(2)+'" value="'+p[3]+'" data-i="'+i+'">' +
+          '<span class="pval" id="pv'+i+'">'+p[3]+' '+p[1]+'</span></div></div>';
+      }).join("") + '</div>' +
+      '<div class="demokpis">' + cfg.kpis.map(function(k,ki){ return '<div class="dmetric"><div class="dv" id="dk'+ki+'">--</div><div class="dk">'+esc(k)+'</div></div>'; }).join("") + '</div>' +
+      '<div class="demochart"><canvas id="demoCanvas"></canvas></div>' +
+      '<div class="demobtns">' +
+        '<select class="pselect" id="presetSel"><option value="">预设方案一键导入…</option><option value="0">保守方案</option><option value="1">均衡方案</option><option value="2">激进方案</option></select>' +
+        '<button class="dbtn" id="runBtn">▶ 运行一轮</button>' +
+        '<button class="dbtn ghost" id="autoBtn">▶ 自动运行</button>' +
+        '<button class="dbtn ghost" id="resetBtn2">↺ 重置</button>' +
+      '</div>' +
+      '<div class="dnote">💡 拖动上方参数滑块或选择“预设方案”，下方指标与曲线将实时联动变化，模拟该场景的决策反馈闭环（示意性仿真）。</div>' +
+    '</div></div>';
+    box.innerHTML = html;
+    // 初始化历史
+    for(var j=0;j<30;j++) demoState.history.push(demoState.cfg.seed[0] + (Math.random()-0.5)*4);
+    bindDemoControls(); updateDemo();
+  }
+  function demoKpis(){
+    var cfg = demoState.cfg, v = demoState.vals;
+    var base = cfg.seed;
+    // 简化公式：各场景第一个KPI随三个参数提升而提升
+    var p = [ (v[0]-cfg.params[0][2])/(cfg.params[0][4]-cfg.params[0][2]),
+              (v[1]-cfg.params[1][2])/(cfg.params[1][4]-cfg.params[1][2]),
+              (v[2]-cfg.params[2][2])/(cfg.params[2][4]-cfg.params[2][2]) ];
+    var k1 = Math.min(99.9, base[0] + p[0]*4 + p[1]*2 + p[2]*2);
+    var k2 = Math.max(0.2, base[1] - p[0]*3 - p[1]*1.5);
+    var k3 = Math.min(99.9, base[2] + p[0]*3 + p[1]*2);
+    return [k1, k2, k3];
+  }
+  function bindDemoControls(){
+    var sliders = $("demoBox").querySelectorAll(".pslider");
+    sliders.forEach(function(s){
+      s.addEventListener("input", function(){
+        var i = Number(s.getAttribute("data-i"));
+        demoState.vals[i] = Number(s.value);
+        $("pv"+i).textContent = demoState.vals[i] + " " + demoState.cfg.params[i][1];
+        updateDemo(true);
+      });
+    });
+    var ps = $("presetSel");
+    if(ps) ps.addEventListener("change", function(){
+      var preset = Number(ps.value);
+      if(isNaN(preset)) return;
+      var ratios = [[0.25,0.25,0.25],[0.55,0.55,0.55],[0.85,0.8,0.8]];
+      demoState.cfg.params.forEach(function(p,i){
+        var r = ratios[preset][i] != null ? ratios[preset][i] : 0.5;
+        var val = Math.round((p[2] + (p[4]-p[2])*r)*100)/100;
+        demoState.vals[i] = val;
+        var sl = $("demoBox").querySelector('.pslider[data-i="'+i+'"]');
+        if(sl) sl.value = val;
+        $("pv"+i).textContent = val + " " + p[1];
+      });
+      updateDemo(true);
+    });
+    if($("runBtn")) $("runBtn").addEventListener("click", function(){ updateDemo(true); });
+    if($("autoBtn")) $("autoBtn").addEventListener("click", function(){
+      if(demoState.timer){ clearInterval(demoState.timer); demoState.timer=null; $("autoBtn").textContent="▶ 自动运行"; return; }
+      demoState.timer = setInterval(function(){ demoState.vals[0] = Math.max(demoState.cfg.params[0][2], Math.min(demoState.cfg.params[0][4], demoState.vals[0]+(Math.random()-0.5)*1.5)); updateDemo(true); }, 700);
+      $("autoBtn").textContent = "⏸ 停止运行";
+    });
+    if($("resetBtn2")) $("resetBtn2").addEventListener("click", function(){
+      if(demoState.timer){ clearInterval(demoState.timer); demoState.timer=null; $("autoBtn").textContent="▶ 自动运行"; }
+      demoState.cfg.params.forEach(function(p,i){ demoState.vals[i]=p[3]; });
+      demoState.history = demoState.history.map(function(){ return demoState.cfg.seed[0]; });
+      var sls = $("demoBox").querySelectorAll(".pslider");
+      sls.forEach(function(s){ var i=Number(s.getAttribute("data-i")); s.value=demoState.vals[i]; $("pv"+i).textContent=demoState.vals[i]+" "+demoState.cfg.params[i][1]; });
+      updateDemo(true);
+    });
+  }
+  function updateDemo(push){
+    if(!demoState) return;
+    var k = demoKpis();
+    if(push){ demoState.history.push(k[0]); if(demoState.history.length>40) demoState.history.shift(); }
+    for(var i=0;i<3;i++){ var el=$("dk"+i); if(el) el.textContent = (i===0? k[i].toFixed(1) : k[i].toFixed(1)); }
+    drawDemoChart();
+  }
+  function drawDemoChart(){
+    var cv = $("demoCanvas");
+    if(!cv) return;
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth || 600, h = 200;
+    cv.width = w*dpr; cv.height = h*dpr;
+    var ctx = cv.getContext("2d");
+    ctx.scale(dpr,dpr);
+    ctx.clearRect(0,0,w,h);
+    var dark = document.body.classList.contains("dark");
+    var gridC = dark ? "#233250" : "#edf1f8";
+    var lineC = "#7c3aed";
+    ctx.strokeStyle = gridC; ctx.lineWidth = 1;
+    for(var g=0; g<=4; g++){ var gy = 10 + g*(h-20)/4; ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(w,gy); ctx.stroke(); }
+    var hist = demoState.history;
+    var min = Math.min.apply(null,hist)-2, max = Math.max.apply(null,hist)+2;
+    if(max-min < 1){ max=min+1; }
+    ctx.beginPath();
+    hist.forEach(function(val,idx){
+      var x = idx/(hist.length-1)*w;
+      var y = h-10 - (val-min)/(max-min)*(h-20);
+      if(idx===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle = lineC; ctx.lineWidth = 2.2; ctx.stroke();
+    var grad = ctx.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0, "rgba(124,58,237,.28)"); grad.addColorStop(1, "rgba(124,58,237,0)");
+    ctx.lineTo(w, h-10); ctx.lineTo(0, h-10); ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.fillStyle = dark ? "#8fa2c0" : "#64748b"; ctx.font = "10px sans-serif";
+    ctx.fillText("指标1 趋势 · 最近"+hist.length+"轮", 8, h-14);
+    ctx.fillStyle = dark ? "#e7eefb" : "#14213d"; ctx.font="bold 11px sans-serif";
+    ctx.fillText("当前："+hist[hist.length-1].toFixed(1), w-92, 16);
+  }
+
+  /* ---------- 事件绑定 ---------- */
+  $("searchInput").addEventListener("input", function(){ state.q = this.value; renderGrid(); });
+  $("resetBtn").addEventListener("click", resetFilters);
+  $("companySelect").addEventListener("change", function(){ state.company = this.value; renderGrid(); });
+  $("batchChips").addEventListener("click", function(e){
+    var chip = e.target.closest(".chip"); if(!chip) return;
+    state.batch = Number(chip.getAttribute("data-batch"));
+    $("batchChips").querySelectorAll(".chip").forEach(function(c){ c.classList.toggle("active", c===chip); });
+    renderGrid();
+  });
+  $("catChips").addEventListener("click", function(e){
+    var chip = e.target.closest(".chip"); if(!chip) return;
+    state.cat = chip.getAttribute("data-cat");
+    $("catChips").querySelectorAll(".chip").forEach(function(c){ c.classList.toggle("active", c===chip); });
+    renderGrid();
+  });
+  // 图表联动
+  $("chartCat").addEventListener("click", function(e){
+    var row = e.target.closest(".bar-row"); if(!row) return;
+    state.cat = row.getAttribute("data-cat"); renderFilters(); renderGrid();
+    document.getElementById("cases").scrollIntoView({behavior:"smooth"});
+  });
+  $("chartCompany").addEventListener("click", function(e){
+    var row = e.target.closest(".bar-row"); if(!row) return;
+    state.company = row.getAttribute("data-company"); $("companySelect").value = state.company; renderGrid();
+    document.getElementById("cases").scrollIntoView({behavior:"smooth"});
+  });
+  $("chartBatch").addEventListener("click", function(e){
+    var li = e.target.closest(".li"); if(!li) return;
+    state.batch = Number(li.getAttribute("data-batch")); renderFilters(); renderGrid();
+    document.getElementById("cases").scrollIntoView({behavior:"smooth"});
+  });
+
+  /* ---------- 启动 ---------- */
+  renderStats();
+  renderCharts();
+  renderFilters();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
